@@ -1,18 +1,18 @@
 {
  "_note": "Live listing prices read from chain. Written by api/cron/listings.js and scripts/sync-listings.mjs; the site prefers these over the catalogue figure.",
- "generated": "2026-11-28T20:03:24.076Z",
+ "generated": "2026-11-29T20:03:43.215Z",
  "sources": [
   "foundation",
   "opensea"
  ],
  "counts": {
   "checked": 1414,
-  "owner_unresolved": 69,
+  "owner_unresolved": 67,
   "escrowed": 30,
   "priced": 68,
   "auction": 21,
   "opensea": 59,
-  "carried_forward": 2
+  "carried_forward": 1
  },
  "works": {
   "geodetic-world-2": {
@@ -52,6 +52,12 @@
    "kind": "auction",
    "auction_id": "356147",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/13"
+  },
+  "geodetic-world-14": {
+   "venue": "foundation",
+   "kind": "auction",
+   "auction_id": "356136",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/14"
   },
   "geodetic-world-16": {
    "venue": "foundation",
@@ -113,12 +119,6 @@
    "auction_id": "358659",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/51"
   },
-  "geodetic-world-58": {
-   "venue": "foundation",
-   "kind": "auction",
-   "auction_id": "358664",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/58"
-  },
   "geodetic-world-80": {
    "venue": "foundation",
    "kind": "auction",
@@ -154,6 +154,12 @@
    "price_wei": "2000000000000000000",
    "seller": "0xdd6b80649e8d472eb8fb52eb7eecfd2dc219ace7",
    "url": "https://foundation.app/mint/eth/0x3B3ee1931Dc30C1957379FAc9aba94D1C48a5405/132520"
+  },
+  "10k-project": {
+   "venue": "foundation",
+   "kind": "auction",
+   "auction_id": "196544",
+   "url": "https://foundation.app/mint/eth/0xe5eb0070a13f868a72996a568e12d085413445b8/1"
   },
   "seize-and-share-mint-face-319": {
    "venue": "foundation",
@@ -732,18 +738,11 @@
    "expires": "2027-02-19T06:29:25.000Z",
    "url": "https://opensea.io/item/ethereum/0x3ee441f307c4bf147849d15457339d6116bb8373/1"
   },
-  "geodetic-world-14": {
+  "geodetic-world-58": {
    "venue": "foundation",
    "kind": "auction",
-   "auction_id": "356136",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/14",
-   "carried_forward": true
-  },
-  "10k-project": {
-   "venue": "foundation",
-   "kind": "auction",
-   "auction_id": "196544",
-   "url": "https://foundation.app/mint/eth/0xe5eb0070a13f868a72996a568e12d085413445b8/1",
+   "auction_id": "358664",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/58",
    "carried_forward": true
   }
  }
