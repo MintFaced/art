@@ -1,6 +1,6 @@
 {
   "_note": "Live sale state, written by the Vercel functions in api/ and committed back here. The static catalog is the record of the work; this is the record of what has happened to it since the last catalog rebuild.",
-  "updated": "2026-10-12T19:13:07.088Z",
+  "updated": "2026-11-30T10:02:24.679Z",
   "works": {
     "two-burdens-9": {
       "status": "available",
@@ -91,6 +91,24 @@
       },
       "token_transfer": "pending",
       "updated": "2026-10-12T19:13:07.088Z"
+    },
+    "composition-32-1": {
+      "status": "acquired",
+      "pending": null,
+      "note": null,
+      "what": "painting",
+      "sold_out": true,
+      "paid": {
+        "at": "2026-11-30T10:02:23.980Z",
+        "offer": "OF-2026-0001"
+      },
+      "collector": {
+        "display_name": "Shaun Peterson",
+        "ens": null,
+        "note": null,
+        "acquired": "2026-11-30T10:02:23.980Z"
+      },
+      "updated": "2026-11-30T10:02:24.679Z"
     }
   }
 }
