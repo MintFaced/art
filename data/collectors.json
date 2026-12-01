@@ -1,6 +1,6 @@
 {
  "_note": "Derived from data/c/*.json. collectors.mintface.art reads this; nothing here is edited by hand. Fix the work record and rebuild.",
- "generated": "2026-11-30T21:32:06.591Z",
+ "generated": "2026-12-01T21:00:47.610Z",
  "threshold": {
   "min_works": 3,
   "or_any_unique": true
@@ -2780,6 +2780,27 @@
    "tao_rank": 262
   },
   {
+   "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
+   "ens": null,
+   "fwd": null,
+   "display_name": null,
+   "x": null,
+   "slug": "0x73924aa2",
+   "private": false,
+   "has_page": true,
+   "counts": {
+    "works": 8,
+    "one_of_ones": 8,
+    "editions": 0,
+    "collections": 1
+   },
+   "first_collected": "2026-10-17T10:07:59.000Z",
+   "last_collected": "2026-12-01T09:57:47.000Z",
+   "tao": 0,
+   "tao_rate": 0,
+   "tao_rank": 3205
+  },
+  {
    "address": "0xc97958ff5370c56b7e0e6fb58437f00702714d49",
    "ens": "glitchqueen.eth",
    "fwd": null,
@@ -3282,27 +3303,6 @@
    "tao": 70911,
    "tao_rate": 46.2,
    "tao_rank": 247
-  },
-  {
-   "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
-   "ens": null,
-   "fwd": null,
-   "display_name": null,
-   "x": null,
-   "slug": "0x73924aa2",
-   "private": false,
-   "has_page": true,
-   "counts": {
-    "works": 7,
-    "one_of_ones": 7,
-    "editions": 0,
-    "collections": 1
-   },
-   "first_collected": "2026-10-17T10:07:59.000Z",
-   "last_collected": "2026-11-18T08:12:47.000Z",
-   "tao": 0,
-   "tao_rate": 0,
-   "tao_rank": 3205
   },
   {
    "address": "0xcbfb9a917c2b45fbd8e820e66602ef26dff9cd40",
@@ -7004,7 +7004,7 @@
   {
    "address": "0x56bdc5fe7f9752e7f5a381e394acfe72a724462b",
    "ens": null,
-   "fwd": null,
+   "fwd": "amateurphotographer.eth",
    "display_name": null,
    "x": null,
    "slug": "0x56bdc5fe",
