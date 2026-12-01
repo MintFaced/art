@@ -166,7 +166,7 @@ Home block COMMISSION ... POST /api/commission {create} ..... order SP-YYYY-NNNN
 /commission/{id} ........ card: POST {card} ................ Stripe Checkout (NZD or USD)
                           ETH:  POST {eth}, {eth-tx} ........ mintface.eth, exact wei
 Stripe ................. POST /api/webhook ................ metadata.kind = commission → paid
-Every minute ........... GET  /api/cron/commissions ....... ETH watcher, nudge, expiry
+Every 5 minutes ........ GET  /api/cron/commissions ....... ETH watcher, nudge (one read while none wait)
 /mintwork/commissions .. /api/commission-admin ............ list, detail, status, photos
 ```
 

@@ -100,7 +100,8 @@ card that will not render must not cost the tweet.
 OAuth 1.0a user context, signed in `api/_lib/x.js` with node's crypto — a
 bearer token speaks for the app and this has to speak for the bot.
 
-The worker is `/api/cron/wire`, every minute. `?dry=1` composes everything and
+The worker is `/api/cron/wire`, every five minutes, one LLEN when the queue is
+empty. `?dry=1` composes everything and
 sends nothing, which is how to read what the feed would say before it says it.
 
 **The kill switch loses nothing.** Pulling it costs the timeline its lateness

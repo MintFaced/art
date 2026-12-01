@@ -50,6 +50,7 @@ const K = {
   tx: (hash) => `commission:tx:${String(hash).toLowerCase()}`,
   evt: (id) => `commission:evt:${id}`,
   eth: 'commission:eth',
+  pending: 'commission:pending', // ids waiting on payment: the cron's gate
   code: (text) => `commission:code:${text}`,
   codes: 'commission:codes',
   codeUses: (codeId) => `commission:code-uses:${codeId}`,
@@ -83,10 +84,17 @@ export async function getOrder(id) {
   return o;
 }
 
+/* Every write of an order also says whether it is waiting on payment, so the
+   cron's gate (commission:pending) follows the record without a second
+   thought anywhere else. A set, not a counter: a save that runs twice, a
+   webhook retried or a page and the cron at once, can't count an order twice
+   or take it off twice. */
+const gate = (o) => [o.status === 'pending_payment' ? 'SADD' : 'SREM', K.pending, o.id];
+
 async function save(o, what = null, note = null) {
   o.updated = iso();
   if (what) (o.history = o.history || []).push({ at: o.updated, what, ...(note ? { note } : {}) });
-  await one('SET', K.order(o.id), JSON.stringify(o));
+  await pipe([['SET', K.order(o.id), JSON.stringify(o)], gate(o)]);
   return o;
 }
 
@@ -158,7 +166,7 @@ async function storeOrder({ spec, strips, holdMs, first, fields = {} }) {
       o.render_key = await putObject(`commissions/${id}.png`, await renderOf(o), 'image/png');
     } catch (e) { console.error('commission render', id, e.message); }
   }
-  await pipe([['SET', K.order(id), JSON.stringify(o)], ['LPUSH', K.ids, id]]);
+  await pipe([['SET', K.order(id), JSON.stringify(o)], ['LPUSH', K.ids, id], gate(o)]);
   return { order: o, key };
 }
 
@@ -830,13 +838,55 @@ MintFace`,
 
 /* --------------------------------------------------------------- console */
 
-export async function listOrders({ status = null, limit = 200 } = {}) {
+/* The index, then every order on it in one MGET: one command for the lot
+   rather than one per order. */
+async function readIndex(limit = 200) {
   const ids = (await one('LRANGE', K.ids, '0', String(limit - 1))) || [];
-  if (!ids.length) return [];
-  const raw = await pipe(ids.map((id) => ['GET', K.order(id)]));
-  return raw.filter(Boolean).map((r) => JSON.parse(r))
-    .map((o) => (o.status === 'pending_payment' && Date.parse(o.expires_at) < now() ? { ...o, status: 'expired' } : o))
+  if (!ids.length) return { ids, orders: [] };
+  const raw = (await one('MGET', ...ids.map(K.order))) || [];
+  return { ids, orders: raw.filter(Boolean).map((r) => JSON.parse(r)) };
+}
+
+const lapsed = (o, t = now()) => o.status === 'pending_payment' && Date.parse(o.expires_at) < t;
+
+export async function listOrders({ status = null, limit = 200 } = {}) {
+  const { orders } = await readIndex(limit);
+  return orders
+    .map((o) => (lapsed(o) ? { ...o, status: 'expired' } : o))
     .filter((o) => !status || o.status === status);
+}
+
+/* ------------------------------------------------------------- the gate */
+
+/** How many orders are waiting on payment: the cron's one read on a quiet run. */
+export const pendingCount = async () => Number(await one('SCARD', K.pending)) || 0;
+
+/**
+ * The orders still waiting on payment, read off the index in one MGET, and the
+ * gate put right from what the records actually say. A quote that lapsed with
+ * nobody opening it leaves the gate here, without its record being rewritten
+ * (that still happens where it always has, the next time it is opened). An id
+ * the index doesn't reach yet, made since the read, is left where it is.
+ *
+ * `seen` is what the gate said this run; where the count already agrees the
+ * set isn't read again. Null always settles it.
+ */
+export async function pendingOrders({ seen = null } = {}) {
+  const { ids, orders } = await readIndex();
+  const t = now();
+  const live = orders.filter((o) => o.status === 'pending_payment' && !lapsed(o, t));
+  const dropped = [];
+  if (seen == null || seen !== live.length) {
+    const on = new Set((await one('SMEMBERS', K.pending)) || []);
+    const known = new Set(ids), waiting = new Set(live.map((o) => o.id));
+    for (const id of on) if (known.has(id) && !waiting.has(id)) dropped.push(id);
+    const add = [...waiting].filter((id) => !on.has(id));
+    const fix = [];
+    if (dropped.length) fix.push(['SREM', K.pending, ...dropped]);
+    if (add.length) fix.push(['SADD', K.pending, ...add]);
+    if (fix.length) await pipe(fix);
+  }
+  return { live, dropped };
 }
 
 /**

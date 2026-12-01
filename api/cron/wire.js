@@ -43,6 +43,10 @@ export async function GET(request) {
   }
   out.depth = await depth();
 
+  /* An empty queue is the usual answer, and it needs nothing more: not the
+     register, not the overlay. One LLEN and done. */
+  if (!out.depth) return json({ ...out, summary: 'wire: nothing waiting' });
+
   /* The kill switch. The queue keeps filling while it is on, which is the
      whole design: pulling it costs the timeline its lateness and costs the
      record nothing. */

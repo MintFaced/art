@@ -28,10 +28,13 @@ delete process.env.CRON_SECRET;
 
 /* ---------------------------------------------------------- the fakes */
 const KV = new Map();
+const kvLog = []; // every command the store is sent, for counting
 function kv([cmd, ...a]) {
   const C = cmd.toUpperCase(); const g = (k) => KV.get(k);
+  kvLog.push(C);
   switch (C) {
     case 'GET': { const v = g(a[0]); return typeof v === 'string' ? v : null; }
+    case 'MGET': return a.map((k) => { const v = g(k); return typeof v === 'string' ? v : null; });
     case 'SET': if (a.includes('NX') && KV.has(a[0])) return null; KV.set(a[0], a[1]); return 'OK';
     case 'EXISTS': return KV.has(a[0]) ? 1 : 0;
     case 'INCR': { const v = Number(g(a[0]) || 0) + 1; KV.set(a[0], String(v)); return v; }
@@ -41,6 +44,7 @@ function kv([cmd, ...a]) {
     case 'SADD': { const s = g(a[0]) || new Set(); a.slice(1).forEach((x) => s.add(x)); KV.set(a[0], s); return 1; }
     case 'SREM': { const s = g(a[0]) || new Set(); a.slice(1).forEach((x) => s.delete(x)); KV.set(a[0], s); return 1; }
     case 'SMEMBERS': return [...(g(a[0]) || [])];
+    case 'SCARD': return (g(a[0]) || new Set()).size;
     default: throw new Error(`fake kv: ${C}`);
   }
 }
@@ -482,6 +486,38 @@ const found = spawnSync('git', ['grep', '-I', '-i', '-l', '-F', ...codeTerms.fla
 if (found.status === 0 || found.status === 1) is('no tracked file holds a made-up code, or the suggested one', found.stdout.trim(), '');
 else console.log('  skip the repo grep: no git here');
 is('no email, wire event or order record holds one either', codeTerms.slice(0, 4).filter((t) => [...mail.map((m) => `${m.subject}\n${m.text}`), ...wireQueue().map((ev) => JSON.stringify(ev)), ...[...KV.keys()].filter((k) => k.startsWith('commission:o:')).map((k) => KV.get(k))].join('\n').toUpperCase().includes(t)), []);
+
+console.log('\n— the cron\'s gate: one read on a quiet run —');
+{
+  const gateIds = () => [...(KV.get('commission:pending') || [])].sort();
+  const runCron = async (sweep) => { kvLog.length = 0; const r = await cron.GET(new Request(`https://mintface.art/api/cron/commissions?sweep=${sweep}`, auth)); return { j: await r.json(), said: [...kvLog] }; };
+  const Q = (await post({ action: 'create', spec: spec({ palette_id: 'site-1' }) })).j;
+  is('a new order goes on the gate', gateIds().includes(Q.id), true);
+  await asStudio('https://mintface.art/api/commission-admin', { id: Q.id, action: 'mark-paid', method: 'bank', note: 'gate test, paid by hand' });
+  is('… and comes off it when paid', gateIds().includes(Q.id), false);
+
+  kvLog.length = 0;
+  const all = await C.listOrders();
+  is('the console\'s list is one LRANGE and one MGET, not a GET per order', [all.length > 5, kvLog], [true, ['LRANGE', 'MGET']]);
+
+  KV.set('commission:pending', new Set());
+  const quiet = await runCron(0);
+  is('an empty gate: the run stops after one command, before the watcher or the index', [quiet.j.skipped, quiet.said], ['nothing waiting', ['SCARD']]);
+
+  const live = (await C.listOrders({ status: 'pending_payment' })).map((o) => o.id).sort();
+  const swept = await runCron(1);
+  is('the hourly sweep puts back orders the gate never heard of (made before it existed)', [live.length > 0, gateIds()], [true, live]);
+  is('… and reads the orders in one MGET', swept.said.filter((c) => c === 'GET' || c === 'MGET'), ['MGET']);
+
+  const R = (await post({ action: 'create', spec: spec({ palette_id: 'site-4' }) })).j;
+  const r0 = orderRec(R.id); r0.expires_at = new Date(Date.now() - 1000).toISOString();
+  KV.set(`commission:o:${R.id}`, JSON.stringify(r0));
+  const after = await runCron(0);
+  is('a quote that lapsed unopened leaves the gate, its record not rewritten', [after.j.dropped.includes(R.id), gateIds().includes(R.id), orderRec(R.id).status], [true, false, 'pending_payment']);
+  const steady = await runCron(0);
+  is('once the gate agrees, a run with orders waiting does not read the gate\'s members again', steady.said.filter((c) => c === 'SMEMBERS').length, 1);
+  is('… and sends nothing it should not: no nudges, nothing dropped', [steady.j.nudged, steady.j.dropped], [[], []]);
+}
 
 console.log('\n— nothing personal in public, and the secret kept —');
 const state = readFileSync(new URL('../../data/state.json', import.meta.url), 'utf8');
