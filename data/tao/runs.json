@@ -3,6 +3,80 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmx6n3h0w",
+   "at": "2026-12-02T21:30:17.456Z",
+   "ok": true,
+   "ms": 118711,
+   "blocks": {
+    "from": 25820496,
+    "to": 26545135,
+    "scanned": 724640
+   },
+   "chain_events": 1,
+   "changed_hands": {
+    "works": 1,
+    "sales": 1,
+    "transfers": 0,
+    "mints": 0
+   },
+   "wallets_affected": 2,
+   "tao": {
+    "live": 78290075,
+    "was": 78225336,
+    "delta": 64739,
+    "lost_to_sales": 305417,
+    "wallets": 3442
+   },
+   "register": {
+    "collectors": 3657,
+    "with_page": 803,
+    "private": 0,
+    "named": 1197
+   },
+   "classified": 1,
+   "unclassified": 0,
+   "events": 13074,
+   "owners_cursor_age_hours": 0.5,
+   "owners_cursor_blocks_behind": 101,
+   "files": 8,
+   "pages": 0,
+   "movements": [
+    {
+     "work": "xlife-33",
+     "title": "CC0 King",
+     "token": "33",
+     "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+     "qty": 1,
+     "at": "2026-12-02T20:18:11.000Z",
+     "block": 26544777,
+     "tx": "0x96db27fd7dd3e1ca8a09115eb4f517236a3c780384e001e7eec3112eed54603d",
+     "from": "0x64084d818a908d809d0754dc09e32834c048342b",
+     "to": "0x3f31a31c1426ba9ffb16da1e52d9f4d966d1d6f0",
+     "how": "sale",
+     "effect": "the seller loses every day this holding earned them; the buyer starts from zero",
+     "why": "Seaport 1.6"
+    }
+   ],
+   "movers": [
+    {
+     "address": "0x64084d818a908d809d0754dc09e32834c048342b",
+     "before": 430,
+     "after": 0,
+     "delta": -430,
+     "gained": 0,
+     "sales": 1,
+     "transfers": 0
+    },
+    {
+     "address": "0x3f31a31c1426ba9ffb16da1e52d9f4d966d1d6f0",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "gained": 1
+    }
+   ]
+  },
+  {
    "run_id": "rmx57nm7s",
    "at": "2026-12-01T21:30:17.272Z",
    "ok": true,
@@ -4602,49 +4676,6 @@
    "pages": 0,
    "movements": [],
    "movers": []
-  },
-  {
-   "run_id": "rmthr5l59",
-   "at": "2026-08-31T21:30:33.165Z",
-   "ok": true,
-   "ms": 28016,
-   "blocks": {
-    "from": 25820496,
-    "to": 25877960,
-    "scanned": 57465
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 72259358,
-    "was": 72129057,
-    "delta": 130301,
-    "lost_to_sales": 275319,
-    "wallets": 3437
-   },
-   "register": {
-    "collectors": 3680,
-    "with_page": 808,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13093,
-   "owners_cursor_age_hours": 48.5,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": [],
-   "alarms": [
-    "the ownership sweep has not finished for 48 hours ... its cursor is still on block 25863515, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
-   ]
   }
  ]
 }
