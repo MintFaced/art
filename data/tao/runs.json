@@ -3,6 +3,104 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxaxf1tp",
+   "at": "2026-12-05T21:30:18.493Z",
+   "ok": true,
+   "ms": 121729,
+   "blocks": {
+    "from": 25820496,
+    "to": 26566678,
+    "scanned": 746183
+   },
+   "chain_events": 2,
+   "changed_hands": {
+    "works": 2,
+    "sales": 2,
+    "transfers": 0,
+    "mints": 0
+   },
+   "wallets_affected": 3,
+   "tao": {
+    "live": 78484678,
+    "was": 78420417,
+    "delta": 64261,
+    "lost_to_sales": 306327,
+    "wallets": 3442
+   },
+   "register": {
+    "collectors": 3658,
+    "with_page": 804,
+    "private": 0,
+    "named": 1197
+   },
+   "classified": 2,
+   "unclassified": 0,
+   "events": 13076,
+   "owners_cursor_age_hours": 0.5,
+   "owners_cursor_blocks_behind": 101,
+   "files": 8,
+   "pages": 0,
+   "movements": [
+    {
+     "work": "xlife-11",
+     "title": "Resurrection of X",
+     "token": "11",
+     "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+     "qty": 1,
+     "at": "2026-12-05T21:27:11.000Z",
+     "block": 26566663,
+     "tx": "0x8f9e077bb591af776d471e45c35d2c61bc5a1125d3223e033bfb41d6a129324f",
+     "from": "0x6fad91115dc942e27a2325bad5e03c3bf2bce5fb",
+     "to": "0x2d29ee52e35de1382b8469c4e9590bfebae4b1e6",
+     "how": "sale",
+     "effect": "the seller loses every day this holding earned them; the buyer starts from zero",
+     "why": "Seaport 1.6"
+    },
+    {
+     "work": "xlife-33",
+     "title": "CC0 King",
+     "token": "33",
+     "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+     "qty": 1,
+     "at": "2026-12-05T21:27:47.000Z",
+     "block": 26566666,
+     "tx": "0x09b80eff91ac9f5e335e634ef94969e81cc71fae1db285851e617919b1ada169",
+     "from": "0x3f31a31c1426ba9ffb16da1e52d9f4d966d1d6f0",
+     "to": "0x2d29ee52e35de1382b8469c4e9590bfebae4b1e6",
+     "how": "sale",
+     "effect": "the seller loses every day this holding earned them; the buyer starts from zero",
+     "why": "Seaport 1.6"
+    }
+   ],
+   "movers": [
+    {
+     "address": "0x6fad91115dc942e27a2325bad5e03c3bf2bce5fb",
+     "before": 1846,
+     "after": 957,
+     "delta": -889,
+     "gained": 0,
+     "sales": 1,
+     "transfers": 0
+    },
+    {
+     "address": "0x3f31a31c1426ba9ffb16da1e52d9f4d966d1d6f0",
+     "before": 8,
+     "after": 0,
+     "delta": -8,
+     "gained": 0,
+     "sales": 1,
+     "transfers": 0
+    },
+    {
+     "address": "0x2d29ee52e35de1382b8469c4e9590bfebae4b1e6",
+     "before": 0,
+     "after": 0,
+     "delta": 0,
+     "gained": 2
+    }
+   ]
+  },
+  {
    "run_id": "rmx9hz69l",
    "at": "2026-12-04T21:30:17.337Z",
    "ok": true,
@@ -4632,49 +4730,6 @@
    "ok": false,
    "ms": 44484,
    "error": "the register rebuild failed: github write 422: {\"message\":\"Invalid request.\\n\\n\\\"sha\\\" wasn't supplied.\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#create-or-update-fi"
-  },
-  {
-   "run_id": "rmtm1hifj",
-   "at": "2026-09-03T21:30:50.383Z",
-   "ok": true,
-   "ms": 31425,
-   "blocks": {
-    "from": 25820496,
-    "to": 25899484,
-    "scanned": 78989
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 72454882,
-    "was": 72259358,
-    "delta": 195524,
-    "lost_to_sales": 275319,
-    "wallets": 3437
-   },
-   "register": {
-    "collectors": 3680,
-    "with_page": 808,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13093,
-   "owners_cursor_age_hours": 72.5,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": [],
-   "alarms": [
-    "the ownership sweep has not finished for 72 hours ... its cursor is still on block 25877863, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
-   ]
   }
  ]
 }
