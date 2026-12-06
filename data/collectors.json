@@ -1,6 +1,6 @@
 {
  "_note": "Derived from data/c/*.json. collectors.mintface.art reads this; nothing here is edited by hand. Fix the work record and rebuild.",
- "generated": "2026-12-05T21:32:15.178Z",
+ "generated": "2026-12-06T21:00:52.362Z",
  "threshold": {
   "min_works": 3,
   "or_any_unique": true
@@ -1154,7 +1154,7 @@
     "editions": 13,
     "collections": 3
    },
-   "first_collected": "2023-02-01T01:11:47.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 290434,
    "tao_rate": 209.4,
@@ -1329,6 +1329,27 @@
    "tao_rank": 140
   },
   {
+   "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
+   "ens": null,
+   "fwd": null,
+   "display_name": null,
+   "x": null,
+   "slug": "0x73924aa2",
+   "private": false,
+   "has_page": true,
+   "counts": {
+    "works": 13,
+    "one_of_ones": 13,
+    "editions": 0,
+    "collections": 1
+   },
+   "first_collected": "2026-10-17T10:07:59.000Z",
+   "last_collected": "2026-12-06T09:17:23.000Z",
+   "tao": 0,
+   "tao_rate": 0,
+   "tao_rank": 3204
+  },
+  {
    "address": "0x18e0f9aadde970d74430cc8636a381ccfcd1f559",
    "ens": null,
    "fwd": null,
@@ -1343,7 +1364,7 @@
     "editions": 9,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 498259,
    "tao_rate": 355.8,
@@ -1560,27 +1581,6 @@
    "tao_rank": 3204
   },
   {
-   "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
-   "ens": null,
-   "fwd": null,
-   "display_name": null,
-   "x": null,
-   "slug": "0x73924aa2",
-   "private": false,
-   "has_page": true,
-   "counts": {
-    "works": 12,
-    "one_of_ones": 12,
-    "editions": 0,
-    "collections": 1
-   },
-   "first_collected": "2026-10-17T10:07:59.000Z",
-   "last_collected": "2026-12-05T18:19:23.000Z",
-   "tao": 0,
-   "tao_rate": 0,
-   "tao_rank": 3204
-  },
-  {
    "address": "0x257984b6b5bcfd665532649450242d4df1eb304f",
    "ens": "_xo.eth",
    "fwd": null,
@@ -1616,7 +1616,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 504846,
    "tao_rate": 360,
@@ -1911,7 +1911,7 @@
     "editions": 9,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 268264,
    "tao_rate": 192.6,
@@ -2205,7 +2205,7 @@
     "editions": 9,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 155309,
    "tao_rate": 115.2,
@@ -2247,7 +2247,7 @@
     "editions": 9,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 147050,
    "tao_rate": 106.8,
@@ -2373,7 +2373,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 141343,
    "tao_rate": 102.6,
@@ -2394,7 +2394,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 147183,
    "tao_rate": 106.8,
@@ -2436,7 +2436,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 141344,
    "tao_rate": 102.6,
@@ -2457,7 +2457,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 141343,
    "tao_rate": 102.6,
@@ -2499,7 +2499,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 141340,
    "tao_rate": 102.6,
@@ -2520,7 +2520,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 141343,
    "tao_rate": 102.6,
@@ -2563,7 +2563,7 @@
     "editions": 8,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 141341,
    "tao_rate": 102.6,
@@ -4033,7 +4033,7 @@
     "editions": 5,
     "collections": 2
    },
-   "first_collected": "2023-01-31T01:33:11.000000Z",
+   "first_collected": "2023-02-02T23:17:47.000000Z",
    "last_collected": "2024-04-05T23:31:47.000000Z",
    "tao": 125215,
    "tao_rate": 90,
