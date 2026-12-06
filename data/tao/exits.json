@@ -1,6 +1,6 @@
 {
  "_note": "Every exit, with the verdict that decided whether its TAO was taken back.",
- "generated": "2026-12-05T21:32:05.000Z",
+ "generated": "2026-12-06T21:31:55.000Z",
  "exits": [
   {
    "address": "0xcf79b7ba24c70341e3fd5409381e1f00aab275d9",
@@ -23321,6 +23321,28 @@
    "verdict": "sale",
    "tao": 13,
    "work": "xlife-33"
+  },
+  {
+   "address": "0x2d29ee52e35de1382b8469c4e9590bfebae4b1e6",
+   "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+   "token": "33",
+   "qty": 1,
+   "at": 1796506595,
+   "tx": "0x2d43238a139afead230966369e46a26d419143cbbb2e7fb6b219e5d0879edc1b",
+   "verdict": "transfer",
+   "tao": 0,
+   "work": "xlife-33"
+  },
+  {
+   "address": "0x2d29ee52e35de1382b8469c4e9590bfebae4b1e6",
+   "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+   "token": "11",
+   "qty": 1,
+   "at": 1796506595,
+   "tx": "0x2d43238a139afead230966369e46a26d419143cbbb2e7fb6b219e5d0879edc1b",
+   "verdict": "transfer",
+   "tao": 0,
+   "work": "xlife-11"
   }
  ]
 }
