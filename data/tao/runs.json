@@ -3,6 +3,261 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxdsaq8r",
+   "at": "2026-12-07T21:30:17.307Z",
+   "ok": true,
+   "ms": 116483,
+   "blocks": {
+    "from": 25820496,
+    "to": 26581043,
+    "scanned": 760548
+   },
+   "chain_events": 13,
+   "changed_hands": {
+    "works": 13,
+    "sales": 0,
+    "transfers": 0,
+    "mints": 13
+   },
+   "wallets_affected": 2,
+   "tao": {
+    "live": 78615049,
+    "was": 78549840,
+    "delta": 65209,
+    "lost_to_sales": 306327,
+    "wallets": 3444
+   },
+   "register": {
+    "collectors": 3658,
+    "with_page": 804,
+    "private": 0,
+    "named": 1197
+   },
+   "classified": 0,
+   "unclassified": 0,
+   "events": 13091,
+   "owners_cursor_age_hours": 24.5,
+   "owners_cursor_blocks_behind": 7284,
+   "files": 7,
+   "pages": 0,
+   "movements": [
+    {
+     "work": "seize-and-share-cc0-the-movie-2204",
+     "title": "CC0 The Movie",
+     "token": "2184",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:19:11.000Z",
+     "block": 26576200,
+     "tx": "0x5c96199d1385c8cdf9bb8574e52977f5c1135f8b9268f5f32b8d8e1d2bd3b297",
+     "from": null,
+     "to": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-stored-digital-value-1830",
+     "title": "Stored Digital Value",
+     "token": "1828",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:19:11.000Z",
+     "block": 26576200,
+     "tx": "0x5c96199d1385c8cdf9bb8574e52977f5c1135f8b9268f5f32b8d8e1d2bd3b297",
+     "from": null,
+     "to": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-10k-buidling-643",
+     "title": "10k Buidling",
+     "token": "638",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:19:11.000Z",
+     "block": 26576200,
+     "tx": "0x5c96199d1385c8cdf9bb8574e52977f5c1135f8b9268f5f32b8d8e1d2bd3b297",
+     "from": null,
+     "to": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-trashyad-2592",
+     "title": "TRASHYAD",
+     "token": "2542",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:19:11.000Z",
+     "block": 26576200,
+     "tx": "0x5c96199d1385c8cdf9bb8574e52977f5c1135f8b9268f5f32b8d8e1d2bd3b297",
+     "from": null,
+     "to": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-nights-dawn-2382",
+     "title": "Nights Dawn",
+     "token": "2382",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:19:11.000Z",
+     "block": 26576200,
+     "tx": "0x5c96199d1385c8cdf9bb8574e52977f5c1135f8b9268f5f32b8d8e1d2bd3b297",
+     "from": null,
+     "to": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1157",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:19:11.000Z",
+     "block": 26576200,
+     "tx": "0x5c96199d1385c8cdf9bb8574e52977f5c1135f8b9268f5f32b8d8e1d2bd3b297",
+     "from": null,
+     "to": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-rememes-3252",
+     "title": "ReMemes",
+     "token": "2886",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-accessdenied-mp4-2882",
+     "title": "AccessDenied.mp4",
+     "token": "2779",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-trashyad-2592",
+     "title": "TRASHYAD",
+     "token": "2522",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-birth-of-gm-543",
+     "title": "Birth of gm",
+     "token": "523",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-10kseized-488",
+     "title": "10kSeized",
+     "token": "480",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-a-meditation-on-gn-478",
+     "title": "A Meditation on gn",
+     "token": "423",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    },
+    {
+     "work": "seize-and-share-mint-face-367",
+     "title": "Mint Face",
+     "token": "297",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-07T05:20:59.000Z",
+     "block": 26576209,
+     "tx": "0x547be1bdc29666151c7b1589b69845d396ff579f74b609ec962836f79b6480b0",
+     "from": null,
+     "to": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "how": "mint",
+     "effect": "accrual starts for the receiver; nothing accrued before it",
+     "why": "not yet read ... treated as a transfer until it is"
+    }
+   ],
+   "movers": [
+    {
+     "address": "0xd7192081e5f481364c190022f0012a729fba37a5",
+     "before": 2391,
+     "after": 2415,
+     "delta": 24,
+     "gained": 7
+    },
+    {
+     "address": "0x85f0a0bb2ef4192bcd79a20c47b26096c99a9907",
+     "before": 0,
+     "after": 17,
+     "delta": 17,
+     "gained": 6
+    }
+   ],
+   "alarms": [
+    "the ownership sweep has not finished for 25 hours ... its cursor is on block 26573759, 7,284 behind tonight's head of 26581043, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
+   ]
+  },
+  {
    "run_id": "rmxccuvh8",
    "at": "2026-12-06T21:30:17.180Z",
    "ok": true,
@@ -4767,50 +5022,6 @@
    ],
    "alarms": [
     "the site is serving an ownership cursor of block 25913729 while the repo is on 25920906 ... mintface.art does not deploy from GitHub, so its static data is frozen at the last hand-run deploy. `vercel deploy --prod` in ~/dev/art publishes what the crons have written since."
-   ]
-  },
-  {
-   "run_id": "rmtowci5t",
-   "at": "2026-09-05T21:30:17.201Z",
-   "ok": true,
-   "ms": 31735,
-   "blocks": {
-    "from": 25820496,
-    "to": 25913830,
-    "scanned": 93335
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 72585198,
-    "was": 72454882,
-    "delta": 130316,
-    "lost_to_sales": 275319,
-    "wallets": 3437
-   },
-   "register": {
-    "collectors": 3677,
-    "with_page": 807,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13093,
-   "owners_cursor_age_hours": 0.5,
-   "owners_cursor_blocks_behind": 101,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": [],
-   "alarms": [
-    "the site is serving an ownership cursor of block 25899384 while the repo is on 25913729 ... mintface.art does not deploy from GitHub, so its static data is frozen at the last hand-run deploy. `vercel deploy --prod` in ~/dev/art publishes what the crons have written since."
    ]
   }
  ]
