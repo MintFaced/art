@@ -3,6 +3,50 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxf7qkvi",
+   "at": "2026-12-08T21:30:17.262Z",
+   "ok": true,
+   "ms": 116795,
+   "blocks": {
+    "from": 25820496,
+    "to": 26588163,
+    "scanned": 767668
+   },
+   "chain_events": 0,
+   "changed_hands": {
+    "works": 0,
+    "sales": 0,
+    "transfers": 0,
+    "mints": 0
+   },
+   "wallets_affected": 0,
+   "tao": {
+    "live": 78680276,
+    "was": 78615049,
+    "delta": 65227,
+    "lost_to_sales": 306327,
+    "wallets": 3444
+   },
+   "register": {
+    "collectors": 3658,
+    "with_page": 804,
+    "private": 0,
+    "named": 1197
+   },
+   "classified": 0,
+   "unclassified": 0,
+   "events": 13091,
+   "owners_cursor_age_hours": 48.5,
+   "owners_cursor_blocks_behind": 14404,
+   "files": 5,
+   "pages": 0,
+   "movements": [],
+   "movers": [],
+   "alarms": [
+    "the ownership sweep has not finished for 49 hours ... its cursor is on block 26573759, 14,404 behind tonight's head of 26588163, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
+   ]
+  },
+  {
    "run_id": "rmxdsaq8r",
    "at": "2026-12-07T21:30:17.307Z",
    "ok": true,
@@ -4945,83 +4989,6 @@
    "movers": [],
    "alarms": [
     "the site is serving an ownership cursor of block 25920906 while the repo is on 25928073 ... mintface.art does not deploy from GitHub, so its static data is frozen at the last hand-run deploy. `vercel deploy --prod` in ~/dev/art publishes what the crons have written since."
-   ]
-  },
-  {
-   "run_id": "rmtqbscu1",
-   "at": "2026-09-06T21:30:17.209Z",
-   "ok": true,
-   "ms": 41729,
-   "blocks": {
-    "from": 25820496,
-    "to": 25921007,
-    "scanned": 100512
-   },
-   "chain_events": 1,
-   "changed_hands": {
-    "works": 1,
-    "sales": 1,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 2,
-   "tao": {
-    "live": 72648874,
-    "was": 72585198,
-    "delta": 63676,
-    "lost_to_sales": 276816,
-    "wallets": 3438
-   },
-   "register": {
-    "collectors": 3677,
-    "with_page": 807,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 1,
-   "unclassified": 0,
-   "events": 13094,
-   "owners_cursor_age_hours": 0.5,
-   "owners_cursor_blocks_behind": 101,
-   "files": 10,
-   "pages": 1,
-   "movements": [
-    {
-     "work": "seize-and-share-certificate-of-mint-1918",
-     "title": "Certificate of Mint",
-     "token": "1842",
-     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
-     "qty": 1,
-     "at": "2026-09-05T21:53:35.000Z",
-     "block": 25913946,
-     "tx": "0xc66e9289adbaf007bb2c1d4a68a3be2b33b0f8224918ba9380c29d91bc38ed38",
-     "from": "0xe1ddc7f1a171f927ef4b79e55d1d0838308ad4a5",
-     "to": "0xa3e2aea3627920b387d3db5249538c16e6b8f9cb",
-     "how": "sale",
-     "effect": "the seller loses every day this holding earned them; the buyer starts from zero",
-     "why": "Seaport 1.6"
-    }
-   ],
-   "movers": [
-    {
-     "address": "0xe1ddc7f1a171f927ef4b79e55d1d0838308ad4a5",
-     "before": 5988,
-     "after": 4503,
-     "delta": -1485,
-     "gained": 0,
-     "sales": 1,
-     "transfers": 0
-    },
-    {
-     "address": "0xa3e2aea3627920b387d3db5249538c16e6b8f9cb",
-     "before": 0,
-     "after": 4,
-     "delta": 4,
-     "gained": 1
-    }
-   ],
-   "alarms": [
-    "the site is serving an ownership cursor of block 25913729 while the repo is on 25920906 ... mintface.art does not deploy from GitHub, so its static data is frozen at the last hand-run deploy. `vercel deploy --prod` in ~/dev/art publishes what the crons have written since."
    ]
   }
  ]
