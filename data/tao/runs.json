@@ -3,6 +3,98 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxgn6fkx",
+   "at": "2026-12-09T21:30:17.313Z",
+   "ok": true,
+   "ms": 126694,
+   "blocks": {
+    "from": 25820496,
+    "to": 26595322,
+    "scanned": 774827
+   },
+   "chain_events": 2,
+   "changed_hands": {
+    "works": 2,
+    "sales": 0,
+    "transfers": 2,
+    "mints": 0
+   },
+   "wallets_affected": 2,
+   "tao": {
+    "live": 78745501,
+    "was": 78680276,
+    "delta": 65225,
+    "lost_to_sales": 306327,
+    "wallets": 3445
+   },
+   "register": {
+    "collectors": 3658,
+    "with_page": 804,
+    "private": 0,
+    "named": 1197
+   },
+   "classified": 1,
+   "unclassified": 0,
+   "events": 13093,
+   "owners_cursor_age_hours": 72.5,
+   "owners_cursor_blocks_behind": 21563,
+   "files": 8,
+   "pages": 0,
+   "movements": [
+    {
+     "work": "xlife-48",
+     "title": "Freedom Enjoyoor",
+     "token": "48",
+     "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+     "qty": 1,
+     "at": "2026-12-09T11:47:35.000Z",
+     "block": 26592425,
+     "tx": "0x3a6f42b55074ce71f2c957ea9ce2cad17d77911077a6e887346f88c380960e02",
+     "from": "0x1b7ae74bc43cecea4358d3f154b75236d4e65dc8",
+     "to": "0xec1b2c6859fbf6529944079fbef77d664f1bdb2f",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "xlife-62",
+     "title": "I AM TECH SUPPORT",
+     "token": "62",
+     "contract": "0x8f6ee5787a60959c8daf3d35fa48fd0c49bcca2a",
+     "qty": 1,
+     "at": "2026-12-09T11:47:35.000Z",
+     "block": 26592425,
+     "tx": "0x3a6f42b55074ce71f2c957ea9ce2cad17d77911077a6e887346f88c380960e02",
+     "from": "0x1b7ae74bc43cecea4358d3f154b75236d4e65dc8",
+     "to": "0xec1b2c6859fbf6529944079fbef77d664f1bdb2f",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    }
+   ],
+   "movers": [
+    {
+     "address": "0x1b7ae74bc43cecea4358d3f154b75236d4e65dc8",
+     "before": 907,
+     "after": 912,
+     "delta": 5,
+     "gained": 0,
+     "sales": 0,
+     "transfers": 2
+    },
+    {
+     "address": "0xec1b2c6859fbf6529944079fbef77d664f1bdb2f",
+     "before": 0,
+     "after": 3,
+     "delta": 3,
+     "gained": 2
+    }
+   ],
+   "alarms": [
+    "the ownership sweep has not finished for 73 hours ... its cursor is on block 26573759, 21,563 behind tonight's head of 26595322, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
+   ]
+  },
+  {
    "run_id": "rmxf7qkvi",
    "at": "2026-12-08T21:30:17.262Z",
    "ok": true,
@@ -4946,50 +5038,6 @@
    "pages": 0,
    "movements": [],
    "movers": []
-  },
-  {
-   "run_id": "rmtrr87ie",
-   "at": "2026-09-07T21:30:17.222Z",
-   "ok": true,
-   "ms": 38389,
-   "blocks": {
-    "from": 25820496,
-    "to": 25928173,
-    "scanned": 107678
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 72714045,
-    "was": 72648874,
-    "delta": 65171,
-    "lost_to_sales": 276816,
-    "wallets": 3438
-   },
-   "register": {
-    "collectors": 3678,
-    "with_page": 806,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13094,
-   "owners_cursor_age_hours": 0.5,
-   "owners_cursor_blocks_behind": 100,
-   "files": 6,
-   "pages": 0,
-   "movements": [],
-   "movers": [],
-   "alarms": [
-    "the site is serving an ownership cursor of block 25920906 while the repo is on 25928073 ... mintface.art does not deploy from GitHub, so its static data is frozen at the last hand-run deploy. `vercel deploy --prod` in ~/dev/art publishes what the crons have written since."
-   ]
   }
  ]
 }
