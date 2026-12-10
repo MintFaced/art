@@ -3,6 +3,215 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxi2ma6r",
+   "at": "2026-12-10T21:30:17.235Z",
+   "ok": true,
+   "ms": 126931,
+   "blocks": {
+    "from": 25820496,
+    "to": 26602501,
+    "scanned": 782006
+   },
+   "chain_events": 8,
+   "changed_hands": {
+    "works": 8,
+    "sales": 0,
+    "transfers": 8,
+    "mints": 0
+   },
+   "wallets_affected": 5,
+   "tao": {
+    "live": 78810723,
+    "was": 78745501,
+    "delta": 65222,
+    "lost_to_sales": 306327,
+    "wallets": 3446
+   },
+   "register": {
+    "collectors": 3658,
+    "with_page": 804,
+    "private": 0,
+    "named": 1197
+   },
+   "classified": 4,
+   "unclassified": 0,
+   "events": 13101,
+   "owners_cursor_age_hours": 96.5,
+   "owners_cursor_blocks_behind": 28742,
+   "files": 8,
+   "pages": 0,
+   "movements": [
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1397",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T18:32:59.000Z",
+     "block": 26601617,
+     "tx": "0xa9201f881cfd7b525ed99b67c9627e0b63d09e0827d13c7a0100a46c32442df0",
+     "from": "0x2d13271c668d31e0ddd4563727e871f82dceb41c",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1398",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T18:32:59.000Z",
+     "block": 26601617,
+     "tx": "0xa9201f881cfd7b525ed99b67c9627e0b63d09e0827d13c7a0100a46c32442df0",
+     "from": "0x2d13271c668d31e0ddd4563727e871f82dceb41c",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1371",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T19:00:35.000Z",
+     "block": 26601754,
+     "tx": "0x385c5bbc9672c16127c6f797f1d6e2645a5feff77558341fd81717a6af173b4d",
+     "from": "0x4943cc7813da1697265fded90a2bfb749eba0d89",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1372",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T19:00:35.000Z",
+     "block": 26601754,
+     "tx": "0x385c5bbc9672c16127c6f797f1d6e2645a5feff77558341fd81717a6af173b4d",
+     "from": "0x4943cc7813da1697265fded90a2bfb749eba0d89",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1162",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T19:00:47.000Z",
+     "block": 26601755,
+     "tx": "0x860292167b5937d0483524431f9e08508f79723fb4d3d51a6654adcec77092d3",
+     "from": "0x330bce303d27df0eb1b856da3464278db1db1ac5",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1163",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T19:00:47.000Z",
+     "block": 26601755,
+     "tx": "0x860292167b5937d0483524431f9e08508f79723fb4d3d51a6654adcec77092d3",
+     "from": "0x330bce303d27df0eb1b856da3464278db1db1ac5",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1369",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T19:02:35.000Z",
+     "block": 26601764,
+     "tx": "0xc65098cbe4d342514941ef1692abd87214e1172a8d3d397aafddbbe87c375359",
+     "from": "0x692997405c1cebbc56ff3416fa0b59ab97fac696",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    },
+    {
+     "work": "seize-and-share-freedom-to-live-1654",
+     "title": "Freedom to Live",
+     "token": "1370",
+     "contract": "0xe63f4e6ce4110a2fad3de9ed38e7ea5858eb953b",
+     "qty": 1,
+     "at": "2026-12-10T19:02:35.000Z",
+     "block": 26601764,
+     "tx": "0xc65098cbe4d342514941ef1692abd87214e1172a8d3d397aafddbbe87c375359",
+     "from": "0x692997405c1cebbc56ff3416fa0b59ab97fac696",
+     "to": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    }
+   ],
+   "movers": [
+    {
+     "address": "0x2d13271c668d31e0ddd4563727e871f82dceb41c",
+     "before": 12900,
+     "after": 12908,
+     "delta": 8,
+     "gained": 0,
+     "sales": 0,
+     "transfers": 2
+    },
+    {
+     "address": "0x4943cc7813da1697265fded90a2bfb749eba0d89",
+     "before": 12902,
+     "after": 12909,
+     "delta": 7,
+     "gained": 0,
+     "sales": 0,
+     "transfers": 2
+    },
+    {
+     "address": "0x330bce303d27df0eb1b856da3464278db1db1ac5",
+     "before": 12905,
+     "after": 12912,
+     "delta": 7,
+     "gained": 0,
+     "sales": 0,
+     "transfers": 2
+    },
+    {
+     "address": "0x692997405c1cebbc56ff3416fa0b59ab97fac696",
+     "before": 12902,
+     "after": 12909,
+     "delta": 7,
+     "gained": 0,
+     "sales": 0,
+     "transfers": 2
+    },
+    {
+     "address": "0x9a9aee67a607276783a04a880b3b4d30af463efd",
+     "before": 0,
+     "after": 3,
+     "delta": 3,
+     "gained": 8
+    }
+   ],
+   "alarms": [
+    "the ownership sweep has not finished for 97 hours ... its cursor is on block 26573759, 28,742 behind tonight's head of 26602501, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
+   ]
+  },
+  {
    "run_id": "rmxgn6fkx",
    "at": "2026-12-09T21:30:17.313Z",
    "ok": true,
@@ -4979,47 +5188,6 @@
     "live": 72844394,
     "was": 72779219,
     "delta": 65175,
-    "lost_to_sales": 276816,
-    "wallets": 3438
-   },
-   "register": {
-    "collectors": 3678,
-    "with_page": 806,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13094,
-   "owners_cursor_age_hours": 0.5,
-   "owners_cursor_blocks_behind": 101,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": []
-  },
-  {
-   "run_id": "rmtt6o25p",
-   "at": "2026-09-08T21:30:17.197Z",
-   "ok": true,
-   "ms": 44997,
-   "blocks": {
-    "from": 25820496,
-    "to": 25935343,
-    "scanned": 114848
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 72779219,
-    "was": 72714045,
-    "delta": 65174,
     "lost_to_sales": 276816,
     "wallets": 3438
    },
