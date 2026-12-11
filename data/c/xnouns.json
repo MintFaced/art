@@ -9,11 +9,11 @@
  "statement": "Nouns with the X factor. A new XNouns is born every 8 hours, 8 minutes and 8 seconds, auctioned one at a time. The work is a CC0 derivative celebrating the glitch origins of XCOPY and the artistic freedom of Nouns, made by and for XCOPY-enjoyooors. xnouns.xyz",
  "notes": "Collector-tracked. Enumerated from chain; holders feed the collector register. Not shown on mintface.art until Ryan says otherwise.",
  "counts": {
-  "works": 547,
-  "acquired": 401,
+  "works": 558,
+  "acquired": 408,
   "burned": 51,
-  "available": 84,
-  "vaulted": 11
+  "available": 87,
+  "vaulted": 12
  },
  "contracts": [
   {
@@ -21794,11 +21794,504 @@
    "listed_on": null,
    "reserve": null,
    "collector": {
-    "address": "0x73924Aa28f23256D994E20803a6C63d9dd056d7d",
+    "address": "0x2d9cBC4ECFBd1B8F66Aa798FD51585AE058dAA8B",
     "ens": null,
     "display_name": null,
     "note": null,
-    "acquired": "2026-12-06T09:17:23.000Z"
+    "acquired": "2026-12-06T22:45:59.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-06T22:45:59.000Z",
+   "mint_tx": "0x961a9a2e96bbb8effb3aa713d93bacf0887eb85b64892ed5adbdfac878851f91",
+   "id": "xnouns-547",
+   "collection": "xnouns",
+   "title": "XNouns #547",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "547",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=547&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-dark.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-grayscale-7.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-txt-noun.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-turing.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-black.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-06T22:45:59.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-07T07:13:47.000Z",
+   "mint_tx": "0x505fbc83c54f57009190ce54c93da0643a54d30f86f149cbc0b39a5ddb02094c",
+   "id": "xnouns-548",
+   "collection": "xnouns",
+   "title": "XNouns #548",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "548",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=548&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-warm.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-gold.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-bird-flying.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-peanut.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-no-frame.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "available",
+   "held_by": "mintface.eth",
+   "listed_on": null,
+   "reserve": null,
+   "collector": null
+  },
+  {
+   "minted_onchain": "2026-12-07T07:13:47.000Z",
+   "mint_tx": "0x505fbc83c54f57009190ce54c93da0643a54d30f86f149cbc0b39a5ddb02094c",
+   "id": "xnouns-549",
+   "collection": "xnouns",
+   "title": "XNouns #549",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "549",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=549&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-dark.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-yellow.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-matrix-white.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-skilift.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-pink.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0xdba7da449c3c6e3c2c67c7d30673d1ee82491c80",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-07T07:13:47.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-07T20:13:11.000Z",
+   "mint_tx": "0x5d29b3866945758f341cdb17f37219794ffbe21759adda04acc6965bd98a5145",
+   "id": "xnouns-550",
+   "collection": "xnouns",
+   "title": "XNouns #550",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "550",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=550&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-x.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-redpinkish.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-glasses.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-bank.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-black.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-07T20:13:11.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-09T11:06:35.000Z",
+   "mint_tx": "0x62498aedc595b7d9ff60267c90f43b2e033ce9b9acb3aeae9199dcc438d21a5b",
+   "id": "xnouns-551",
+   "collection": "xnouns",
+   "title": "XNouns #551",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "551",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=551&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-warm.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-blue-sky.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-snowflake.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-outlet.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-purple.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "vaulted",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": null
+  },
+  {
+   "minted_onchain": "2026-12-09T11:06:35.000Z",
+   "mint_tx": "0x62498aedc595b7d9ff60267c90f43b2e033ce9b9acb3aeae9199dcc438d21a5b",
+   "id": "xnouns-552",
+   "collection": "xnouns",
+   "title": "XNouns #552",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "552",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=552&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-x.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-computerblue.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-checkers-big-red-cold.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-earth.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-pink.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0x0bc3807ec262cb779b38d65b38158acc3bfede10",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-09T11:06:35.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-09T11:06:35.000Z",
+   "mint_tx": "0x62498aedc595b7d9ff60267c90f43b2e033ce9b9acb3aeae9199dcc438d21a5b",
+   "id": "xnouns-553",
+   "collection": "xnouns",
+   "title": "XNouns #553",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "553",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=553&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-x-top-right.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-bege-bsod.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-body-gradient-pride.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-diamond-red.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-no-frame.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "available",
+   "held_by": "mintface.eth",
+   "listed_on": null,
+   "reserve": null,
+   "collector": null
+  },
+  {
+   "minted_onchain": "2026-12-10T03:33:35.000Z",
+   "mint_tx": "0x784545a41fced31522837bfdc277976a4adee1c775ee60c0567a03cfefc5fd42",
+   "id": "xnouns-554",
+   "collection": "xnouns",
+   "title": "XNouns #554",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "554",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=554&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-x-top-left.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-peachy-b.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-bling-anchor.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-chocolate.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-pink.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "available",
+   "held_by": "mintface.eth",
+   "listed_on": null,
+   "reserve": null,
+   "collector": null
+  },
+  {
+   "minted_onchain": "2026-12-10T14:14:47.000Z",
+   "mint_tx": "0x2370415490a8e4d75985d2166aa24621189bf6a543af8745a86acc3042462c7e",
+   "id": "xnouns-555",
+   "collection": "xnouns",
+   "title": "XNouns #555",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "555",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=555&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-dark.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-peachy-a.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-stripes-blue-med.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-toiletpaper-full.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-zeros.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-10T14:14:47.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-11T05:15:47.000Z",
+   "mint_tx": "0x0d21166aa6a8385bb76fb5be6b5c372e10d5e12f04395a0970df1f21ae82259f",
+   "id": "xnouns-556",
+   "collection": "xnouns",
+   "title": "XNouns #556",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "556",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=556&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-x.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-orange-yellow.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-snowflake.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-queencrown.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-black.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0xdba7da449c3c6e3c2c67c7d30673d1ee82491c80",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-11T05:15:47.000Z"
+   }
+  },
+  {
+   "minted_onchain": "2026-12-11T13:52:47.000Z",
+   "mint_tx": "0xc7cb94f19bd53b4fd46765c224e732f174792f8d5af1b8cbab07f8455216c9bb",
+   "id": "xnouns-557",
+   "collection": "xnouns",
+   "title": "XNouns #557",
+   "statement": "XNouns celebrates the glitch origins of XCOPY combined with the artistic freedom of Nouns.",
+   "edition": {
+    "type": "1/1"
+   },
+   "digital": {
+    "chain": "ethereum",
+    "standard": "ERC-721",
+    "contract": "0x2969Eca285C9acD0B7EeDEbE7714C4D913700794",
+    "token_id": "557",
+    "image": "https://api.zora.co/renderer/stack-images?contractAddress=0x8404010b9f9423b952ae74c0e51459ff18a049d2&tokenId=557&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f0_backgrounds%2fbg-x-top-left.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f4_bodies%2fbody-teal-light.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f3_accessories%2faccessory-aardvark.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f1_heads%2fhead-kangaroo.png&images=ipfs%3a%2f%2fbafybeiee6nlphylqmempvpxhfvmfc2avmtqfejwqokkceraepam4mn4swe%2f2_glasses%2fglasses-square-zeros.png",
+    "animation": null,
+    "image_details": null,
+    "external_url": null
+   },
+   "physical": {
+    "exists": null,
+    "width_cm": null,
+    "height_cm": null,
+    "depth_cm": null,
+    "ready_to_hang": null,
+    "framed": null,
+    "certificate": null,
+    "packaging": "Ships boxed/crated, freight included"
+   },
+   "pricing_nzd": {
+    "digital": null,
+    "painting": null,
+    "both": null
+   },
+   "status": "acquired",
+   "held_by": null,
+   "listed_on": null,
+   "reserve": null,
+   "collector": {
+    "address": "0x73924aa28f23256d994e20803a6c63d9dd056d7d",
+    "ens": null,
+    "display_name": null,
+    "note": null,
+    "acquired": "2026-12-11T13:52:47.000Z"
    }
   }
  ],
