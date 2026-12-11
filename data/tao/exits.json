@@ -1,6 +1,6 @@
 {
  "_note": "Every exit, with the verdict that decided whether its TAO was taken back.",
- "generated": "2026-12-10T21:32:01.000Z",
+ "generated": "2026-12-11T21:32:04.000Z",
  "exits": [
   {
    "address": "0xcf79b7ba24c70341e3fd5409381e1f00aab275d9",
@@ -23453,6 +23453,28 @@
    "verdict": "transfer",
    "tao": 6455,
    "work": "seize-and-share-freedom-to-live-1654"
+  },
+  {
+   "address": "0xea98a37ce62f2342a3eb0ad9edd9181c383d8958",
+   "contract": "0x33fd426905f149f8376e227d0c9d3340aad17af1",
+   "token": "362",
+   "qty": 1,
+   "at": 1796939411,
+   "tx": "0xea8e9e6117a60ccef748d6b8b527cf262253af2612cef6322d11354b1be47de8",
+   "verdict": "sale",
+   "tao": 592,
+   "work": "id-please-362"
+  },
+  {
+   "address": "0xe8fe99667a70fe2573a1779865d4698a5d110e57",
+   "contract": "0x33fd426905f149f8376e227d0c9d3340aad17af1",
+   "token": "362",
+   "qty": 1,
+   "at": 1796957675,
+   "tx": "0xe672934eb713161c5258f7aa8d5628b69a586041b91050f0b220c774cccb67aa",
+   "verdict": "sale",
+   "tao": 2409,
+   "work": "id-please-362"
   }
  ]
 }
