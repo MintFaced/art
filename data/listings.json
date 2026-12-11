@@ -1,18 +1,18 @@
 {
  "_note": "Live listing prices read from chain. Written by api/cron/listings.js and scripts/sync-listings.mjs; the site prefers these over the catalogue figure.",
- "generated": "2026-12-10T20:04:42.805Z",
+ "generated": "2026-12-11T20:05:05.727Z",
  "sources": [
   "foundation",
   "opensea"
  ],
  "counts": {
   "checked": 1422,
-  "owner_unresolved": 74,
-  "escrowed": 30,
+  "owner_unresolved": 81,
+  "escrowed": 29,
   "priced": 68,
   "auction": 21,
   "opensea": 59,
-  "carried_forward": 2
+  "carried_forward": 3
  },
  "works": {
   "geodetic-world-2": {
@@ -22,12 +22,6 @@
    "price_wei": "50000000000000000",
    "seller": "0xd40b63bf04a44e43fbfe5784bcf22acaab34a180",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/2"
-  },
-  "geodetic-world-3": {
-   "venue": "foundation",
-   "kind": "auction",
-   "auction_id": "356130",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/3"
   },
   "geodetic-world-5": {
    "venue": "foundation",
@@ -71,6 +65,12 @@
    "auction_id": "356139",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/20"
   },
+  "geodetic-world-21": {
+   "venue": "foundation",
+   "kind": "auction",
+   "auction_id": "356140",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/21"
+  },
   "geodetic-world-22": {
    "venue": "foundation",
    "kind": "auction",
@@ -101,17 +101,17 @@
    "auction_id": "358495",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/33"
   },
+  "geodetic-world-41": {
+   "venue": "foundation",
+   "kind": "auction",
+   "auction_id": "358508",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/41"
+  },
   "geodetic-world-51": {
    "venue": "foundation",
    "kind": "auction",
    "auction_id": "358659",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/51"
-  },
-  "geodetic-world-58": {
-   "venue": "foundation",
-   "kind": "auction",
-   "auction_id": "358664",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/58"
   },
   "geodetic-world-80": {
    "venue": "foundation",
@@ -178,12 +178,6 @@
    "price_wei": "500000000000000000",
    "seller": "0xd40b63bf04a44e43fbfe5784bcf22acaab34a180",
    "url": "https://foundation.app/mint/eth/0xe63f4E6CE4110A2faD3DE9ed38e7eA5858EB953b/365"
-  },
-  "seize-and-share-aicopy-409": {
-   "venue": "foundation",
-   "kind": "auction",
-   "auction_id": "232896",
-   "url": "https://foundation.app/mint/eth/0xe63f4E6CE4110A2faD3DE9ed38e7eA5858EB953b/409"
   },
   "seize-and-share-gm-518": {
    "venue": "foundation",
@@ -732,18 +726,25 @@
    "expires": "2027-02-19T06:29:25.000Z",
    "url": "https://opensea.io/item/ethereum/0x3ee441f307c4bf147849d15457339d6116bb8373/1"
   },
-  "geodetic-world-21": {
+  "seize-and-share-aicopy-409": {
    "venue": "foundation",
    "kind": "auction",
-   "auction_id": "356140",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/21",
+   "auction_id": "232896",
+   "url": "https://foundation.app/mint/eth/0xe63f4E6CE4110A2faD3DE9ed38e7eA5858EB953b/409",
    "carried_forward": true
   },
-  "geodetic-world-41": {
+  "geodetic-world-3": {
    "venue": "foundation",
    "kind": "auction",
-   "auction_id": "358508",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/41",
+   "auction_id": "356130",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/3",
+   "carried_forward": true
+  },
+  "geodetic-world-58": {
+   "venue": "foundation",
+   "kind": "auction",
+   "auction_id": "358664",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/58",
    "carried_forward": true
   }
  }
