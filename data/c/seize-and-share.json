@@ -2556,8 +2556,8 @@
    "edition": {
     "type": "edition",
     "minted": 49,
-    "holders": 21,
-    "artist_held": 21,
+    "holders": 20,
+    "artist_held": 17,
     "vaulted": 1
    },
    "digital": {
@@ -2644,14 +2644,6 @@
      "status": "acquired"
     },
     {
-     "address": "0x52ABe6A75eaaED6545b615eC4e0d08E689e84cC5",
-     "ens": "carlos28355.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2022-07-06T05:47:52.000Z",
-     "status": "acquired"
-    },
-    {
      "address": "0x171446B041C6683e5F138b8a3f263BBFfb8Ee74a",
      "ens": "kingd.eth",
      "display_name": null,
@@ -2679,7 +2671,7 @@
      "address": "0x32D53a21813DebFcB33a2b1ff2a396bd3a06f818",
      "ens": null,
      "display_name": null,
-     "qty": 3,
+     "qty": 2,
      "acquired": "2022-06-19T12:31:11.000Z",
      "status": "acquired"
     },
@@ -2687,7 +2679,7 @@
      "address": "0xcDA72070E455bb31C7690a170224Ce43623d0B6f",
      "ens": null,
      "display_name": null,
-     "qty": 5,
+     "qty": 4,
      "acquired": "2022-06-25T00:18:17.000Z",
      "status": "listed"
     },
@@ -2719,7 +2711,7 @@
      "address": "0xd40B63bF04a44e43fBFE5784bCf22ACaAB34a180",
      "ens": "mintface.eth",
      "display_name": null,
-     "qty": 21,
+     "qty": 17,
      "acquired": "2022-06-17T06:29:33.000Z",
      "status": "artist_held"
     },
@@ -2740,10 +2732,18 @@
      "status": "acquired"
     },
     {
+     "address": "0xd7192081E5F481364C190022f0012A729FbA37A5",
+     "ens": "knex.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": "2026-12-07T05:20:59.000Z",
+     "status": "acquired"
+    },
+    {
      "address": "0xbc5a7cF988F7e7E8F3893cD0eE1D0786Cd4AF889",
      "ens": "burnasso.eth",
      "display_name": "burnasso.eth",
-     "qty": 4,
+     "qty": 3,
      "acquired": "2022-06-18T11:06:00.000Z",
      "status": "acquired"
     },
