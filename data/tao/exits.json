@@ -1,6 +1,6 @@
 {
  "_note": "Every exit, with the verdict that decided whether its TAO was taken back.",
- "generated": "2026-12-11T21:32:04.000Z",
+ "generated": "2026-12-12T21:31:57.000Z",
  "exits": [
   {
    "address": "0xcf79b7ba24c70341e3fd5409381e1f00aab275d9",
@@ -23474,6 +23474,17 @@
    "tx": "0xe672934eb713161c5258f7aa8d5628b69a586041b91050f0b220c774cccb67aa",
    "verdict": "sale",
    "tao": 2409,
+   "work": "id-please-362"
+  },
+  {
+   "address": "0x0fca84455846d271216e5bdf0e8a984f535accfd",
+   "contract": "0x33fd426905f149f8376e227d0c9d3340aad17af1",
+   "token": "362",
+   "qty": 1,
+   "at": 1797032375,
+   "tx": "0xd0fcaf1c858e7607a090c9974c98b4ded2ff3efe55b0a5888ff397c71cc6d5a7",
+   "verdict": "transfer",
+   "tao": 4,
    "work": "id-please-362"
   }
  ]
