@@ -3,6 +3,80 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxnsdova",
+   "at": "2026-12-14T21:30:17.254Z",
+   "ok": true,
+   "ms": 129474,
+   "blocks": {
+    "from": 25820496,
+    "to": 26631219,
+    "scanned": 810724
+   },
+   "chain_events": 1,
+   "changed_hands": {
+    "works": 1,
+    "sales": 0,
+    "transfers": 1,
+    "mints": 0
+   },
+   "wallets_affected": 2,
+   "tao": {
+    "live": 79066581,
+    "was": 79001352,
+    "delta": 65229,
+    "lost_to_sales": 311368,
+    "wallets": 3446
+   },
+   "register": {
+    "collectors": 3554,
+    "with_page": 796,
+    "private": 0,
+    "named": 1157
+   },
+   "classified": 1,
+   "unclassified": 0,
+   "events": 13106,
+   "owners_cursor_age_hours": 0.5,
+   "owners_cursor_blocks_behind": 100,
+   "files": 9,
+   "pages": 1,
+   "movements": [
+    {
+     "work": "2022-10k-2",
+     "title": "10k Project",
+     "token": "2",
+     "contract": "0xe125091e7c669d47e374d7f23bc857789f701780",
+     "qty": 1,
+     "at": "2026-12-13T21:54:35.000Z",
+     "block": 26624159,
+     "tx": "0x8fa276ce87b70822a5a6a1a8f9cb2eb63517b2f145d3dbb1d1bb789aa9bd34ef",
+     "from": "0xd444f003f3b7a5d52d5d388eec1fbd8dbfb95026",
+     "to": "0x996e1d4ce3e1e558889832832004b2466153adbe",
+     "how": "transfer",
+     "effect": "the sender keeps what it banked and stops accruing; the receiver starts from zero",
+     "why": "no marketplace and no payment found"
+    }
+   ],
+   "movers": [
+    {
+     "address": "0x996e1d4ce3e1e558889832832004b2466153adbe",
+     "before": 3132,
+     "after": 3140,
+     "delta": 8,
+     "gained": 1
+    },
+    {
+     "address": "0xd444f003f3b7a5d52d5d388eec1fbd8dbfb95026",
+     "before": 13451,
+     "after": 13455,
+     "delta": 4,
+     "gained": 0,
+     "sales": 0,
+     "transfers": 1
+    }
+   ]
+  },
+  {
    "run_id": "rmxmcxua8",
    "at": "2026-12-13T21:30:17.360Z",
    "ok": true,
@@ -5277,47 +5351,6 @@
     "live": 73105074,
     "was": 73039903,
     "delta": 65171,
-    "lost_to_sales": 276816,
-    "wallets": 3438
-   },
-   "register": {
-    "collectors": 3678,
-    "with_page": 806,
-    "private": 0,
-    "named": 1152
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13094,
-   "owners_cursor_age_hours": 0.5,
-   "owners_cursor_blocks_behind": 101,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": []
-  },
-  {
-   "run_id": "rmtywfgte",
-   "at": "2026-09-12T21:30:17.186Z",
-   "ok": true,
-   "ms": 51267,
-   "blocks": {
-    "from": 25820496,
-    "to": 25964033,
-    "scanned": 143538
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 73039903,
-    "was": 72974734,
-    "delta": 65169,
     "lost_to_sales": 276816,
     "wallets": 3438
    },
