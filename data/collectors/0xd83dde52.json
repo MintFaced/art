@@ -1,7 +1,9 @@
 {
  "address": "0xd83dde5249bfb96b976873556f4d84236c8abf27",
  "ens": null,
+ "fwd": null,
  "display_name": null,
+ "x": null,
  "slug": "0xd83dde52",
  "private": false,
  "has_page": true,
@@ -12,10 +14,10 @@
   "collections": 3
  },
  "first_collected": "2022-07-09T01:43:06.000Z",
- "last_collected": "2026-05-15T22:31:23.000000Z",
- "tao": 61266,
+ "last_collected": "2022-12-24T05:10:35.000Z",
+ "tao": 66708,
  "tao_rate": 50.4,
- "tao_rank": 255,
+ "tao_rank": 254,
  "collections": [
   {
    "slug": "seize-and-share",
@@ -35,18 +37,6 @@
  ],
  "works": [
   {
-   "id": "2022-10k-2",
-   "title": "10k Project",
-   "collection": "2022-10k",
-   "group": "feature",
-   "genre": "Design",
-   "acquired": "2026-05-15T22:31:23.000000Z",
-   "unique": false,
-   "image": "2022-10k/2022-10k-2-display.webp",
-   "orientation": null,
-   "tao": 1310
-  },
-  {
    "id": "seize-and-share-anxn-3250",
    "title": "Anxn",
    "collection": "seize-and-share",
@@ -56,7 +46,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-anxn-3250-display.webp",
    "orientation": null,
-   "tao": 5639
+   "tao": 6092
   },
   {
    "id": "seize-and-share-griftercity-2690",
@@ -68,7 +58,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-griftercity-2690-display.webp",
    "orientation": null,
-   "tao": 5685
+   "tao": 6139
   },
   {
    "id": "seize-and-share-vibe-2617",
@@ -80,7 +70,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-vibe-2617-display.webp",
    "orientation": null,
-   "tao": 5699
+   "tao": 6153
   },
   {
    "id": "seize-and-share-surreal-dreamooor-2430",
@@ -92,7 +82,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-surreal-dreamooor-2430-image.webp",
    "orientation": null,
-   "tao": 5723
+   "tao": 6176
   },
   {
    "id": "seize-and-share-ftx-2033",
@@ -104,7 +94,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-ftx-2033-display.webp",
    "orientation": null,
-   "tao": 5824
+   "tao": 6277
   },
   {
    "id": "seize-and-share-dreaming-honey-3257",
@@ -116,7 +106,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-dreaming-honey-3257-display.webp",
    "orientation": null,
-   "tao": 5883
+   "tao": 6336
   },
   {
    "id": "2022-10k-1",
@@ -128,7 +118,7 @@
    "unique": false,
    "image": "2022-10k/2022-10k-1-display.webp",
    "orientation": null,
-   "tao": 6150
+   "tao": 6603
   },
   {
    "id": "geodetic-memory-geodetic-memory",
@@ -140,7 +130,19 @@
    "unique": false,
    "image": "geodetic-memory/geodetic-memory-geodetic-memory-display.webp",
    "orientation": "landscape",
-   "tao": 12691
+   "tao": 13598
+  },
+  {
+   "id": "2022-10k-2",
+   "title": "10k Project",
+   "collection": "2022-10k",
+   "group": "feature",
+   "genre": "Design",
+   "acquired": null,
+   "unique": false,
+   "image": "2022-10k/2022-10k-2-display.webp",
+   "orientation": null,
+   "tao": 2670
   }
  ]
 }
