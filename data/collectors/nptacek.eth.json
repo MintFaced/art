@@ -1,7 +1,9 @@
 {
  "address": "0x436a257ab8f9d8579594f493ffb81fa5245ada26",
  "ens": "nptacek.eth",
+ "fwd": null,
  "display_name": null,
+ "x": null,
  "slug": "nptacek.eth",
  "private": false,
  "has_page": true,
@@ -13,9 +15,9 @@
  },
  "first_collected": "2022-02-17T03:43:40.000000Z",
  "last_collected": "2022-07-09T00:48:11.000Z",
- "tao": 368684,
+ "tao": 392851,
  "tao_rate": 223.8,
- "tao_rank": 18,
+ "tao_rank": 19,
  "collections": [
   {
    "slug": "geodetic-moments",
@@ -28,13 +30,13 @@
    "works": 2
   },
   {
-   "slug": "2022-10k",
-   "title": "2022 (10k Project)",
+   "slug": "geodetic-memory",
+   "title": "Geodetic Memory",
    "works": 1
   },
   {
-   "slug": "geodetic-memory",
-   "title": "Geodetic Memory",
+   "slug": "2022-10k",
+   "title": "2022 (10k Project)",
    "works": 1
   }
  ],
@@ -49,19 +51,7 @@
    "unique": false,
    "image": "geodetic-memory/geodetic-memory-geodetic-memory-display.webp",
    "orientation": "landscape",
-   "tao": 6345
-  },
-  {
-   "id": "2022-10k-2",
-   "title": "10k Project",
-   "collection": "2022-10k",
-   "group": "feature",
-   "genre": "Design",
-   "acquired": "2022-05-09T03:42:40.000000Z",
-   "unique": false,
-   "image": "2022-10k/2022-10k-2-display.webp",
-   "orientation": null,
-   "tao": 6601
+   "tao": 6799
   },
   {
    "id": "geodetic-onchain-2",
@@ -73,7 +63,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-2-display.png",
    "orientation": null,
-   "tao": 6911
+   "tao": 7365
   },
   {
    "id": "geodetic-onchain-1",
@@ -85,7 +75,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-1-display.png",
    "orientation": null,
-   "tao": 6933
+   "tao": 7387
   },
   {
    "id": "geodetic-moments-15",
@@ -97,7 +87,7 @@
    "unique": true,
    "image": "geodetic-moments/geodetic-moments-15-display.webp",
    "orientation": null,
-   "tao": 113925
+   "tao": 121376
   },
   {
    "id": "geodetic-moments-30",
@@ -109,7 +99,7 @@
    "unique": true,
    "image": "geodetic-moments/geodetic-moments-30-display.webp",
    "orientation": null,
-   "tao": 113926
+   "tao": 121377
   },
   {
    "id": "geodetic-moments-61",
@@ -121,7 +111,19 @@
    "unique": true,
    "image": "geodetic-moments/geodetic-moments-61-display.webp",
    "orientation": null,
-   "tao": 114040
+   "tao": 121491
+  },
+  {
+   "id": "2022-10k-2",
+   "title": "10k Project",
+   "collection": "2022-10k",
+   "group": "feature",
+   "genre": "Design",
+   "acquired": null,
+   "unique": false,
+   "image": "2022-10k/2022-10k-2-display.webp",
+   "orientation": null,
+   "tao": 7054
   }
  ]
 }
