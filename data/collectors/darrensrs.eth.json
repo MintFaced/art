@@ -8,14 +8,14 @@
  "private": false,
  "has_page": true,
  "counts": {
-  "works": 8,
+  "works": 7,
   "one_of_ones": 0,
-  "editions": 8,
-  "collections": 5
+  "editions": 7,
+  "collections": 4
  },
  "first_collected": "2022-04-23T03:04:13.000000Z",
  "last_collected": "2025-01-07T05:01:23.000000Z",
- "tao": 44271,
+ "tao": 44346,
  "tao_rate": 37.8,
  "tao_rank": 328,
  "collections": [
@@ -35,11 +35,6 @@
    "works": 1
   },
   {
-   "slug": "id-please",
-   "title": "ID Please",
-   "works": 1
-  },
-  {
    "slug": "2022-10k",
    "title": "2022 (10k Project)",
    "works": 1
@@ -56,7 +51,7 @@
    "unique": false,
    "image": "xlife/xlife-58-image.png",
    "orientation": null,
-   "tao": 2955
+   "tao": 2963
   },
   {
    "id": "xlife-49",
@@ -68,7 +63,7 @@
    "unique": false,
    "image": "xlife/xlife-49-image.gif",
    "orientation": null,
-   "tao": 3769
+   "tao": 3778
   },
   {
    "id": "geodetic-memory-geodetic-memory",
@@ -80,19 +75,7 @@
    "unique": false,
    "image": "geodetic-memory/geodetic-memory-geodetic-memory-display.webp",
    "orientation": "landscape",
-   "tao": 6842
-  },
-  {
-   "id": "2022-10k-2",
-   "title": "10k Project",
-   "collection": "2022-10k",
-   "group": "feature",
-   "genre": "Design",
-   "acquired": "2022-05-09T23:14:10.000000Z",
-   "unique": false,
-   "image": "2022-10k/2022-10k-2-display.webp",
-   "orientation": null,
-   "tao": 7043
+   "tao": 6850
   },
   {
    "id": "geodetic-onchain-2",
@@ -104,7 +87,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-2-display.png",
    "orientation": null,
-   "tao": 7113
+   "tao": 7122
   },
   {
    "id": "geodetic-onchain-1",
@@ -116,19 +99,19 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-1-display.png",
    "orientation": null,
-   "tao": 7113
+   "tao": 7122
   },
   {
-   "id": "id-please-362",
-   "title": "ID Please",
-   "collection": "id-please",
-   "group": "archive",
-   "genre": null,
+   "id": "2022-10k-2",
+   "title": "10k Project",
+   "collection": "2022-10k",
+   "group": "feature",
+   "genre": "Design",
    "acquired": null,
    "unique": false,
-   "image": "id-please/id-please-362-display.webp",
+   "image": "2022-10k/2022-10k-2-display.webp",
    "orientation": null,
-   "tao": 2412
+   "tao": 7051
   },
   {
    "id": "xlife-50",
@@ -140,7 +123,7 @@
    "unique": false,
    "image": "xlife/xlife-50-image.gif",
    "orientation": null,
-   "tao": 7019
+   "tao": 7036
   }
  ]
 }
