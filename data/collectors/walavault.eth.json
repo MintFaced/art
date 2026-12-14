@@ -1,7 +1,9 @@
 {
  "address": "0x8c1f393c989c667ad20e3d9df72a4f778c5c64b2",
  "ens": "walavault.eth",
+ "fwd": null,
  "display_name": null,
+ "x": null,
  "slug": "walavault.eth",
  "private": false,
  "has_page": true,
@@ -11,11 +13,11 @@
   "editions": 8,
   "collections": 6
  },
- "first_collected": "2022-05-20T03:28:49.000000Z",
+ "first_collected": "2022-08-02T14:14:38.000000Z",
  "last_collected": "2025-02-09T00:42:47.000000Z",
- "tao": 125098,
+ "tao": 144083,
  "tao_rate": 175.8,
- "tao_rank": 112,
+ "tao_rank": 95,
  "collections": [
   {
    "slug": "seize-and-share",
@@ -23,18 +25,18 @@
    "works": 3
   },
   {
-   "slug": "geodetic-onchain",
-   "title": "Geodetic On-Chain",
-   "works": 2
-  },
-  {
    "slug": "patrimora",
    "title": "Patrimora",
    "works": 2
   },
   {
-   "slug": "2022-10k",
-   "title": "2022 (10k Project)",
+   "slug": "geodetic-onchain",
+   "title": "Geodetic On-Chain",
+   "works": 2
+  },
+  {
+   "slug": "roads-and-rivers",
+   "title": "Roads & Rivers",
    "works": 1
   },
   {
@@ -43,8 +45,8 @@
    "works": 1
   },
   {
-   "slug": "roads-and-rivers",
-   "title": "Roads & Rivers",
+   "slug": "2022-10k",
+   "title": "2022 (10k Project)",
    "works": 1
   }
  ],
@@ -59,7 +61,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-4-display.webp",
    "orientation": null,
-   "tao": 2372
+   "tao": 2826
   },
   {
    "id": "patrimora-124",
@@ -71,7 +73,7 @@
    "unique": true,
    "image": "patrimora/patrimora-124-image.png",
    "orientation": null,
-   "tao": 39250
+   "tao": 46701
   },
   {
    "id": "patrimora-125",
@@ -83,7 +85,7 @@
    "unique": true,
    "image": "patrimora/patrimora-125-image.png",
    "orientation": null,
-   "tao": 39250
+   "tao": 46701
   },
   {
    "id": "seize-and-share-freedom-to-live-1654",
@@ -95,7 +97,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-freedom-to-live-1654-display.webp",
    "orientation": null,
-   "tao": 3531
+   "tao": 3985
   },
   {
    "id": "seize-and-share-we-like-the-line-1951",
@@ -107,7 +109,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-we-like-the-line-1951-display.webp",
    "orientation": null,
-   "tao": 4051
+   "tao": 4505
   },
   {
    "id": "roads-or-rivers-the-line",
@@ -119,7 +121,7 @@
    "unique": false,
    "image": "roads-and-rivers/roads-or-rivers-the-line-image.jpg",
    "orientation": null,
-   "tao": 5616
+   "tao": 6069
   },
   {
    "id": "seize-and-share-gm-gm-1683",
@@ -131,7 +133,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-gm-gm-1683-display.webp",
    "orientation": null,
-   "tao": 11985
+   "tao": 12892
   },
   {
    "id": "geodetic-memory-geodetic-memory",
@@ -143,7 +145,7 @@
    "unique": false,
    "image": "geodetic-memory/geodetic-memory-geodetic-memory-display.webp",
    "orientation": "landscape",
-   "tao": 6242
+   "tao": 6696
   },
   {
    "id": "geodetic-onchain-3",
@@ -155,7 +157,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-3-display.webp",
    "orientation": null,
-   "tao": 6242
+   "tao": 6696
   },
   {
    "id": "2022-10k-2",
@@ -163,11 +165,11 @@
    "collection": "2022-10k",
    "group": "feature",
    "genre": "Design",
-   "acquired": "2022-05-20T03:28:49.000000Z",
+   "acquired": null,
    "unique": false,
    "image": "2022-10k/2022-10k-2-display.webp",
    "orientation": null,
-   "tao": 6555
+   "tao": 7008
   }
  ]
 }
