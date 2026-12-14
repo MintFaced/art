@@ -1,6 +1,6 @@
 {
  "_note": "Names that resolve forward to a wallet which publishes no reverse record. One name or none: a wallet two names point at is left as an address. Rebuilt by this sweep, which is what re-verifies them. See docs/NAMES.md.",
- "generated": "2026-12-13T21:01:13.605Z",
+ "generated": "2026-12-14T21:01:41.697Z",
  "source": "ens-subgraph",
  "names": {
   "0xcb748f312b8e0557587862225697aae325052f7d": "gregwhitton.eth",
@@ -97,6 +97,7 @@
   "0x52f7c1c2e69e2049e23cce0e2a7e3bf8393c3581": "paradigmstoriesvault.eth",
   "0x4908b92cb86c6a660f3d291117236b94c565d4d1": "vault.intrepid.eth",
   "0x6ecb6038d923606b3540c4c6ac267c73ab7fa3c5": "fvckrendervaultone.eth",
+  "0x5feb99950fb969ab95ff9e0d587751fa70eb4d6c": "mellback.eth",
   "0x6753377f04bb0eda6adb67e87480c92c15fd5762": "ibasafe.eth",
   "0x7829a2edf3ea4662f0e1f3797173efff9d58b353": "gaudiy.eth",
   "0x6aa759fbac7770956df0e27be35b7291f91a40c5": "ezenwa.eth",
@@ -137,6 +138,7 @@
   "0xe4774e56f82c9dcb947c13c139947f2782fca542": "wallet.0x8andy.eth",
   "0xcbcb8a49716228e93f31759500a5d378f3582954": "panathas.eth",
   "0xd769cd834caf60ed90afc1a6265c8ce88c5f98e9": "nftholder18.eth",
+  "0xcc5370516e8580e1296a42852fdeb37615398602": "spotcockroach.eth",
   "0xffe9a8d18e5df54d3f30353056ca0c9a26415527": "cryptodadjokes.eth",
   "0xf549dffa66bd19b26d8884a6dbbe70314321a7a1": "solumproject.eth",
   "0xf930b0a0500d8f53b2e7efa4f7bcb5cc0c71067e": "wilt.9dcc.eth",
@@ -519,13 +521,6 @@
    "lordoflords.eth",
    "argonaut8393.eth"
   ],
-  "0xe5db01c9d588ede7c9939753fb877ebe296ba529": [
-   "bitcoinofficial.eth",
-   "bencaplin.eth",
-   "skint.eth",
-   "officialmeta.eth",
-   "officialmetaverse.eth"
-  ],
   "0xfc0c476530d9742cb116027c04559d0dc26bbd12": [
    "buildingempowerment.eth",
    "mint.northof80.eth",
@@ -542,6 +537,13 @@
    "soulsecurity.eth",
    "xen0sec.eth"
   ],
+  "0xe5db01c9d588ede7c9939753fb877ebe296ba529": [
+   "bitcoinofficial.eth",
+   "bencaplin.eth",
+   "skint.eth",
+   "officialmeta.eth",
+   "officialmetaverse.eth"
+  ],
   "0xecf36f8a7d3738632ca3dc6ad4b9f307d0e62a28": [
    "scruffs.eth",
    "samuelking.eth"
@@ -549,6 +551,10 @@
   "0xf873bebdd61ab385d6b24c135baf36c729ce8824": [
    "punk6987.eth",
    "punk7715.eth"
+  ],
+  "0xf7008f7d415f04e74bb2460deb800608aa991c1c": [
+   "vastdepthphotography.eth",
+   "vastdepth.eth"
   ],
   "0xeb88c3ef20e657ec64ba354c0114482a05dac6fd": [
    "rektoning.eth",
@@ -560,8 +566,8 @@
   ]
  },
  "counts": {
-  "asked": 2391,
-  "named": 140,
-  "ambiguous": 69
+  "asked": 2397,
+  "named": 142,
+  "ambiguous": 70
  }
 }
