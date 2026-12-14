@@ -8,14 +8,14 @@
  "private": false,
  "has_page": true,
  "counts": {
-  "works": 17,
+  "works": 16,
   "one_of_ones": 2,
-  "editions": 15,
-  "collections": 8
+  "editions": 14,
+  "collections": 7
  },
  "first_collected": "2022-04-21T12:09:44.000000Z",
  "last_collected": "2025-05-27T23:55:23.000000Z",
- "tao": 343866,
+ "tao": 344360,
  "tao_rate": 247.2,
  "tao_rank": 24,
  "collections": [
@@ -53,11 +53,6 @@
    "slug": "geodetic-memory",
    "title": "Geodetic Memory",
    "works": 1
-  },
-  {
-   "slug": "id-please",
-   "title": "ID Please",
-   "works": 1
   }
  ],
  "works": [
@@ -71,7 +66,7 @@
    "unique": false,
    "image": "xlife/xlife-66-image.gif",
    "orientation": null,
-   "tao": 26006
+   "tao": 26098
   },
   {
    "id": "xlife-58",
@@ -83,7 +78,7 @@
    "unique": false,
    "image": "xlife/xlife-58-image.png",
    "orientation": null,
-   "tao": 2959
+   "tao": 2968
   },
   {
    "id": "xlife-52",
@@ -95,7 +90,7 @@
    "unique": false,
    "image": "xlife/xlife-52-image.gif",
    "orientation": null,
-   "tao": 3359
+   "tao": 3368
   },
   {
    "id": "xlife-49",
@@ -107,7 +102,7 @@
    "unique": false,
    "image": "xlife/xlife-49-image.gif",
    "orientation": null,
-   "tao": 3767
+   "tao": 3776
   },
   {
    "id": "roads-and-rivers-roads-and-rivers-traffic",
@@ -119,7 +114,7 @@
    "unique": false,
    "image": "roads-and-rivers/roads-and-rivers-roads-and-rivers-traffic-display.webp",
    "orientation": "landscape",
-   "tao": 12788
+   "tao": 12805
   },
   {
    "id": "seize-and-share-gm-gm-1683",
@@ -131,7 +126,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-gm-gm-1683-display.webp",
    "orientation": null,
-   "tao": 6440
+   "tao": 6448
   },
   {
    "id": "geodetic-onchain-3",
@@ -143,7 +138,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-3-display.webp",
    "orientation": null,
-   "tao": 6770
+   "tao": 6778
   },
   {
    "id": "geodetic-memory-geodetic-memory",
@@ -155,7 +150,7 @@
    "unique": false,
    "image": "geodetic-memory/geodetic-memory-geodetic-memory-display.webp",
    "orientation": "landscape",
-   "tao": 6807
+   "tao": 6816
   },
   {
    "id": "seize-and-share-seize-and-share-168",
@@ -167,7 +162,7 @@
    "unique": false,
    "image": "seize-and-share/seize-and-share-seize-and-share-168-image.png",
    "orientation": null,
-   "tao": 6894
+   "tao": 6902
   },
   {
    "id": "2022-10k-1",
@@ -179,19 +174,7 @@
    "unique": false,
    "image": "2022-10k/2022-10k-1-display.webp",
    "orientation": null,
-   "tao": 6952
-  },
-  {
-   "id": "2022-10k-2",
-   "title": "10k Project",
-   "collection": "2022-10k",
-   "group": "feature",
-   "genre": "Design",
-   "acquired": "2022-05-11T04:45:28.000000Z",
-   "unique": false,
-   "image": "2022-10k/2022-10k-2-display.webp",
-   "orientation": null,
-   "tao": 7037
+   "tao": 6960
   },
   {
    "id": "geodetic-onchain-2",
@@ -203,7 +186,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-2-display.png",
    "orientation": null,
-   "tao": 7098
+   "tao": 7107
   },
   {
    "id": "geodetic-onchain-1",
@@ -215,7 +198,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-1-display.png",
    "orientation": null,
-   "tao": 7114
+   "tao": 7122
   },
   {
    "id": "geodetic-moments-12",
@@ -227,7 +210,7 @@
    "unique": true,
    "image": "geodetic-moments/geodetic-moments-12-display.webp",
    "orientation": null,
-   "tao": 116912
+   "tao": 117050
   },
   {
    "id": "geodetic-moments-66",
@@ -239,19 +222,19 @@
    "unique": true,
    "image": "geodetic-moments/geodetic-moments-66-display.webp",
    "orientation": null,
-   "tao": 116981
+   "tao": 117119
   },
   {
-   "id": "id-please-362",
-   "title": "ID Please",
-   "collection": "id-please",
-   "group": "archive",
-   "genre": null,
+   "id": "2022-10k-2",
+   "title": "10k Project",
+   "collection": "2022-10k",
+   "group": "feature",
+   "genre": "Design",
    "acquired": null,
    "unique": false,
-   "image": "id-please/id-please-362-display.webp",
+   "image": "2022-10k/2022-10k-2-display.webp",
    "orientation": null,
-   "tao": 2412
+   "tao": 7046
   },
   {
    "id": "xlife-50",
@@ -263,7 +246,7 @@
    "unique": false,
    "image": "xlife/xlife-50-image.gif",
    "orientation": null,
-   "tao": 3560
+   "tao": 3569
   }
  ]
 }
