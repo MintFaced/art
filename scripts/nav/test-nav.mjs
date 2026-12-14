@@ -36,7 +36,11 @@ const pagesIn = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.html'))
    at all, so putting this nav on them would mean bringing them into it. They
    are named below rather than quietly skipped. */
 const inSystem = (p) => /mintface\.css/.test(p.text);
-const artPages = pagesIn(ART).filter(inSystem);
+/* The essays live a folder down, at /prose/<slug>, and are pages of the site
+   like any other: they carry the bar and the footer. */
+const proseDir = path.join(ART, 'prose');
+const essayPages = fs.existsSync(proseDir) ? pagesIn(proseDir).map((p) => ({ ...p, name: `prose/${p.name}` })) : [];
+const artPages = [...pagesIn(ART), ...essayPages].filter(inSystem);
 const outsiders = pagesIn(ART).filter((p) => !inSystem(p));
 const peoplePages = havePeople ? pagesIn(PEOPLE).filter(inSystem) : [];
 const all = [...artPages, ...peoplePages];
@@ -87,6 +91,32 @@ head('One nav, and therefore no duplicates of it');
   /* The footer was never part of this and stays as it was. */
   const feet = all.filter((p) => /<footer class="foot">/.test(p.text)).length;
   ok(feet >= 12, 'the footer stays as it is', `${feet} pages`);
+}
+
+head('Prose, in the footer of every page that has one');
+{
+  /* Straight after Studio, which is where a reader who has just found Studio
+     at the foot of a page looks next. The studio's own page has no link to
+     itself, so there Prose is the last link instead. The register is its own
+     deploy and its footers are not part of this. */
+  const footOf = (p) => (p.text.match(/<footer class="foot">([\s\S]*?)<\/footer>/) || [])[1];
+  const withFoot = artPages.filter((p) => footOf(p) !== undefined);
+  const missing = withFoot.filter((p) => !/<a class="smallcaps" href="\/prose">Prose<\/a>/.test(footOf(p)));
+  ok(!missing.length, `all ${withFoot.length} footers on the catalogue carry Prose`,
+    missing.map((p) => p.name).join(', '));
+  const misplaced = withFoot.filter((p) => {
+    const f = footOf(p);
+    if (/href="\/studio">Studio<\/a>/.test(f)) return !/href="\/studio">Studio<\/a>\s*<a class="smallcaps" href="\/prose">Prose<\/a>/.test(f);
+    return !/href="\/prose">Prose<\/a>\s*<div class="sig">/.test(f);
+  });
+  ok(!misplaced.length, 'straight after Studio, or last where a page has no Studio link',
+    misplaced.map((p) => p.name).join(', '));
+  const twice = withFoot.filter((p) => footOf(p).split('href="/prose"').length > 2);
+  ok(!twice.length, 'and once', twice.map((p) => p.name).join(', '));
+  const prosePages = artPages.filter((p) => p.name === 'prose.html' || p.name.startsWith('prose/'));
+  ok(prosePages.length >= 2 && essayPages.every((p) => artPages.includes(p)),
+    `/prose and its ${essayPages.length} essay${essayPages.length === 1 ? '' : 's'} are checked here too`,
+    prosePages.map((p) => p.name).join(', '));
 }
 
 head('It is a rule with words on it');
@@ -144,16 +174,21 @@ head('One component, both deploys');
   }
 }
 
-head('Four places to go, and Studio is one of them');
+head('Five places to go: Studio is one of them, and Prose is after it');
 {
-  ok(/>Collections<\/a>/.test(runtime) && /Collectors<\/a>/.test(runtime) && /Studio<\/a>/.test(runtime),
-    'the bar carries Collections, Collectors and Studio');
+  ok(/>Collections<\/a>/.test(runtime) && /Collectors<\/a>/.test(runtime) && /Studio<\/a>/.test(runtime)
+    && /Prose<\/a>/.test(runtime),
+    'the bar carries Collections, Collectors, Studio and Prose');
   ok(/\$\{MF\.ART\}\/studio"\$\{on\('\/studio'\)\}>Studio/.test(runtime),
     'Studio points at the studio, absolute from the register and relative on the catalogue itself');
+  ok(/\$\{MF\.ART\}\/prose"\$\{on\('\/prose'\)\}>Prose/.test(runtime),
+    'Prose points at /prose the same way, and is marked current there');
   const order = runtime.slice(runtime.indexOf('class="wordmark"'), runtime.indexOf('class="right"'));
   ok(order.indexOf('Collections') < order.indexOf('Collectors')
-    && order.indexOf('Collectors') < order.indexOf('Studio'),
+    && order.indexOf('Collectors') < order.indexOf('Studio')
+    && order.indexOf('Studio') < order.indexOf('Prose'),
     'in that order, and all of them left of the cherry');
+  ok(fs.existsSync(path.join(ART, 'prose.html')), 'and there is a page there to go to');
 }
 
 head('One studio surface');

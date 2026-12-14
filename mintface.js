@@ -3984,6 +3984,7 @@ MF.nav = {
       <a href="${MF.ART}/collections"${on('/collections')}>Collections</a>
       <a href="${MF.PEOPLE || '/'}"${AT_PEOPLE && here === '' ? ' aria-current="page"' : ''}>Collectors</a>
       <a href="${MF.ART}/studio"${on('/studio')}>Studio</a>
+      <a href="${MF.ART}/prose"${on('/prose')}>Prose</a>
       <span class="right">${this.brightness()}${this.cherry()}
         <span class="me">${right}${this.note ? `<span class="menu note${this.note.signin ? ' signin' : ''}" role="${this.note.signin ? 'group' : 'status'}">
           ${this.note.signin ? `

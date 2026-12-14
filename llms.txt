@@ -65,6 +65,7 @@ The Studio's API for agents is documented next.
                                Hastings (address, building, size, status installed | approved | proposed,
                                specimens, sale state) and the counts
 - /ai                          the rail explained, for humans
+- /prose                       essays on the work, newest first; each one's markdown at /data/prose/{slug}.md
 
 ## Terms
 

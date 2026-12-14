@@ -77,3 +77,11 @@ Signing in on the catalogue now signs you in on the register, and the other way 
 **Absolute, in the way the rest of the bar is absolute.** The brief said hard-code `https://mintface.art/chat`. It is `${MF.ART}/chat`, which *is* that string on the register and stays relative on the catalogue — identical behaviour from collectors, and a preview deploy links to its own room rather than jumping a reviewer to production. Same rule COLLECTIONS already follows.
 
 **Five items still fit.** Measured in a real viewport at 320, 360, 390, 430 and 768: nothing overflows and nothing is hidden at any width. The name is the item that gives — at 320 it reads `VISC…` — which is the right one to squeeze, because everything else in the bar is a fixed label and the name has a page of its own one tap away.
+
+## PROSE in the nav (2026-12-14)
+
+`LOGO · COLLECTIONS · COLLECTORS · STUDIO · PROSE · ☾ · 🍒 · NAME`. PROSE goes to `${MF.ART}/prose`, marked current there, and the footer of every catalogue page carries Prose straight after Studio (on /studio, which has no link to itself, it is last).
+
+**Five labels did not fit as the bar stood, and it was already short of room with four.** Measured before the change, in a real viewport at 320, 360 and 390: the mark was being squeezed narrower than its proportions (drawn condensed, 30 to 36px wide where it should be 50 to 57) and Sign in ran a few pixels into the padding. Adding PROSE pushed Sign in off the screen (clipped to SIG at 320) and left a signed-in name 2 to 10px wide.
+
+**So the mark stopped giving, and the labels give instead.** `.nav .wordmark{flex:none}`, and the small tiers moved and tightened: 480 and below sets the labels at 8.5px, 390 and below closes them up, 360 and below sets them at 8px. Swept every 10px from 320 to 700, signed out and signed in with the face beside the name: nothing overflows, nothing clips, the mark keeps its shape. The name, still the item that gives, keeps 28px at 320, 60 at 360, 59 at 390, 79 at 430 and all of itself from 560, which is more than it had with four labels (27, 38, 42, 72).

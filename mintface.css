@@ -185,7 +185,11 @@ img{max-width:100%;display:block}
   background:var(--paper);border-bottom:1px solid var(--rule);
   display:flex;align-items:center;gap:24px;padding:0 28px;height:52px;
 }
-/* the mark sits at the left, smaller than it is on a masthead: this is chrome */
+/* the mark sits at the left, smaller than it is on a masthead: this is chrome.
+   It never gives way. With five labels on a phone the bar was squeezing the
+   mark narrower than its own height allows, which drew MintFace condensed, so
+   it keeps its proportions and the space comes out of the labels instead. */
+.nav .wordmark{flex:none}
 .nav .wordmark img{height:17px}
 /* mono small caps throughout ... the measuring voice, because a nav is a set of
    labels rather than a sentence */
@@ -317,7 +321,7 @@ body.zooming .nav{opacity:0;pointer-events:none}
    the way it always was, and back the moment you return to it. */
 body[data-nav="flow"] .nav{position:static}
 
-/* Nothing hides behind a hamburger: the labels tighten and the four items fit.
+/* Nothing hides behind a hamburger: the labels tighten and the five items fit.
    A menu that has to be opened to be read is not a nav, it is a drawer. */
 @media(max-width:640px){
   .nav{gap:12px;padding:0 16px;height:46px}
@@ -334,21 +338,34 @@ body[data-nav="flow"] .nav{position:static}
   .cherry{gap:5px}
   .cherry .fruit{font-size:14px}
 }
-@media(max-width:380px){
-  .nav{gap:10px;padding:0 14px}
+/* PROSE made five labels, and a phone in the hand (390 to 430 across) is where
+   that first runs out of room, and the bar below 480 is set for it. The labels drop half a point and close up here,
+   so Sign in and the name keep what they had with four. Measured 2026-12-14
+   in a real viewport, signed in with the face beside the name: the name keeps
+   28px at 320, 60 at 360, 59 at 390, 79 at 430, and all of itself from 560. */
+@media(max-width:480px){
+  .nav{gap:9px;padding:0 12px}
+  .nav a,.nav button{font-size:8.5px;letter-spacing:.05em}
+  .nav .right{gap:8px}
+  .nav .wordmark img{height:14px}
+}
+@media(max-width:390px){
+  .nav{gap:8px;padding:0 10px}
   /* the labels set as tight as they do on the smallest bar of all, one
      breakpoint early, which is what pays for the mark beside the cherry */
-  .nav a,.nav button{letter-spacing:.07em}
-  .nav .right{gap:8px}
+  .nav a,.nav button{letter-spacing:.03em}
+  .nav .right{gap:7px}
   .nav .you{max-width:5.5em}
-}
-/* the oldest phone still in circulation. Four items, still no hamburger. */
-@media(max-width:340px){
-  .nav{gap:8px;padding:0 10px}
-  .nav a,.nav button{font-size:8.5px;letter-spacing:.07em}
-  .nav .right{gap:8px}
-  .nav .you{max-width:4em}
   .nav .wordmark img{height:13px}
+}
+/* the oldest phone still in circulation, and the narrow Androids. Five
+   items, still no hamburger. */
+@media(max-width:360px){
+  .nav{gap:5px;padding:0 8px}
+  .nav a,.nav button{font-size:8px;letter-spacing:.02em}
+  .nav .right{gap:6px}
+  .nav .you{max-width:4em}
+  .nav .wordmark img{height:12px}
 }
 .foot{padding:0 28px 60px;text-align:center}
 .foot a{margin:0 14px}
