@@ -3,6 +3,29 @@
  "keep": 60,
  "runs": [
   {
+   "run_id": "amxnuit7k",
+   "at": "2026-12-14T22:30:15.392Z",
+   "ok": true,
+   "ms": 147068,
+   "chain": {
+    "asked": 414,
+    "moved": 59,
+    "unknown": 17,
+    "refused": 470,
+    "rate": 4.51,
+    "due": 414,
+    "due_left": 0,
+    "paged": 796,
+    "of": 3554,
+    "covered": 3695
+   },
+   "studio": {
+    "lit": 3,
+    "window_days": 30,
+    "store": true
+   }
+  },
+  {
    "run_id": "amxmf2z03",
    "at": "2026-12-13T22:30:15.987Z",
    "ok": true,
@@ -1352,29 +1375,6 @@
     "paged": 806,
     "of": 3675,
     "covered": 3684
-   },
-   "studio": {
-    "lit": 9,
-    "window_days": 30,
-    "store": true
-   }
-  },
-  {
-   "run_id": "amva43p9j",
-   "at": "2026-10-15T22:30:15.463Z",
-   "ok": true,
-   "ms": 236887,
-   "chain": {
-    "asked": 681,
-    "moved": 68,
-    "unknown": 31,
-    "refused": 776,
-    "rate": 4.97,
-    "due": 1070,
-    "due_left": 389,
-    "paged": 806,
-    "of": 3678,
-    "covered": 3683
    },
    "studio": {
     "lit": 9,
