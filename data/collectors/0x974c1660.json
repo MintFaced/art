@@ -8,16 +8,16 @@
  "private": false,
  "has_page": true,
  "counts": {
-  "works": 7,
+  "works": 6,
   "one_of_ones": 1,
-  "editions": 6,
-  "collections": 3
+  "editions": 5,
+  "collections": 2
  },
  "first_collected": "2024-10-20T22:26:59.000000Z",
  "last_collected": "2025-12-02T22:31:35.000000Z",
- "tao": 47920,
+ "tao": 48313,
  "tao_rate": 98.4,
- "tao_rank": 317,
+ "tao_rank": 316,
  "collections": [
   {
    "slug": "xlife",
@@ -27,11 +27,6 @@
   {
    "slug": "two-burdens",
    "title": "Two Burdens",
-   "works": 1
-  },
-  {
-   "slug": "id-please",
-   "title": "ID Please",
    "works": 1
   }
  ],
@@ -46,7 +41,7 @@
    "unique": true,
    "image": "two-burdens/two-burdens-7-display.webp",
    "orientation": "portrait",
-   "tao": 25803
+   "tao": 26079
   },
   {
    "id": "xlife-49",
@@ -58,19 +53,7 @@
    "unique": false,
    "image": "xlife/xlife-49-image.gif",
    "orientation": null,
-   "tao": 6567
-  },
-  {
-   "id": "xlife-48",
-   "title": "Freedom Enjoyoor",
-   "collection": "xlife",
-   "group": "archive",
-   "genre": null,
-   "acquired": "2024-10-21T01:57:23.000000Z",
-   "unique": false,
-   "image": "xlife/xlife-48-image.gif",
-   "orientation": null,
-   "tao": 3283
+   "tao": 6601
   },
   {
    "id": "xlife-52",
@@ -82,7 +65,7 @@
    "unique": false,
    "image": "xlife/xlife-52-image.gif",
    "orientation": null,
-   "tao": 3284
+   "tao": 3301
   },
   {
    "id": "xlife-51",
@@ -94,7 +77,7 @@
    "unique": false,
    "image": "xlife/xlife-51-image.gif",
    "orientation": null,
-   "tao": 3284
+   "tao": 3301
   },
   {
    "id": "xlife-17",
@@ -106,19 +89,19 @@
    "unique": false,
    "image": "xlife/xlife-17-image.gif",
    "orientation": null,
-   "tao": 3284
+   "tao": 3301
   },
   {
-   "id": "id-please-362",
-   "title": "ID Please",
-   "collection": "id-please",
+   "id": "xlife-48",
+   "title": "Freedom Enjoyoor",
+   "collection": "xlife",
    "group": "archive",
    "genre": null,
    "acquired": null,
    "unique": false,
-   "image": "id-please/id-please-362-display.webp",
+   "image": "xlife/xlife-48-image.gif",
    "orientation": null,
-   "tao": 2412
+   "tao": 3300
   }
  ]
 }
