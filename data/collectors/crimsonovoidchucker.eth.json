@@ -1,7 +1,9 @@
 {
  "address": "0xe39ad57a33244300c2e0acfca24292434e2b9bae",
  "ens": "crimsonovoidchucker.eth",
+ "fwd": null,
  "display_name": null,
+ "x": null,
  "slug": "crimsonovoidchucker.eth",
  "private": false,
  "has_page": true,
@@ -11,20 +13,20 @@
   "editions": 2,
   "collections": 3
  },
- "first_collected": "2024-04-21T22:51:59.000000Z",
+ "first_collected": "2025-02-04T21:00:59.000000Z",
  "last_collected": "2025-02-09T00:42:47.000000Z",
- "tao": 45239,
+ "tao": 53752,
  "tao_rate": 77.4,
- "tao_rank": 302,
+ "tao_rank": 294,
  "collections": [
-  {
-   "slug": "geodetic-onchain",
-   "title": "Geodetic On-Chain",
-   "works": 1
-  },
   {
    "slug": "patrimora",
    "title": "Patrimora",
+   "works": 1
+  },
+  {
+   "slug": "geodetic-onchain",
+   "title": "Geodetic On-Chain",
    "works": 1
   },
   {
@@ -44,7 +46,7 @@
    "unique": false,
    "image": "geodetic-onchain/geodetic-onchain-4-display.webp",
    "orientation": null,
-   "tao": 2372
+   "tao": 2834
   },
   {
    "id": "patrimora-58",
@@ -56,7 +58,7 @@
    "unique": true,
    "image": "patrimora/patrimora-58-image.png",
    "orientation": null,
-   "tao": 39263
+   "tao": 46852
   },
   {
    "id": "xlife-48",
@@ -64,11 +66,11 @@
    "collection": "xlife",
    "group": "archive",
    "genre": null,
-   "acquired": "2024-04-21T22:51:59.000000Z",
+   "acquired": null,
    "unique": false,
    "image": "xlife/xlife-48-image.gif",
    "orientation": null,
-   "tao": 3603
+   "tao": 4065
   }
  ]
 }
