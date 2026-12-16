@@ -1,7 +1,9 @@
 {
  "address": "0x4ca1c22a3bff99415c1095dc22b3595d2c54c458",
  "ens": "apocs.eth",
+ "fwd": null,
  "display_name": null,
+ "x": null,
  "slug": "apocs.eth",
  "private": false,
  "has_page": true,
@@ -13,9 +15,9 @@
  },
  "first_collected": "2023-03-28T22:19:23.000000Z",
  "last_collected": "2026-08-21T05:08:23.000000Z",
- "tao": 7980,
+ "tao": 16493,
  "tao_rate": 77.4,
- "tao_rank": 1285,
+ "tao_rank": 595,
  "collections": [
   {
    "slug": "xlife",
@@ -44,19 +46,7 @@
    "unique": true,
    "image": "pixelarcade/pixelarcade-39-image.svg",
    "orientation": null,
-   "tao": 462
-  },
-  {
-   "id": "xlife-62",
-   "title": "I AM TECH SUPPORT",
-   "collection": "xlife",
-   "group": "archive",
-   "genre": null,
-   "acquired": "2025-03-03T21:21:11.000000Z",
-   "unique": false,
-   "image": "xlife/xlife-62-image.png",
-   "orientation": null,
-   "tao": 2276
+   "tao": 8051
   },
   {
    "id": "we-are-the-line-7",
@@ -79,7 +69,19 @@
    "unique": false,
    "image": "xlife/xlife-17-image.gif",
    "orientation": null,
-   "tao": 5241
+   "tao": 5703
+  },
+  {
+   "id": "xlife-62",
+   "title": "I AM TECH SUPPORT",
+   "collection": "xlife",
+   "group": "archive",
+   "genre": null,
+   "acquired": null,
+   "unique": false,
+   "image": "xlife/xlife-62-image.png",
+   "orientation": null,
+   "tao": 2738
   }
  ]
 }
