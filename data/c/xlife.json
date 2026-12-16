@@ -1384,7 +1384,7 @@
    "edition": {
     "type": "edition",
     "minted": 26,
-    "holders": 17,
+    "holders": 16,
     "artist_held": 2,
     "vaulted": 7
    },
@@ -1393,107 +1393,19 @@
    "collector": null,
    "holders": [
     {
-     "address": "0xd40B63bF04a44e43fBFE5784bCf22ACaAB34a180",
-     "ens": "mintface.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "artist_held"
-    },
-    {
      "address": "0x6e420B64bb329bE84a6627c68A7BdFf825139773",
      "ens": "mintestate.eth",
      "display_name": null,
      "qty": 7,
-     "acquired": "2025-05-29T04:03:47.000000Z",
+     "acquired": null,
      "status": "vaulted"
     },
     {
      "address": "0xE359aB04cEC41AC8C62bc5016C10C749c7De5480",
-     "ens": "6529er.eth",
+     "ens": null,
      "display_name": null,
      "qty": 2,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xC4e8b752C53DF925013e03fe4D2273A8cCB6C545",
-     "ens": "momonet.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xeADD2d51E75a8B42302Adc2Aff0157a4BF626adB",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xEE2c055f7706b9dFCd98Cd5A23d5629D6316C0bD",
-     "ens": "parachica.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x4Ca1C22A3bFf99415C1095Dc22B3595d2c54c458",
-     "ens": "apocs.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x19F1A4A606a4741DF1a8B6a45C33A29f43c4553A",
-     "ens": "safe.exlawyervault.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x8774BE790cb9e12D5eDaf2EB8A3F6C89410A497D",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x482A13A18634574bdf495C03855D95C543804DE6",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xfD849D8cf365fe98Bc60025FF7faB45Cef0F557b",
-     "ens": "boredsurgeon.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T21:21:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x2d92214855f88f1a3f24B1A3f8F6d533CD0e2E37",
-     "ens": "iagof.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-03T22:30:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xa03D55bf717AafAcA9436A8E52F28691c5B889eD",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2025-03-31T01:53:47.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -1501,7 +1413,15 @@
      "ens": null,
      "display_name": null,
      "qty": 2,
-     "acquired": "2025-11-05T02:33:47.000000Z",
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xfD849D8cf365fe98Bc60025FF7faB45Cef0F557b",
+     "ens": "boredsurgeon.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -1509,7 +1429,39 @@
      "ens": null,
      "display_name": null,
      "qty": 1,
-     "acquired": "2026-07-15T10:34:47.000000Z",
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xEE2c055f7706b9dFCd98Cd5A23d5629D6316C0bD",
+     "ens": "parachica.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xeADD2d51E75a8B42302Adc2Aff0157a4BF626adB",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xd40B63bF04a44e43fBFE5784bCf22ACaAB34a180",
+     "ens": "mintface.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "artist_held"
+    },
+    {
+     "address": "0xC4e8b752C53DF925013e03fe4D2273A8cCB6C545",
+     "ens": "momonet.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -1517,23 +1469,71 @@
      "ens": "murriohas.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2026-08-21T23:50:23.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x1B7aE74bc43cECEa4358D3f154B75236d4E65dc8",
+     "address": "0xa03D55bf717AafAcA9436A8E52F28691c5B889eD",
      "ens": null,
      "display_name": null,
      "qty": 1,
-     "acquired": "2026-08-22T19:56:35.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x666491a68506564c97a17e697b0f96f52657a760",
+     "address": "0x8774BE790cb9e12D5eDaf2EB8A3F6C89410A497D",
      "ens": null,
      "display_name": null,
      "qty": 1,
-     "acquired": "2026-08-23T05:25:47.000000Z",
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x666491a68506564C97a17E697B0f96F52657a760",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x612E083696605a9D3b89FdadB99d38651dd15bAb",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x4Ca1C22A3bFf99415C1095Dc22B3595d2c54c458",
+     "ens": "apocs.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x482A13A18634574bdf495C03855D95C543804DE6",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x2d92214855f88f1a3f24B1A3f8F6d533CD0e2E37",
+     "ens": "iagof.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x19F1A4A606a4741DF1a8B6a45C33A29f43c4553A",
+     "ens": "safe.exlawyervault.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
      "status": "acquired"
     }
    ],
@@ -5454,7 +5454,7 @@
    "edition": {
     "type": "edition",
     "minted": 54,
-    "holders": 35,
+    "holders": 33,
     "artist_held": 11,
     "vaulted": 6
    },
@@ -5467,111 +5467,23 @@
      "ens": "mintface.eth",
      "display_name": null,
      "qty": 11,
-     "acquired": "2024-04-20T10:48:23.000000Z",
+     "acquired": null,
      "status": "artist_held"
-    },
-    {
-     "address": "0x429683282E5a28b81Aab1F9126b8d5e4847DFBeb",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:48:23.000000Z",
-     "status": "acquired"
     },
     {
      "address": "0x6e420B64bb329bE84a6627c68A7BdFf825139773",
      "ens": "mintestate.eth",
      "display_name": null,
      "qty": 6,
-     "acquired": "2024-04-20T10:48:23.000000Z",
+     "acquired": null,
      "status": "vaulted"
-    },
-    {
-     "address": "0x7A231b6D33F1dA74e9FB593BC785B4914A852867",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:48:23.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xA5214719FeB1D07B66292a5d4d0a2712Bd048435",
-     "ens": "prateeksaraf.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:48:23.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x4c48d00997C6D23d6b47A9CE8caa6027D0068e42",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:48:23.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xc07a67F50eb5Bf18fD0c140c702A3032Faa3681c",
-     "ens": "suffermore.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:54:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xA41341Bab6588948da8503D1DFB0A0AB0EA269CB",
-     "ens": "square-pixel.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:54:59.000000Z",
-     "status": "acquired"
     },
     {
      "address": "0xcaf3365D474690A1ac6643D3D6ef44cB0C6DEEc4",
      "ens": "memeticobjects.eth",
      "display_name": null,
      "qty": 3,
-     "acquired": "2024-04-20T10:59:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x4f41eE8D83473DA6A735b02701A2A2b1BEe3b51a",
-     "ens": "mvault.sofakingrekt.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:59:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x2BcBEF6AD4f83F019280e5aeE300897A37310E31",
-     "ens": "memes.100series.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:59:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xF161FF39e19F605b2115aFaEccbb3A112bBe4004",
-     "ens": "vault.andi-p.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:59:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x3d885cb987C00fe980c20e76e21C53313f43946A",
-     "ens": "vault.brookr.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T10:59:59.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x3d91ad906C3969f86C588C988F721d5a735c6f81",
-     "ens": "jonnypickles.eth",
-     "display_name": "jonnypickles.eth",
-     "qty": 2,
-     "acquired": "2024-04-20T21:20:35.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -5579,47 +5491,15 @@
      "ens": "spritey.eth",
      "display_name": null,
      "qty": 2,
-     "acquired": "2024-04-21T22:17:47.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0xf84743Af297c5C535a72336ee453Cfb5d390eF5f",
-     "ens": "play.memeticobjects.eth",
+     "address": "0x3d91ad906C3969f86C588C988F721d5a735c6f81",
+     "ens": "jonnypickles.eth",
      "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T21:20:35.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xf33f6C5302feE8dCAf6363F6862071092b3d56b0",
-     "ens": "fvckfear.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-20T21:20:35.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xb1C11A879c47DEbC22E3816E7B727fC8Bbe3c8aC",
-     "ens": "clicky2048.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-21T22:03:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0xd7F624d0a67D09171b9555e2F43BDe7ACb16D79E",
-     "ens": "ricodemus.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-21T22:03:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x076097cF460E3b5FC3a94c43d9A598164bB29168",
-     "ens": "lawtoshi.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-21T22:12:11.000000Z",
+     "qty": 2,
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -5627,31 +5507,31 @@
      "ens": "boredsurgeon.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-21T22:12:11.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x48464EFe55fBcAe8aE0c992b306AFcF21d4910cf",
+     "address": "0xf84743Af297c5C535a72336ee453Cfb5d390eF5f",
+     "ens": "play.memeticobjects.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xf33f6C5302feE8dCAf6363F6862071092b3d56b0",
      "ens": null,
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-21T22:17:47.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x5024547c537de7488f62c3e5eDd6ABc516421734",
-     "ens": null,
+     "address": "0xF161FF39e19F605b2115aFaEccbb3A112bBe4004",
+     "ens": "vault.andi-p.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-21T22:19:23.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x4204CC49882577B52523Bf5dEaCEE8Aa4D376969",
-     "ens": "ompub.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-21T22:21:59.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -5659,7 +5539,31 @@
      "ens": "crimsonovoidchucker.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-21T22:51:59.000000Z",
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xd7F624d0a67D09171b9555e2F43BDe7ACb16D79E",
+     "ens": "ricodemus.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xc07a67F50eb5Bf18fD0c140c702A3032Faa3681c",
+     "ens": "suffermore.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0xb1C11A879c47DEbC22E3816E7B727fC8Bbe3c8aC",
+     "ens": "clicky2048.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -5667,63 +5571,23 @@
      "ens": "sirbill.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-22T03:05:11.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x6b159e840e28E009E930Df3bE6C06d1D70195Cc7",
-     "ens": "0xghostpepper.eth",
+     "address": "0xA5214719FeB1D07B66292a5d4d0a2712Bd048435",
+     "ens": "prateeksaraf.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-22T03:05:11.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x005B40Bc7E2a68Dde6e97604Dd99e795A033F614",
-     "ens": "6529complaints.eth",
+     "address": "0xA41341Bab6588948da8503D1DFB0A0AB0EA269CB",
+     "ens": "square-pixel.eth",
      "display_name": null,
      "qty": 1,
-     "acquired": "2024-04-22T03:14:47.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x2B3331A2E4BfCB9566867F0f972eaf306ab52F20",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-22T03:14:47.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x248458947c120Ca057EC028B3Fe7e4B3f26fDB3d",
-     "ens": "omdegen.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-22T03:45:47.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x45133DB3eadD8718F5C3a868eC2f7148E460DCFd",
-     "ens": "spiritape.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-22T08:58:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x51dB75f734f02f392452d94E06B7b703Bf6ce197",
-     "ens": "art4art.eth",
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-04-22T08:58:11.000000Z",
-     "status": "acquired"
-    },
-    {
-     "address": "0x974c16605e95D7C742d0A4ba79Bd8e13Ce4732f6",
-     "ens": null,
-     "display_name": null,
-     "qty": 1,
-     "acquired": "2024-10-21T01:57:23.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
@@ -5731,15 +5595,151 @@
      "ens": null,
      "display_name": null,
      "qty": 1,
-     "acquired": "2025-07-21T01:21:35.000000Z",
+     "acquired": null,
      "status": "acquired"
     },
     {
-     "address": "0x1B7aE74bc43cECEa4358D3f154B75236d4E65dc8",
+     "address": "0x974c16605e95D7C742d0A4ba79Bd8e13Ce4732f6",
      "ens": null,
      "display_name": null,
      "qty": 1,
-     "acquired": "2026-08-22T19:50:35.000000Z",
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x7A231b6D33F1dA74e9FB593BC785B4914A852867",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x6b159e840e28E009E930Df3bE6C06d1D70195Cc7",
+     "ens": "0xghostpepper.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x612E083696605a9D3b89FdadB99d38651dd15bAb",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x51dB75f734f02f392452d94E06B7b703Bf6ce197",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x5024547c537de7488f62c3e5eDd6ABc516421734",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x4f41eE8D83473DA6A735b02701A2A2b1BEe3b51a",
+     "ens": "mvault.sofakingrekt.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x4c48d00997C6D23d6b47A9CE8caa6027D0068e42",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x48464EFe55fBcAe8aE0c992b306AFcF21d4910cf",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x45133DB3eadD8718F5C3a868eC2f7148E460DCFd",
+     "ens": "spiritape.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x429683282E5a28b81Aab1F9126b8d5e4847DFBeb",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x4204CC49882577B52523Bf5dEaCEE8Aa4D376969",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x3d885cb987C00fe980c20e76e21C53313f43946A",
+     "ens": "vault.brookr.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x2BcBEF6AD4f83F019280e5aeE300897A37310E31",
+     "ens": "memes.100series.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x2B3331A2E4BfCB9566867F0f972eaf306ab52F20",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x248458947c120Ca057EC028B3Fe7e4B3f26fDB3d",
+     "ens": null,
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x076097cF460E3b5FC3a94c43d9A598164bB29168",
+     "ens": "lawtoshi.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
+     "status": "acquired"
+    },
+    {
+     "address": "0x005B40Bc7E2a68Dde6e97604Dd99e795A033F614",
+     "ens": "6529complaints.eth",
+     "display_name": null,
+     "qty": 1,
+     "acquired": null,
      "status": "acquired"
     }
    ],
