@@ -8,26 +8,21 @@
  "private": false,
  "has_page": true,
  "counts": {
-  "works": 4,
+  "works": 3,
   "one_of_ones": 0,
-  "editions": 4,
-  "collections": 2
+  "editions": 3,
+  "collections": 1
  },
- "first_collected": "2024-04-20T10:59:59.000000Z",
+ "first_collected": "2025-01-06T03:48:11.000000Z",
  "last_collected": "2025-05-27T23:55:23.000000Z",
- "tao": 21248,
+ "tao": 21382,
  "tao_rate": 33.6,
- "tao_rank": 487,
+ "tao_rank": 488,
  "collections": [
   {
    "slug": "xlife",
    "title": "XLIFE",
    "works": 3
-  },
-  {
-   "slug": "id-please",
-   "title": "ID Please",
-   "works": 1
   }
  ],
  "works": [
@@ -41,7 +36,7 @@
    "unique": false,
    "image": "xlife/xlife-66-image.gif",
    "orientation": null,
-   "tao": 11820
+   "tao": 11904
   },
   {
    "id": "xlife-58",
@@ -53,7 +48,7 @@
    "unique": false,
    "image": "xlife/xlife-58-image.png",
    "orientation": null,
-   "tao": 2959
+   "tao": 2976
   },
   {
    "id": "xlife-48",
@@ -61,23 +56,11 @@
    "collection": "xlife",
    "group": "archive",
    "genre": null,
-   "acquired": "2024-04-20T10:59:59.000000Z",
+   "acquired": null,
    "unique": false,
    "image": "xlife/xlife-48-image.gif",
    "orientation": null,
-   "tao": 4054
-  },
-  {
-   "id": "id-please-362",
-   "title": "ID Please",
-   "collection": "id-please",
-   "group": "archive",
-   "genre": null,
-   "acquired": null,
-   "unique": false,
-   "image": "id-please/id-please-362-display.webp",
-   "orientation": null,
-   "tao": 2412
+   "tao": 4071
   }
  ]
 }
