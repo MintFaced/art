@@ -1,11 +1,11 @@
 # Specimen shots · Strip Paintings
 
 Every site gets the same photographs, taken the same way, so the plates on
-/c/strip-paintings and in the dossier read as one set. Up to four frames per
+/c/strip-paintings and in the dossier read as one set. Up to five frames per
 site. A missing frame isn't a gap on the page: the plate shows what exists and
 leaves the rest out.
 
-## The four frames
+## The five frames
 
 **Gallery.** The painting on The Line's wall.
 - Frontal: camera square to the wall, painting level, no keystone.
@@ -36,6 +36,11 @@ leaves the rest out.
 - Close, a handful of strips filling the frame. Include the red line where
   it falls naturally.
 
+**Street.** The painting in place, from the footpath or across the road,
+daytime. Any framing; it never pairs with the slider. Name:
+`{address}-street.webp`, a list if there's more than one.
+- Not the After again, whole or cropped: a plate shows a photograph once.
+
 ## Files
 
 - Name: `strip-{no}-{gallery|before|after|detail}.jpg`, where `{no}` is the
@@ -56,6 +61,7 @@ either one alone shows plain with its label.
 | Frames present | Plate shows |
 |---|---|
 | Gallery | In the gallery |
+| Street | On the street, after the gallery. With a gallery too, or two streets, the slider takes the full width below |
 | Before + After | Slider: AFTER · DRAG · BEFORE |
 | Before or After alone | That photograph, labelled |
 | Detail | A further figure, "Detail · raking light" |

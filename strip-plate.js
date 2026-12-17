@@ -58,7 +58,7 @@ export function heroOf(sites, works = {}) {
 /** The site whose palette the page shows beside "What it is". */
 export const paletteSiteOf = (sites) => sites.slice().sort((a, b) => a.no - b.no).find((s) => Array.isArray(s.palette) && s.palette.length);
 
-const KIND_LABEL = { gallery: 'In the gallery', before: 'Before', after: 'After', detail: 'Detail · raking light', render: 'The painting' };
+const KIND_LABEL = { gallery: 'In the gallery', street: 'On the street', before: 'Before', after: 'After', detail: 'Detail · raking light', render: 'The painting' };
 export const kindLabel = (kind) => KIND_LABEL[kind] || kind;
 
 /* A site that isn't a fascia (the laneway table) says what its photographs
@@ -72,6 +72,7 @@ function altFor(site, kind) {
   if (said(site, kind).alt) return `${where}: ${said(site, kind).alt}`;
   return {
     gallery: `${where}: the painting on the wall at The Line`,
+    street: `${where}: the painting in place, seen from the street`,
     before: `${where}: the fascia before the painting`,
     after: `${where}: the fascia with the painting installed`,
     detail: `${where}: the painted surface close up, in raking light`,
@@ -133,9 +134,9 @@ export function editionLine(site) {
 const MOCK = '<span class="ph-mock" aria-hidden="true">Mockup</span>';
 const isMock = (site, kind) => kind === 'after' && !!(site.specimens && site.specimens.after_is_mockup);
 
-function figure(site, kind, key, img) {
+function figure(site, kind, key, img, wide = false) {
   const mock = isMock(site, kind);
-  return `<figure class="ph ph-${kind}"><div class="ph-frame"><img src="${esc(img(key, 1200))}" alt="${esc(altFor(site, kind))}${mock ? ' (a mockup)' : ''}" loading="lazy" decoding="async">${mock ? MOCK : ''}</div>`
+  return `<figure class="ph ph-${kind}${wide ? ' ph-wide' : ''}"><div class="ph-frame"><img src="${esc(img(key, 1200))}"${wide ? ` srcset="${esc(`${img(key, 1200)} 1200w, ${img(key, 2000)} 2000w`)}" sizes="(max-width:760px) 100vw, 1360px"` : ''} alt="${esc(altFor(site, kind))}${mock ? ' (a mockup)' : ''}" loading="lazy" decoding="async">${mock ? MOCK : ''}</div>`
     + `<figcaption>${esc(labelFor(site, kind))}${mock ? ' · mockup' : ''}</figcaption></figure>`;
 }
 
@@ -173,12 +174,19 @@ export function plateHTML(site, work, { img = rawImg, usd = null, rent } = {}) {
 
   const sp = site.specimens || {};
   const figs = [];
+  const streets = [].concat(sp.street || []);   // one key or a list
+  /* Two or more photographs ahead of the slider and it takes a row of its own,
+     under rows of two. One left alone on a row, above it or after, is wide. */
+  const ahead = (sp.gallery ? 1 : 0) + streets.length;
+  const ownRow = ahead > 1 && !!(sp.before && sp.after);
   if (sp.gallery) figs.push(figure(site, 'gallery', sp.gallery, img));
+  streets.forEach((key, i) => figs.push(figure(site, 'street', key, img, ownRow && ahead % 2 === 1 && i === streets.length - 1)));
   if (sp.before && sp.after) figs.push(slider(site, sp.before, sp.after, img));
   else if (sp.after) figs.push(figure(site, 'after', sp.after, img));
   else if (sp.before) figs.push(figure(site, 'before', sp.before, img));
-  if (sp.detail) figs.push(figure(site, 'detail', sp.detail, img));
-  if (figs.length) out.push(`<div class="plate-photos n${figs.length}">${figs.join('')}</div>`);
+  if (sp.detail) figs.push(figure(site, 'detail', sp.detail, img, ownRow));
+  const lay = `n${figs.length}${ownRow ? ' ba-row' : ''}`;
+  if (figs.length) out.push(`<div class="plate-photos ${lay}">${figs.join('')}</div>`);
 
   const facts = factsOf(site, work, { usd });
   out.push(`<dl class="plate-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`);

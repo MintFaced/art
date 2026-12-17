@@ -117,6 +117,12 @@ section.s{padding-top:112px}
 .ph{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 .ph-frame,.ba{position:relative;height:420px;overflow:hidden;background:var(--sp-wall)}
 .ph-frame img,.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* With a street photograph a plate holds three to five figures. Two columns,
+   the slider across both on its own row, and a photograph that would be left
+   alone on a row takes the whole of it. */
+.plate-photos.n4,.plate-photos.n5,.plate-photos.ba-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ba-row .ph-ba,.ph-wide{grid-column:1/-1}
+.ba-row .ba{height:min(560px,40vw)}
 .ph-mock{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);padding:4px 8px;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .ph figcaption{font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--sp-grey)}
 .ba{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -153,7 +159,7 @@ section.s{padding-top:112px}
 
 /* 7 · exhibited */
 .shown{display:flex;flex-direction:column;gap:28px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
 .tiles li{position:relative;height:240px;background:var(--sp-wall);display:flex;align-items:flex-end;overflow:hidden}
 .tiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tiles .lab{position:relative;margin:16px;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
@@ -173,6 +179,7 @@ section.s{padding-top:112px}
 .sp-foot{border-top:1px solid var(--sp-line);padding-top:24px;padding-bottom:24px}
 .sp-foot a{color:var(--sp-grey);text-decoration-color:var(--sp-line);display:inline-block;padding:14px 0;margin:-14px 0}
 
+@media (max-width:1200px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
   .wrap{padding:0 20px}
   section.s{padding-top:72px}
@@ -190,8 +197,8 @@ section.s{padding-top:112px}
   .street .count .scroll{display:inline}
   .plan svg{width:1360px;max-width:none}
   .plate-head h3{font-size:24px}
-  .plate-photos,.plate-photos.n1,.plate-photos.n3{grid-template-columns:minmax(0,1fr)}
-  .ph-frame,.ba{height:auto;aspect-ratio:4/3}
+  .plate-photos,.plate-photos.n1,.plate-photos.n3,.plate-photos.n4,.plate-photos.n5,.plate-photos.ba-row{grid-template-columns:minmax(0,1fr)}
+  .ph-frame,.ba,.ba-row .ba{height:auto;aspect-ratio:4/3}
   .plate-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .btn{width:100%;justify-content:center}
   .register thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -357,7 +364,7 @@ const $ = (id) => document.getElementById(id);
 /* IMG_V is part of every image address on this page. The resizer caches a
    failed fetch per address, so a photograph asked for before it reached R2
    stays broken there; bumping this re-asks for all of them. */
-const IMG_V = 3;
+const IMG_V = 4;
 const img = (key, w) => `${MF.thumbUrl({ assets: { image: key } }, w)}&v=${IMG_V}`;
 const srcset = (key, ws) => ws.map((w) => `${img(key, w)} ${w}w`).join(', ');
 
@@ -506,7 +513,7 @@ settle('tiles', () => {
   $('tiles').innerHTML = (data.exhibited || []).map((t) => {
     const date = t.dates || (t.image ? null : 'Date to come');
     const label = [t.name, t.place, t.kind, t.title, date].filter(Boolean).join(' · ');
-    const pic = t.image ? `<img src="${e(img(t.image, 900))}" alt="${e(`${t.name}${t.place ? `, ${t.place}` : ''}`)}" loading="lazy" decoding="async">` : '';
+    const pic = t.image ? `<img src="${e(img(t.image, 900))}" alt="${e([t.name, t.image && t.kind, t.place].filter(Boolean).join(', '))}"${t.focus ? ` style="object-position:${e(t.focus)}"` : ''} loading="lazy" decoding="async">` : '';
     const lab = t.href ? `<a class="lab" href="${e(t.href)}">${e(label)}</a>` : `<span class="lab">${e(label)}</span>`;
     return `<li${t.image ? ' class="has-img"' : ''}>${pic}${lab}</li>`;
   }).join('');

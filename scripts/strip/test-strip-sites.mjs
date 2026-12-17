@@ -90,6 +90,12 @@ is('and in the counts', counts(more), { installed: 7, approved: 0, proposed: 6, 
 is('placed on the south side between 320 and King Street', (() => { const l = layout(more); const p = l.find((q) => q.site.no === 13); return [p.north, p.cx > l.find((q) => q.site.no === 1).cx, p.cx < kingX]; })(), [false, true, true]);
 is('through the API as well', publicSites({ sites: more }).length, 13);
 
+console.log('\n— the register\'s specimens —');
+const spec = (no) => registerRows(sites).find((r) => r.no === String(no).padStart(2, '0')).specimens;
+is('the street frame is listed after the gallery', [spec(8), spec(2)], ['GALLERY · STREET · BEFORE · AFTER · DETAIL', 'GALLERY · STREET · BEFORE · AFTER']);
+is('a list of them is still one word', registerRows([{ ...sites.find((s) => s.no === 2), specimens: { street: ['a', 'b'] } }])[0].specimens, 'STREET');
+is('a site without one says nothing of it', sites.filter((s) => !s.specimens.street).some((s) => spec(s.no).includes('STREET')), false);
+
 console.log('\n— the API —');
 const r = await GET();
 const j = await r.json();

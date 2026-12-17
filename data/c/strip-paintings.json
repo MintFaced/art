@@ -15,8 +15,8 @@
  "nudge": "nudge-1",
  "series": "strip-palette",
  "counts": {
-  "works": 13,
-  "not_tokenized": 13
+  "works": 14,
+  "not_tokenized": 14
  },
  "works": [
   {
@@ -319,6 +319,31 @@
    "collector": null
   },
   {
+   "id": "strip-paintings-the-line-sandwich",
+   "title": "The Line, sandwich board",
+   "group": "install",
+   "caption": "THE LINE · 318 · THE SANDWICH BOARD",
+   "year": "2026",
+   "medium": "Acrylic on panel",
+   "statement": "The Line's sandwich board out on the footpath at 318, two hinged panels painted in vertical strips.",
+   "aspect": 0.763,
+   "orientation": "portrait",
+   "physical": {
+    "exists": true
+   },
+   "gallery": true,
+   "tokenized": false,
+   "status": "not_tokenized",
+   "assets": {
+    "image": "strip-paintings/strip-paintings-the-line-sandwich.jpg"
+   },
+   "collection": "strip-paintings",
+   "edition": {
+    "type": "1/1"
+   },
+   "collector": null
+  },
+  {
    "id": "strip-paintings-the-line-hang",
    "title": "The Line, the hang",
    "group": "install",
@@ -421,10 +446,14 @@
  ],
  "genre": "Painting",
  "facets": {
+  "medium": {
+   "Acrylic and resin on panel": 13,
+   "Acrylic on panel": 1
+  },
   "orientation": {
    "landscape": 9,
    "square": 1,
-   "portrait": 3
+   "portrait": 4
   }
  }
 }

@@ -71,6 +71,23 @@ is('… beside the gallery photograph', h2.includes('ph-gallery'), true);
 const none = plateHTML(specimens(site(3), {}), works[site(3).work_id]);
 is('no photographs: no figures at all, never an empty frame', none.includes('<figure'), false);
 is('a work renders its band', none.includes('class="plate-band"'), true);
+
+console.log('\n— the street frame —');
+const figs = (h) => [...h.matchAll(/<figure class="ph ph-([a-z]+)/g)].map((m) => m[1]);
+const grid = (h) => (h.match(/class="plate-photos ([^"]+)"/) || [])[1];
+const all = { gallery: 'k/g.jpg', before: 'k/b.jpg', after: 'k/a.jpg', detail: 'k/d.jpg' };
+const st = (sp, captions) => plateHTML({ ...specimens(site(2), sp), captions }, works[site(2).work_id]);
+is('one key: after the gallery, before the slider, detail last', figs(st({ ...all, street: 'k/s.jpg' })), ['gallery', 'street', 'ba', 'detail']);
+is('a list: every one of them, in its order', [figs(st({ ...all, street: ['k/s1.jpg', 'k/s2.jpg'] })), st({ ...all, street: ['k/s1.jpg', 'k/s2.jpg'] }).indexOf('k/s1.jpg') < st({ ...all, street: ['k/s1.jpg', 'k/s2.jpg'] }).indexOf('k/s2.jpg')], [['gallery', 'street', 'street', 'ba', 'detail'], true]);
+is('its label and its alt', [st({ street: 'k/s.jpg' }).includes('<figcaption>On the street</figcaption>'), st({ street: 'k/s.jpg' }).includes('alt="No. 2, 328 West: the painting in place, seen from the street"')], [true, true]);
+is('captions.street says otherwise', [st({ street: 'k/s.jpg' }, { street: { label: 'In use', alt: 'a cup' } }).includes('<figcaption>In use</figcaption>'), st({ street: 'k/s.jpg' }, { street: { label: 'In use', alt: 'a cup' } }).includes('alt="No. 2, 328 West: a cup"')], [true, true]);
+is('two ahead of the slider: it takes its own row, and the detail under it is wide', [grid(st({ ...all, street: 'k/s.jpg' })), /ph-detail ph-wide/.test(st({ ...all, street: 'k/s.jpg' }))], ['n4 ba-row', true]);
+is('three ahead: the last of them is wide', [grid(st({ ...all, street: ['k/s1.jpg', 'k/s2.jpg'] })), /ph-wide"[^>]*><div class="ph-frame"><img src="[^"]*k\/s2\.jpg/.test(st({ ...all, street: ['k/s1.jpg', 'k/s2.jpg'] }))], ['n5 ba-row', true]);
+is('gallery, street and slider with no detail: still its own row', [grid(st({ ...all, detail: null, street: 'k/s.jpg' })), st({ ...all, detail: null, street: 'k/s.jpg' }).includes('ph-wide')], ['n3 ba-row', false]);
+is('street, slider and detail: the three columns as before', grid(st({ ...all, gallery: null, street: 'k/s.jpg' })), 'n3');
+is('a plate with no street photograph is laid out as it was', [grid(h1), figs(h1), h1.includes('ph-wide')], ['n3', ['gallery', 'ba', 'detail'], false]);
+is('every class the plates use is in the page CSS', ['.n4', '.n5', '.ba-row', '.ph-wide'].filter((c) => !page.includes(c)), []);
+
 is('no data URIs anywhere in a plate', [h1, h2, none].some((h) => h.includes('data:')), false);
 
 console.log('\n— the acceptance, on the real file —');
@@ -87,7 +104,13 @@ is('site 6 (Pandit, 311 West): installed, its render, the street shot and a slid
 is('site 8 (221 West): installed, its render as painted, the gallery, a slider and its detail', [site(8).address, site(8).status, site(8).work_id, real(8).includes('site3-strip-painting-painted.jpg'), real(8).includes('221-west-gallery.webp'), real(8).includes('type="range"'), real(8).includes('221-west-detail.webp')], ['221 West', 'installed', 'strip-painting-site-3', true, true, true, true]);
 is('site 9: no work, so a register row only', [site(9).work_id, registerRows(sites).some((r) => r.no === '09')], [null, true]);
 is('site 9\'s After is a mockup, and the register says so', registerRows(sites).find((r) => r.no === '09').specimens, 'BEFORE · AFTER (MOCKUP)');
-is('every specimen key is an R2 key, never a data URI or a local path', sites.every((s) => Object.entries(s.specimens).every(([k, v]) => k === 'after_is_mockup' || v == null || /^strip(-paintings)?\//.test(v))), true);
+is('every specimen key is an R2 key, never a data URI or a local path', sites.every((s) => Object.entries(s.specimens).every(([k, v]) => k === 'after_is_mockup' || v == null || [].concat(v).every((x) => /^strip(-paintings)?\//.test(x)))), true);
+is('only the street frame is ever a list', sites.flatMap((s) => Object.entries(s.specimens).filter(([, v]) => Array.isArray(v)).map(([k]) => k)).every((k) => k === 'street'), true);
+is('on the street: Nos. 2, 4, 6 and 8, one each', sites.filter((s) => s.specimens.street).map((s) => [s.no, (real(s.no).match(/ph-street/g) || []).length]), [[2, 1], [4, 1], [6, 1], [8, 1]]);
+is('No. 8: the daylight front shot and its Before in the slider, the dark one gone', [real(8).includes('221-west-after-day.webp'), real(8).includes('221-west-before-day.webp'), real(8).includes('221-west-after.webp')], [true, true, false]);
+is('no plate shows a photograph twice', plated.filter((n) => { const k = Object.values(site(n).specimens).flat().filter((v) => typeof v === 'string'); return new Set(k).size !== k.length; }), []);
+is('… each with its slider still, and the detail last where there is one', [1, 2, 3, 4, 5, 6, 8].map((n) => figs(real(n)).slice(figs(real(n)).indexOf('ba')).join(' ')), ['ba detail', 'ba', 'ba detail', 'ba detail', 'ba detail', 'ba', 'ba detail']);
+is('the sandwich board is a gallery work, straight after the frontage', [col.works[col.works.findIndex((w) => w.id === 'strip-paintings-the-line-frontage') + 1].id, works['strip-paintings-the-line-sandwich'].group], ['strip-paintings-the-line-sandwich', 'install']);
 is('no placeholder survives into the file', JSON.stringify(sites).includes('[SIZE]'), false);
 
 console.log('\n— facts and actions —');
@@ -135,7 +158,7 @@ is('a site missing the optional fields still draws', (() => { try { return plate
 
 console.log('\n— the API carries the tiles and the links —');
 const api = await (await GET()).json();
-is('exhibited: three tiles', api.exhibited.length, 3);
+is('exhibited: four tiles, the sandwich board second, linked to its work', [api.exhibited.length, api.exhibited[1].kind, works[api.exhibited[1].href.replace('/w/', '')].assets.image === api.exhibited[1].image], [4, 'Sandwich board', true]);
 is('a tile without a picture has no image key (the page labels it)', api.exhibited.filter((t) => !t.image).every((t) => t.name), true);
 is('links for later slices are null until they exist', Object.keys(api.links).sort(), ['dossier', 'rent', 'technical_sheet']);
 

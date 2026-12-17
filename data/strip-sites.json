@@ -1,5 +1,5 @@
 {
- "_note": "Strip Paintings: the sites. The single source of truth for the plan, the register, the counts, /api/strip-sites, the agent catalog and the dossier. Status is exactly one of proposed | approved | installed; painting progress shows through which specimens exist, never a fourth status. Counts are computed from this file, never typed. A tenant is shown only where tenant_public is true. Seeded 1 October 2026 (docs/STRIP-MAP.md), replaced the same day by Ryan's ten-site specimen set: photographs in R2 under strip/specimens/, a mocked-up After flagged after_is_mockup (shown labelled MOCKUP until the real one replaces it), gallery_alt a second gallery view. `exhibited` is the three tiles under Exhibited and documented on the page: a tile with no image shows its label, with its dates or 'date to come', never a broken picture. A site that isn't a fascia says what its photographs show in `captions` ({kind: {label, alt}}, both optional; the laneway table). A second site up the same laneway, nearer the street, carries lane_row 1 and is drawn a row down from the first.",
+ "_note": "Strip Paintings: the sites. The single source of truth for the plan, the register, the counts, /api/strip-sites, the agent catalog and the dossier. Status is exactly one of proposed | approved | installed; painting progress shows through which specimens exist, never a fourth status. Counts are computed from this file, never typed. A tenant is shown only where tenant_public is true. Seeded 1 October 2026 (docs/STRIP-MAP.md), replaced the same day by Ryan's ten-site specimen set: photographs in R2 under strip/specimens/, a mocked-up After flagged after_is_mockup (shown labelled MOCKUP until the real one replaces it), gallery_alt a second gallery view. `exhibited` is the tiles under Exhibited and documented on the page (`focus` says which part of a picture a tile keeps): a tile with no image shows its label, with its dates or 'date to come', never a broken picture. A site that isn't a fascia says what its photographs show in `captions` ({kind: {label, alt}}, both optional; the laneway table). A second site up the same laneway, nearer the street, carries lane_row 1 and is drawn a row down from the first.",
  "sites": [
   {
    "no": 1,
@@ -49,6 +49,7 @@
    "specimens": {
     "gallery": "strip/specimens/328-west-gallery.webp",
     "gallery_alt": "strip/specimens/328-west-gallery-window.webp",
+    "street": "strip/specimens/328-west-street.webp",
     "before": "strip/specimens/328-west-before.webp",
     "after": "strip/specimens/328-west-after.webp",
     "detail": null
@@ -111,11 +112,16 @@
    "work_id": "strip-painting-coffee-stop",
    "specimens": {
     "gallery": null,
+    "street": "strip/specimens/300-west-coffee-street.webp",
     "before": "strip/specimens/300-west-coffee-before.webp",
     "after": "strip/specimens/300-west-coffee-after.webp",
     "detail": "strip/specimens/300-west-coffee-detail.webp"
    },
    "captions": {
+    "street": {
+     "label": "In use",
+     "alt": "a coffee on the painted table, the laneway opening onto the street beyond"
+    },
     "before": {
      "alt": "the laneway table before the painting, its timber top weathered"
     },
@@ -184,11 +190,15 @@
    "work_id": "strip-painting-site-4",
    "specimens": {
     "gallery": "strip/specimens/311-west-gallery.webp",
+    "street": "strip/specimens/311-west-street.webp",
     "before": "strip/specimens/311-west-before.webp",
     "after": "strip/specimens/311-west-after.webp",
     "detail": null
    },
    "captions": {
+    "street": {
+     "alt": "the row from across the road, the painting either side of Pandit's sign"
+    },
     "gallery": {
      "label": "On the street",
      "alt": "Pandit's shopfront from the kerb, the painting either side of its sign"
@@ -254,8 +264,9 @@
    "specimens": {
     "gallery": "strip/specimens/221-west-gallery.webp",
     "gallery_alt": "strip/specimens/strip-02-gallery-2.jpg",
-    "before": "strip/specimens/strip-02-before.jpg",
-    "after": "strip/specimens/221-west-after.webp",
+    "street": "strip/specimens/221-west-street-wide.webp",
+    "before": "strip/specimens/221-west-before-day.webp",
+    "after": "strip/specimens/221-west-after-day.webp",
     "detail": "strip/specimens/221-west-detail.webp"
    },
    "palette": null,
@@ -266,7 +277,7 @@
    "edition": null,
    "lat": null,
    "lng": null,
-   "notes": "Installed. Two panels on the Grant & Douglas fascia in pink, sky blue, royal blue, green, maroon and navy against the street's cream, greys and white. The installed photo is the one minted."
+   "notes": "Installed. Two panels on the Grant & Douglas fascia in pink, sky blue, royal blue, green, maroon and navy against the street's cream, greys and white. After is the daylight front shot (strip/specimens/221-west-street.webp) cropped to what the Before covers, and the Before (strip-02-before) is warped onto it so the slider lines up. It replaced the darker front shot on 17 December 2026 (Ryan); that one, strip/specimens/221-west-after.webp, is the photograph for minting."
   },
   {
    "no": 9,
@@ -399,6 +410,16 @@
    "dates": null,
    "image": "strip-paintings/strip-paintings-1.jpg",
    "href": null
+  },
+  {
+   "name": "The Line",
+   "place": null,
+   "kind": "Sandwich board",
+   "title": null,
+   "dates": null,
+   "image": "strip-paintings/strip-paintings-the-line-sandwich.jpg",
+   "focus": "center bottom",
+   "href": "/w/strip-paintings-the-line-sandwich"
   },
   {
    "name": "The film",

@@ -43,7 +43,7 @@ export function countLine(sites, { scroll = false } = {}) {
   return [`${c.installed} INSTALLED`, `${c.approved} APPROVED`, `${c.proposed} PROPOSED`, ...(scroll ? ['SCROLL →'] : [])].join(' · ');
 }
 /** Which specimens exist, in the order the shot sheet names them. */
-export const specimensOf = (site) => ['gallery', 'before', 'after', 'detail'].filter((k) => site.specimens && site.specimens[k]);
+export const specimensOf = (site) => ['gallery', 'street', 'before', 'after', 'detail'].filter((k) => site.specimens && site.specimens[k]);
 /** A value still waiting on Ryan ("[SIZE]") is no value at all: never printed. */
 export const known = (v) => (v == null || /^\s*\[[^\]]*\]\s*$/.test(String(v)) ? null : v);
 
