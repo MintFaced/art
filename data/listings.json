@@ -1,13 +1,13 @@
 {
  "_note": "Live listing prices read from chain. Written by api/cron/listings.js and scripts/sync-listings.mjs; the site prefers these over the catalogue figure.",
- "generated": "2026-12-17T20:04:31.012Z",
+ "generated": "2026-12-18T20:04:27.853Z",
  "sources": [
   "foundation",
   "opensea"
  ],
  "counts": {
   "checked": 1435,
-  "owner_unresolved": 77,
+  "owner_unresolved": 81,
   "escrowed": 30,
   "priced": 68,
   "auction": 21,
@@ -59,6 +59,12 @@
    "auction_id": "356136",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/14"
   },
+  "geodetic-world-16": {
+   "venue": "foundation",
+   "kind": "auction",
+   "auction_id": "356149",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/16"
+  },
   "geodetic-world-20": {
    "venue": "foundation",
    "kind": "auction",
@@ -100,12 +106,6 @@
    "kind": "auction",
    "auction_id": "358495",
    "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/33"
-  },
-  "geodetic-world-41": {
-   "venue": "foundation",
-   "kind": "auction",
-   "auction_id": "358508",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/41"
   },
   "geodetic-world-51": {
    "venue": "foundation",
@@ -738,11 +738,11 @@
    "expires": "2027-02-19T06:29:25.000Z",
    "url": "https://opensea.io/item/ethereum/0x3ee441f307c4bf147849d15457339d6116bb8373/1"
   },
-  "geodetic-world-16": {
+  "geodetic-world-41": {
    "venue": "foundation",
    "kind": "auction",
-   "auction_id": "356149",
-   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/16",
+   "auction_id": "358508",
+   "url": "https://foundation.app/mint/eth/0xE16c77A770C6De5439F617e6E2F9fD46BB15D396/41",
    "carried_forward": true
   }
  }
