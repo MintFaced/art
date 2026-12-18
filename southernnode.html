@@ -447,14 +447,15 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     var since = when(s[0][0], { day: 'numeric', month: 'short', year: 'numeric' });
     if (s.length < 2) return '<div class="hist"><span class="mono">Rank history</span><p>Rank ' + e(s[0][1]) + ' on ' + e(since) + '. This page started keeping ranks then; the line grows from here.</p></div>';
     var t0 = s[0][0], t1 = s[s.length - 1][0] || t0 + 1, rs = s.map(function (p) { return p[1]; });
-    var lo = Math.min.apply(null, rs), hi = Math.max.apply(null, rs); if (hi === lo) { hi += 1; lo = Math.max(1, lo - 1); }
+    var best = Math.min.apply(null, rs), worst = Math.max.apply(null, rs), lo = best, hi = worst;
+    if (hi === lo) { hi += 1; lo = Math.max(1, lo - 1); }
     var W = 600, H = 110, pad = 8;
     var pts = s.map(function (p) {
       var x = pad + (p[0] - t0) / Math.max(1, t1 - t0) * (W - 2 * pad);
       var y = pad + (p[1] - lo) / (hi - lo) * (H - 2 * pad);
       return x.toFixed(1) + ',' + y.toFixed(1);
     }).join(' ');
-    return '<div class="hist"><span class="mono">Rank history &middot; best ' + e(lo) + ', worst ' + e(hi) + '</span>' +
+    return '<div class="hist"><span class="mono">Rank history &middot; ' + (best === worst ? 'steady at ' + e(best) : 'best ' + e(best) + ', worst ' + e(worst)) + '</span>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Rank from ' + e(rs[0]) + ' to ' + e(rs[rs.length - 1]) + ' since ' + e(since) + '">' +
       '<polyline points="' + pts + '" fill="none" stroke="' + e(c.accent || '#E7B62F') + '" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>' +
       '<p>Since ' + e(since) + ', when this page started keeping ranks. Higher on the chart is a better rank.</p></div>';
