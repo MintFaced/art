@@ -24,3 +24,8 @@ films/
 # and the briefs in STRIPS/, are not the website.
 contracts/
 STRIPS/
+
+# The directives and briefs at the root (AAB.md, PFP.md, LEGIBILITY.md…) are
+# notes for the people and agents building the site, not the website. Root
+# only: data/prose/*.md feed the Prose generator and stay where they are.
+/*.md
