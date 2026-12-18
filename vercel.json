@@ -170,12 +170,16 @@
       "destination": "/set"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/southernnode/:handle",
-      "destination": "/southernnode"
+      "destination": "/api/southernnode-page"
     },
     {
       "source": "/southernnode/:handle/:serial",
-      "destination": "/southernnode"
+      "destination": "/api/southernnode-page"
     },
     {
       "source": "/commission/:id/paid",

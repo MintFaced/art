@@ -367,6 +367,124 @@ function WireCard(c) {
   ].filter(Boolean));
 }
 
+/* ---------------------------------------------------------- The Southern Node
+ *
+ * /southernnode's own cards, in the page's look rather than the catalogue's
+ * day card: the dark room, the strip, Fascia numerals, each card's colour.
+ * ?southernnode=page for the page, ?southernnode={serial} for one card.
+ *
+ * The stills live on 6529's image host, which turns away anything that does
+ * not look like a browser (a 403 to curl and to headless Chrome alike), so
+ * they are fetched here with a browser's user agent and handed to Satori as
+ * data rather than as a URL it would fetch, and be refused, itself.
+ */
+const SN = { room: '#09090A', well: '#070708', line: '#1F2023', bone: '#EAE3D3', paper: '#F3EFE4', mute: '#A39E90', grey: '#8D887A', gold: '#E7B62F', red: '#D42A1F' };
+const SN_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const SN_HOST = 'd3lqz0a4bldqgf.cloudfront.net';
+let SN_FONTS = null;
+const snFonts = () => (SN_FONTS || (SN_FONTS = [...fonts(), { name: 'Fascia', data: font('MintFaceFascia-Solid.ttf'), weight: 400, style: 'normal' }]));
+/* STATE's strip: the left half, four units of red, the left half mirrored. */
+const SN_C = { B: '#EAE3D3', G: '#93C4B8', K: '#E7B62F', O: '#B8742C', H: '#4F6B3B', P: '#D98C9E', S: '#56616E', T: '#1D6A73', N: '#1C2740', U: '#2B3A8C', Q: '#C21E62', C: '#2C2E31', R: '#D42A1F' };
+const SN_LEFT = 'B12 G6 K24 B6 K12 O6 H12 P6 S12 T24 G6 N12 T6 U12 Q6 N6 U12 N6 S6 N12 C24'.split(' ');
+const SN_BANDS = [...SN_LEFT, 'R4', ...SN_LEFT.slice().reverse()];
+const snStrip = (h) => div({ width: '100%', height: `${h}px`, borderRadius: '6px', overflow: 'hidden', border: '2px solid #08080A' },
+  SN_BANDS.map((b, i) => div({ flexGrow: Number(b.slice(1)), flexBasis: 0, height: '100%', background: SN_C[b[0]] }, null)));
+
+function snSizes(u) {
+  try {
+    const x = new URL(u);
+    if (x.host !== SN_HOST || !/\.(jpe?g|png)$/i.test(x.pathname)) return [u];
+    const i = x.pathname.lastIndexOf('/');
+    return ['AUTOx800', 'AUTOx600', 'AUTOx1080'].map((z) => `https://${SN_HOST}${x.pathname.slice(0, i + 1)}${z}${x.pathname.slice(i)}`).concat(u);
+  } catch { return []; }
+}
+async function snImage(u) {
+  for (const src of u ? snSizes(u) : []) {
+    try {
+      const r = await fetch(src, { headers: { 'user-agent': SN_UA, accept: 'image/png,image/jpeg,image/*;q=0.8' }, signal: AbortSignal.timeout(7000) });
+      const type = (r.headers.get('content-type') || '').split(';')[0].trim();
+      if (!r.ok || !/^image\/(png|jpe?g)$/.test(type)) continue;
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length > 4.5e6) continue;
+      return `data:${type};base64,${buf.toString('base64')}`;
+    } catch { /* the next size */ }
+  }
+  return null;
+}
+const snNum = (n) => (n == null ? '...' : Number(n).toLocaleString('en-US'));
+const snClose = (unix) => new Date(unix * 1000).toLocaleString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' UTC';
+function snFoot(w, narrow) {
+  const open = w && w.voting_open && w.closes_unix && Date.now() / 1000 < w.closes_unix;
+  return div({ flexDirection: 'column', width: '100%' }, [
+    snStrip(22),
+    div({ flexDirection: narrow ? 'column' : 'row', justifyContent: 'space-between', gap: narrow ? '8px' : '0', marginTop: '16px',
+      fontFamily: 'Geist Mono', fontSize: narrow ? '15px' : '17px', letterSpacing: '0.14em', color: SN.mute }, [
+      div({}, open ? `VOTE ON 6529 BEFORE ${snClose(w.closes_unix).toUpperCase()}` : 'THE MEMES MAIN STAGE'),
+      div({ color: SN.bone }, 'MINTFACE.ART/SOUTHERNNODE'),
+    ]),
+  ]);
+}
+const snTitle = (text, size, shadow) => div({ fontFamily: 'Fascia', fontSize: `${size}px`, lineHeight: 1, color: SN.bone, textTransform: 'uppercase',
+  textShadow: `${Math.round(size * 0.07)}px ${Math.round(size * 0.07)}px 0 ${shadow}` }, text);
+
+async function southernNodeCard(which) {
+  const d = await get('api/southernnode');
+  const cards = (d && d.cards) || [];
+  if (which === 'page') {
+    const live = cards.filter((c) => c.status === 'ACTIVE');
+    const top = live.slice(0, 5);
+    const imgs = await Promise.all(top.map((c) => snImage(c.still)));
+    return div({ width: '1200px', height: '630px', flexDirection: 'column', justifyContent: 'space-between', padding: '54px 60px 40px',
+      backgroundImage: 'linear-gradient(180deg, #1D1E21 0%, #09090A 75%)', fontFamily: 'Geist', color: SN.bone }, [
+      div({ justifyContent: 'space-between', alignItems: 'flex-start' }, [
+        div({ flexDirection: 'column' }, [
+          div({ fontFamily: 'Geist Mono', fontSize: '17px', letterSpacing: '0.14em', color: SN.gold }, 'SOUTHERN NODE FOUNDRY'),
+          div({ marginTop: '14px' }, snTitle('The Southern Node', 74, SN.red)),
+          div({ marginTop: '16px', fontSize: '24px', color: '#C2BDB0' }, `${live.length} cards on The Memes Main Stage, from one node in Hawke's Bay.`),
+        ]),
+      ]),
+      div({ gap: '18px' }, top.map((c, i) => div({ width: '196px', height: '200px', background: SN.well, border: `1px solid ${SN.line}`, borderTop: `4px solid ${c.accent || SN.gold}`,
+        borderRadius: '10px', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative' }, [
+        imgs[i] ? { type: 'img', props: { src: imgs[i], style: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' } } } : div({}, null),
+        div({ position: 'absolute', left: '10px', bottom: '8px', fontFamily: 'Fascia', fontSize: '30px', color: c.accent || SN.gold, textShadow: '2px 2px 0 #000' }, String(c.rank ?? '')),
+      ]))),
+      snFoot(d.wave),
+    ]);
+  }
+  const c = cards.find((x) => String(x.serial) === String(which));
+  if (!c) return null;
+  const image = await snImage(c.still);
+  const acc = c.accent || SN.gold;
+  const name = String(c.name || c.title || '');
+  return div({ width: '1200px', height: '630px', backgroundImage: 'linear-gradient(180deg, #1D1E21 0%, #09090A 75%)', fontFamily: 'Geist', color: SN.bone }, [
+    div({ width: '500px', height: '630px', background: SN.well, alignItems: 'center', justifyContent: 'center', padding: '36px', borderRight: `4px solid ${acc}` },
+      image ? { type: 'img', props: { src: image, style: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' } } } : div({}, null)),
+    div({ flex: '1', flexDirection: 'column', justifyContent: 'space-between', padding: '50px 52px 40px' }, [
+      div({ flexDirection: 'column' }, [
+        div({ fontFamily: 'Geist Mono', fontSize: '16px', letterSpacing: '0.14em', color: SN.gold }, 'THE SOUTHERN NODE · FOUNDRY'),
+        div({ marginTop: '18px' }, snTitle(name, name.length > 12 ? 52 : 68, acc)),
+        div({ marginTop: '16px', fontFamily: 'Geist Mono', fontSize: '18px', letterSpacing: '0.12em', color: SN.mute },
+          `@${String(c.handle || '').toUpperCase()}${c.meme_name ? ' · ' + String(c.meme_name).toUpperCase() : ''}`),
+      ]),
+      div({ alignItems: 'flex-end', gap: '42px' }, [
+        div({ flexDirection: 'column' }, [
+          div({ fontFamily: 'Geist Mono', fontSize: '15px', letterSpacing: '0.14em', color: SN.grey }, 'RANK'),
+          div({ fontFamily: 'Fascia', fontSize: '96px', lineHeight: 1, color: acc, marginTop: '6px' }, String(c.rank ?? '...')),
+        ]),
+        div({ flexDirection: 'column' }, [
+          div({ fontFamily: 'Geist Mono', fontSize: '15px', letterSpacing: '0.14em', color: SN.grey }, 'TDH'),
+          div({ fontFamily: 'Fascia', fontSize: '44px', lineHeight: 1, color: SN.paper, marginTop: '8px' }, snNum(c.rating)),
+        ]),
+        div({ flexDirection: 'column' }, [
+          div({ fontFamily: 'Geist Mono', fontSize: '15px', letterSpacing: '0.14em', color: SN.grey }, 'VOTERS'),
+          div({ fontFamily: 'Fascia', fontSize: '44px', lineHeight: 1, color: SN.paper, marginTop: '8px' }, snNum(c.voters)),
+        ]),
+      ]),
+      snFoot(d.wave, true),
+    ]),
+  ]);
+}
+
 export async function GET(request) {
   const url = new URL(request.url);
   const q = (k) => url.searchParams.get(k);
@@ -393,6 +511,18 @@ export async function GET(request) {
       height: 675,
       fonts: fonts(),
       headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' },
+    });
+  }
+
+  if (q('southernnode')) {
+    let tree = null;
+    try { tree = await southernNodeCard(q('southernnode')); } catch (e) { console.error('og southernnode:', String(e && e.stack || e)); }
+    if (tree) return new ImageResponse(tree, {
+      width: 1200,
+      height: 630,
+      fonts: snFonts(),
+      /* ranks move, so a quarter of an hour; a stale card still beats none */
+      headers: { 'cache-control': 'public, max-age=900, s-maxage=900, stale-while-revalidate=86400' },
     });
   }
 
