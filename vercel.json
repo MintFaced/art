@@ -49,6 +49,12 @@
     },
     "api/cron/strips.js": {
       "maxDuration": 60
+    },
+    "api/southernnode.js": {
+      "maxDuration": 30
+    },
+    "api/cron/southernnode.js": {
+      "maxDuration": 30
     }
   },
   "redirects": [
@@ -164,6 +170,10 @@
       "destination": "/set"
     },
     {
+      "source": "/southernnode/:path+",
+      "destination": "/southernnode"
+    },
+    {
       "source": "/commission/:id/paid",
       "destination": "/commission"
     },
@@ -228,6 +238,10 @@
     {
       "path": "/api/cron/strips",
       "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/southernnode",
+      "schedule": "*/10 * * * *"
     }
   ],
   "headers": [

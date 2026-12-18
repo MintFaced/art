@@ -1,0 +1,87 @@
+/* The Southern Node page's data: wallets never leave, entry ids are 6529's,
+   the node's moves map by serial, history thins evenly. No network. */
+import assert from 'node:assert/strict';
+import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink } from '../../api/_lib/southernnode.js';
+
+let n = 0;
+const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
+const WALLET = '0x' + 'ab12'.repeat(10);
+
+ok('uuid5 gives 6529 entry ids', () => {
+  assert.equal(uuid5('b46c3800-9438-539d-938d-a79eb6ce9db7', 'entry:bbecccc3-2ebd-4eb9-a73c-46cef4ca3ffd'), '9361c182-ff6e-507a-b8ec-55776d946b46');
+});
+
+ok('addresses in text become an ellipsis, 64-hex ids do not', () => {
+  assert.equal(scrubText(`pay ${WALLET} now`), 'pay … now');
+  const id = '0x' + 'f'.repeat(64);
+  assert.equal(scrubText(id), id);
+});
+
+ok('address keys go, strings are scrubbed, deep', () => {
+  assert.deepEqual(scrubDeep({ a: { payment_address: WALLET, note: `to ${WALLET}` }, list: [{ address: WALLET, count: 20 }] }),
+    { a: { note: 'to …' }, list: [{ count: 20 }] });
+});
+
+const ctx = {
+  entry: { id: 'e1', status: 'ACTIVE', submitted_at: 1794902191890, rank: 11, won_at: null, meme_card_id: null, submitter: { handle: 'southern_node' } },
+  drop: {
+    id: 'd1', serial_no: 1681097, title: 'Wired In', content: `Many lines. ${WALLET}`,
+    author: { handle: 'southern_node', primary_address: WALLET },
+    media: [{ url: 'ar://OGtz_6yYVnMcrO8uYuGJlXMfe54BxJ5QcTnsqXidhws', mime_type: 'text/html' }],
+  },
+  metadata: [
+    { data_key: 'memeName', data_value: 'BUIDL' },
+    { data_key: 'payment_info', data_value: JSON.stringify({ payment_address: WALLET, has_designated_payee: false }) },
+    { data_key: 'airdrop_config', data_value: JSON.stringify([{ id: 'initial', address: WALLET, count: 20 }]) },
+    { data_key: 'additional_media', data_value: JSON.stringify({ preview_image: 'https://x.test/p.png', promo_video: '' }) },
+  ],
+  vote_summary: { rating: 100, realtime_rating: 120, rating_prediction: 120, raters_count: 3, rank: 11 },
+};
+
+ok('a card keeps every field but the wallet ones', () => {
+  const c = toCard(ctx, { waveId: 'w1', moves: new Map([[1681097, { move: 1, move_24h: -2 }]]) });
+  const s = JSON.stringify(c);
+  assert.ok(!s.includes(WALLET.slice(2)), 'no wallet anywhere');
+  assert.ok(!s.includes('payment_info') && !s.includes('airdrop_config'));
+  assert.deepEqual(c.fields.map((f) => f[0]), ['memeName', 'additional_media']);
+  assert.equal(c.name, 'Wired In');
+  assert.equal(c.meme_name, 'BUIDL');
+  assert.equal(c.live, 'https://arweave.net/OGtz_6yYVnMcrO8uYuGJlXMfe54BxJ5QcTnsqXidhws');
+  assert.equal(c.still, 'https://x.test/p.png');
+  assert.equal(c.links.drop, 'https://6529.io/waves/w1?drop=d1');
+  assert.equal(c.move_24h, -2);
+  assert.equal(c.text, 'Many lines. …');
+});
+
+ok('an unnamed card shows its title', () => {
+  const c = toCard({ ...ctx, drop: { ...ctx.drop, serial_no: 1, title: 'New One' } }, { waveId: 'w1' });
+  assert.equal(c.name, 'New One');
+  assert.equal(c.accent, null);
+});
+
+ok('moves map by serial from the node board', () => {
+  const m = movesFromBoard({ boards: { main_stage: { fields: ['serial', 'rating', 'move', 'move_24h'], rows: [[5, 1, 2, 3], [6, 1, null, null]] } } });
+  assert.deepEqual(m.get(5), { move: 2, move_24h: 3 });
+  assert.deepEqual(m.get(6), { move: null, move_24h: null });
+  assert.equal(movesFromBoard(null).size, 0);
+});
+
+ok('history thins evenly and keeps both ends', () => {
+  const l = Array.from({ length: 1000 }, (_, i) => [i, i]);
+  const t = thin(l, 10);
+  assert.equal(t.length, 10);
+  assert.deepEqual(t[0], [0, 0]);
+  assert.deepEqual(t[9], [999, 999]);
+  assert.equal(thin(l.slice(0, 5), 10).length, 5);
+});
+
+ok('a snapshot is one row per card', () => {
+  assert.deepEqual(snapshotOf({ read_unix: 9, cards: [{ serial: 1, rank: 2, rating: 3, realtime: 4, voters: 5 }] }), { t: 9, c: [[1, 2, 3, 4, 5]] });
+});
+
+ok('links', () => {
+  assert.equal(arweave('https://arweave.net/x'), 'https://arweave.net/x');
+  assert.equal(dropLink('w', 'd'), 'https://6529.io/waves/w?drop=d');
+});
+
+console.log(`southernnode: ${n} passed`);
