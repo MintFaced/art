@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Southern Node ... MintFace</title>
+<meta name="description" content="Every card The Southern Node and its family have put on The Memes Main Stage. Live rank, live votes, and a link to vote on 6529.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintFace">
+<meta property="og:title" content="The Southern Node ... MintFace">
+<meta property="og:description" content="Every card The Southern Node and its family have put on The Memes Main Stage. Live rank, live votes, and a link to vote on 6529.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-white-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-white-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-white-512.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#faf9f6">
+<script>(function(){try{
+var c=document.cookie.match(/(?:^|;\s*)mf_theme=(day|night)/),
+    t=c?c[1]:localStorage.getItem('mf_theme');
+if(t!=='day'&&t!=='night')t=null;
+if(t)document.documentElement.setAttribute('data-theme',t);
+var n=(t||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day'))==='night';
+document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a1814':'#faf9f6');
+}catch(e){}})();</script>
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/fonts/MintFaceFascia-Solid.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/fonts/MintFaceFascia-Line.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mintface.css">
+<style>
+/* The Southern Node look, below the site's own nav (SOUTHERNNODE.md): the
+   cards' dark room, the strip backing, Fascia numerals, each card's colour.
+   The page's ground is always dark, day or night; the nav and footer keep the
+   site's own reading choice. */
+@font-face{font-family:"Fascia Solid";src:url("/font/fonts/MintFaceFascia-Solid.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Fascia Line";src:url("/font/fonts/MintFaceFascia-Line.woff2") format("woff2");font-display:swap}
+.sn{
+  --room:#09090A;--panel:#121315;--line:#1F2023;--well:#070708;
+  --bone:#EAE3D3;--paper:#F3EFE4;--dim:#C2BDB0;--mute:#A39E90;--grey:#8D887A;
+  --gold:#E7B62F;--red:#D42A1F;--red-dark:#7D1711;--teal:#93C4B8;--up:#9FE0B0;--down:#F0A39C;--led:#4FE37C;
+  --fascia:"Fascia Solid",var(--font-mono);
+  background:radial-gradient(120% 70% at 50% 0%,#1D1E21 0%,var(--room) 70%) var(--room);
+  color:var(--bone);font-family:var(--font-sans);padding:0 0 96px;min-height:70vh}
+.sn :where(a){color:inherit}
+.sn .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.sn .mono{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sn .num{font-family:var(--fascia);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the strip backing: STATE's 460-unit strip, red at its centre (built below) */
+.strip{height:24px;border-radius:8px;border:2px solid #08080A;box-shadow:inset 0 4px 7px rgba(0,0,0,.7);
+  background:var(--strip,linear-gradient(90deg,#EAE3D3,#E7B62F 40%,#D42A1F 50%,#E7B62F 60%,#EAE3D3))}
+
+/* head */
+.sn-head{padding:54px 0 30px}
+.sn-head .kicker{color:var(--gold)}
+.sn-head h1{font-family:"Fascia Line",var(--font-sans);font-weight:400;text-transform:uppercase;
+  font-size:clamp(40px,8.6vw,104px);line-height:.95;margin:14px 0 0;letter-spacing:.01em;color:var(--bone);
+  -webkit-text-stroke:.09em var(--red);paint-order:stroke fill;text-shadow:.06em .06em 0 #17181A}
+.cable{display:block;width:min(340px,60vw);height:38px;margin:2px 0 0 4px}
+.sn-head .sub{font-size:15px;line-height:1.65;color:var(--dim);max-width:44em;margin:18px 0 0}
+.sn-head .family{margin-top:12px;color:var(--grey);font-size:13px;line-height:1.7;max-width:50em}
+.sn-head .family a{color:var(--dim);text-decoration:none;border-bottom:1px solid #3a3b3f}
+.sn-head .family a:hover{color:var(--bone)}
+
+/* the countdown */
+.clock{margin:30px 0 22px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px;
+  background:linear-gradient(165deg,#474A4F 0%,#2B2D31 36%,#1B1C1F 100%);border-radius:14px;padding:16px 20px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45)}
+.clock .lcd{background:linear-gradient(180deg,#BFCAB3,#A8B49B);color:#1B2217;border-radius:8px;padding:8px 14px 6px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);font-family:var(--fascia);font-size:clamp(28px,5vw,48px);line-height:1;letter-spacing:.04em;white-space:nowrap}
+.clock .lcd small{font-size:.42em;letter-spacing:.08em;margin:0 .35em 0 .05em}
+.clock .what{display:flex;flex-direction:column;gap:6px}
+.clock .what .mono{color:var(--bone)}
+.clock .when{font-size:13px;color:var(--dim)}
+.clock.closed .lcd{color:#4b5540}
+.read{font-size:12px;color:var(--grey);margin-top:8px}
+.read.stale{color:var(--down)}
+
+/* sections */
+.sec{margin-top:46px}
+.sec h2{font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+  margin:0 0 14px;display:flex;justify-content:space-between;gap:12px}
+
+/* the ranked strip */
+.stage{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.stage li{display:grid;grid-template-columns:76px minmax(0,1fr) 150px 70px 64px 150px;align-items:center;gap:14px;
+  padding:12px 4px;border-bottom:1px solid var(--line)}
+.stage .rk{font-family:var(--fascia);font-size:34px;line-height:1;color:var(--acc,var(--gold))}
+.stage .who a{text-decoration:none;font-size:17px;color:var(--bone)}
+.stage .who a:hover{text-decoration:underline;text-underline-offset:4px}
+.stage .who .mono{display:block;margin-top:4px}
+.stage .tdh{font-family:var(--fascia);font-size:20px;text-align:right;color:var(--paper)}
+.stage .tdh small,.stage .vt small{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;color:var(--grey);margin-top:3px;text-transform:uppercase}
+.stage .vt{font-family:var(--fascia);font-size:20px;text-align:right}
+.trend{font-family:var(--fascia);font-size:16px;text-align:center;white-space:nowrap}
+.trend.up{color:var(--up)}.trend.down{color:var(--down)}.trend.flat{color:var(--grey)}
+
+/* buttons */
+.vote{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#17181A;background:repeating-linear-gradient(90deg,#F3EFE4 0 3px,#E4DDCC 3px 4px);border-radius:8px;padding:11px 14px;
+  box-shadow:0 3px 0 #8f8a7d,0 6px 14px rgba(0,0,0,.4)}
+.vote:hover{filter:brightness(1.05)}
+.vote:active{transform:translateY(2px);box-shadow:0 1px 0 #8f8a7d}
+.vote.closed{background:#2a2b2e;color:var(--dim);box-shadow:none;border:1px solid #3a3b3f}
+.ghost{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  background:none;border:1px solid #3a3b3f;border-radius:8px;padding:10px 13px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.ghost:hover{color:var(--bone);border-color:#5a5b60}
+:is(.vote,.ghost,.tile,.who a,.play):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* the grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.tile{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  border-top:3px solid var(--acc,var(--gold))}
+.tile:hover{border-color:#34363b;border-top-color:var(--acc,var(--gold))}
+.tile .well{aspect-ratio:4/5;background:var(--well);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile .well img{width:100%;height:100%;object-fit:contain;display:block}
+.tile .cap{padding:12px 14px 14px}
+.tile .nm{font-size:17px;color:var(--bone);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tile .meta{margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+.tile .nums{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline}
+.tile .nums .num{font-size:20px}
+.chip{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px 2px;
+  border:1px solid #3a3b3f;color:var(--dim);white-space:nowrap}
+.chip.live{color:var(--led);border-color:#24462f}
+.chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--led);margin-right:6px;vertical-align:1px}
+.chip.won{color:var(--gold);border-color:#5a4a17}
+
+/* the detail view */
+.detail[hidden],.list[hidden]{display:none}
+.detail{padding-top:34px}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dnav .step{display:flex;gap:8px}
+.dhead{margin-top:26px;border-top:3px solid var(--acc,var(--gold));padding-top:18px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.dhead h2{font-family:"Fascia Line",var(--font-sans);font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,64px);line-height:1;margin:0;
+  color:var(--bone);-webkit-text-stroke:.07em var(--acc,var(--red));paint-order:stroke fill}
+.dhead .by{margin-top:10px;color:var(--dim);font-size:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;margin-top:26px;align-items:start}
+.stage-box{background:var(--well);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.stage-box img{width:100%;height:auto;display:block}
+.stage-box iframe{width:100%;border:0;display:block;background:#000}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:#17181A;background:var(--paper);border:0;border-radius:999px;padding:14px 22px;cursor:pointer;
+  box-shadow:0 0 0 6px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5)}
+.under{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stats div{background:var(--panel);padding:14px 14px 12px}
+.stats .num{font-size:26px;display:block;margin-top:6px;color:var(--paper)}
+.stats .rkn{color:var(--acc,var(--gold))}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.text{margin-top:22px;font-size:15px;line-height:1.7;color:var(--paper);white-space:pre-line}
+.hist{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.hist svg{display:block;width:100%;height:110px;margin-top:10px}
+.hist p{margin:8px 0 0;font-size:13px;color:var(--grey);line-height:1.6}
+.fields{margin-top:26px}
+.fields h3{font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:24px 0 10px}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.kv dt,.kv dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
+.kv dt{color:var(--grey);padding-right:12px}
+.kv dd{color:var(--paper);overflow-wrap:anywhere;white-space:pre-line}
+.kv dd a{color:var(--teal)}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.points div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.points .num{font-size:24px;display:block;margin-top:4px}
+.empty{color:var(--dim);font-size:15px;padding:40px 0}
+
+@media(max-width:900px){
+  .stage li{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"rk who who" "rk tdh vote";row-gap:8px}
+  .stage .rk{grid-area:rk;font-size:26px}
+  .stage .who{grid-area:who}
+  .stage .tdh{grid-area:tdh;text-align:left;font-size:17px;display:flex;gap:12px;align-items:baseline}
+  .stage .tdh small{display:inline;margin:0}
+  .stage .vt,.stage .trend{display:none}
+  .stage .vote{grid-area:vote;padding:9px 11px}
+  .dgrid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .sn .wrap{padding:0 18px}
+  .sn-head{padding:34px 0 22px}
+  .clock{padding:14px 14px 16px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .tile .cap{padding:10px}
+  .tile .nm{font-size:15px}
+  .tile .nums .num{font-size:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kv{grid-template-columns:110px minmax(0,1fr)}
+  .points{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"></header>
+
+<main id="main" class="sn">
+<div class="wrap">
+  <section class="sn-head">
+    <div class="mono kicker">Southern Node Foundry &middot; The Memes Main Stage</div>
+    <h1>The Southern Node</h1>
+    <svg class="cable" viewBox="0 0 340 38" aria-hidden="true"><path d="M4 6 C 70 6, 70 30, 150 30 S 250 10, 300 18" fill="none" stroke="#D42A1F" stroke-width="5" stroke-linecap="round"/><rect x="298" y="11" width="26" height="15" rx="3" fill="#2C2E31"/><rect x="324" y="14" width="10" height="3" rx="1" fill="#8D887A"/><rect x="324" y="20" width="10" height="3" rx="1" fill="#8D887A"/></svg>
+    <p class="sub" id="sub">Every card from one node in Hawke's Bay and the profiles it backs, on The Memes Main Stage. Ranked live by TDH. Press a card to play it.</p>
+    <p class="family" id="family"></p>
+
+    <div class="clock" id="clock" hidden>
+      <div class="what">
+        <span class="mono" id="clockLabel">Voting closes in</span>
+        <span class="when" id="clockWhen"></span>
+      </div>
+      <div class="lcd" id="clockLcd" aria-hidden="true"></div>
+      <span class="vh" id="clockText"></span>
+    </div>
+    <div class="strip" aria-hidden="true"></div>
+    <div class="read" id="read"></div>
+  </section>
+
+  <div class="list" id="list">
+    <section class="sec" id="stageSec" hidden>
+      <h2><span>On the main stage now</span><span id="stageCount"></span></h2>
+      <ol class="stage" id="stage"></ol>
+    </section>
+    <section class="sec">
+      <h2><span>Every submission</span><span id="allCount"></span></h2>
+      <div class="grid" id="grid"><p class="empty">Reading 6529...</p></div>
+    </section>
+  </div>
+
+  <section class="detail" id="detail" hidden></section>
+</div>
+</main>
+
+<footer class="foot">
+  <a class="smallcaps" href="/exhibitions">Exhibitions</a>
+  <a class="smallcaps" href="/provenance">Provenance</a>
+  <a class="smallcaps" href="/claim">Receive your artwork</a>
+  <a class="smallcaps" href="mailto:ryan@mintface.art">Contact</a>
+  <a class="smallcaps" href="/studio">Studio</a>
+  <a class="smallcaps" href="/prose">Prose</a>
+  <div class="sig">MintFace &middot; 39.64&deg;S 176.85&deg;E</div>
+</footer>
+
+<script src="/mintface.js"></script>
+<script>
+/* /southernnode, /southernnode/{handle}, /southernnode/{handle}/{serial}.
+   Everything comes from /api/southernnode: this page never calls 6529 or the
+   node itself. Stills only on the grid; a live card plays only when pressed.
+   Voting happens on 6529: each live card links to its own drop there. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var e = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var DATA = null, HISTORY = null, historyAsked = false, tick = null;
+  var BASE = '/southernnode';
+
+  /* ---- the strip backing: STATE's strip, LEFT, four units of red, LEFT mirrored */
+  (function strip() {
+    var C = { B: '#EAE3D3', G: '#93C4B8', K: '#E7B62F', O: '#B8742C', H: '#4F6B3B', P: '#D98C9E', S: '#56616E', T: '#1D6A73', N: '#1C2740', U: '#2B3A8C', Q: '#C21E62', C: '#2C2E31', R: '#D42A1F' };
+    var L = 'B12 G6 K24 B6 K12 O6 H12 P6 S12 T24 G6 N12 T6 U12 Q6 N6 U12 N6 S6 N12 C24'.split(' ');
+    var bands = L.concat(['R4'], L.slice().reverse());
+    var total = bands.reduce(function (a, b) { return a + +b.slice(1); }, 0), at = 0, stops = [];
+    bands.forEach(function (b) {
+      var w = +b.slice(1), c = C[b[0]];
+      stops.push(c + ' ' + (at / total * 100).toFixed(3) + '%', c + ' ' + ((at + w) / total * 100).toFixed(3) + '%');
+      at += w;
+    });
+    document.documentElement.style.setProperty('--strip', 'linear-gradient(90deg,' + stops.join(',') + ')');
+  })();
+
+  /* ---- numbers and words */
+  var fmt = function (n) { return n == null ? '...' : Number(n).toLocaleString('en-US'); };
+  var when = function (unix, opts) {
+    return new Intl.DateTimeFormat(undefined, opts || { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(unix * 1000));
+  };
+  var ago = function (unix) {
+    var s = Math.max(0, Math.round(Date.now() / 1000 - unix));
+    if (s < 90) return 'just now';
+    if (s < 5400) return Math.round(s / 60) + ' min ago';
+    if (s < 129600) return Math.round(s / 3600) + ' h ago';
+    return Math.round(s / 86400) + ' days ago';
+  };
+  function trend(c) {
+    var m = c.move_24h;
+    if (m == null) return '<span class="trend" aria-hidden="true"></span>';
+    if (m > 0) return '<span class="trend up" title="Up ' + m + ' in 24 h">&#8599;' + m + '</span>';
+    if (m < 0) return '<span class="trend down" title="Down ' + (-m) + ' in 24 h">&#8600;' + (-m) + '</span>';
+    return '<span class="trend flat" title="Same place as 24 h ago">&#8594;</span>';
+  }
+  function chip(c) {
+    if (c.status === 'ACTIVE') return '<span class="chip live">Live</span>';
+    if (c.status === 'WINNER') return c.meme_card_id ? '<span class="chip won">Minted &middot; Meme ' + e(c.meme_card_id) + '</span>' : '<span class="chip won">Won</span>';
+    if (c.status === 'WITHDRAWN') return '<span class="chip">Withdrawn</span>';
+    if (c.status === 'DISQUALIFIED') return '<span class="chip">Disqualified</span>';
+    return '<span class="chip">' + e(String(c.status || '').toLowerCase()) + '</span>';
+  }
+  var votingOpen = function () { return DATA && DATA.wave.voting_open && (!DATA.wave.closes_unix || Date.now() / 1000 < DATA.wave.closes_unix); };
+  function voteBtn(c) {
+    if (c.status !== 'ACTIVE') return '<a class="ghost" href="' + e(c.links.drop) + '" target="_blank" rel="noopener">On 6529 &#8599;</a>';
+    return votingOpen()
+      ? '<a class="vote" href="' + e(c.links.drop) + '" target="_blank" rel="noopener">Vote on 6529 &#8599;</a>'
+      : '<a class="vote closed" href="' + e(c.links.drop) + '" target="_blank" rel="noopener">Voting closed &middot; on 6529 &#8599;</a>';
+  }
+  var acc = function (c) { return c.accent ? ' style="--acc:' + e(c.accent) + '"' : ''; };
+
+  /* ---- 6529's sized copies of a still, smallest first, the original last */
+  var HOST = 'd3lqz0a4bldqgf.cloudfront.net';
+  function sizes(u, list) {
+    if (!u) return [];
+    var out = [];
+    try {
+      var x = new URL(u);
+      if (x.host === HOST && /\.(gif|webp|jpe?g|png|avif)$/i.test(x.pathname)) {
+        var i = x.pathname.lastIndexOf('/');
+        list.forEach(function (z) { out.push('https://' + HOST + x.pathname.slice(0, i + 1) + z + x.pathname.slice(i)); });
+      }
+    } catch (err) {}
+    out.push(u);
+    return out;
+  }
+  function img(c, list, alt, eager) {
+    var s = sizes(c.still, list);
+    if (!s.length) return '';
+    return '<img src="' + e(s[0]) + '" data-next="' + e(s.slice(1).join(' ')) + '" alt="' + e(alt) + '"' + (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+  }
+  document.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (!t || t.tagName !== 'IMG' || !t.dataset || !t.dataset.next) return;
+    var rest = t.dataset.next.split(' ').filter(Boolean);
+    t.dataset.next = rest.slice(1).join(' ');
+    if (rest[0]) t.src = rest[0];
+  }, true);
+
+  /* ---- addresses */
+  var counts = function () { var m = {}; DATA.cards.forEach(function (c) { m[c.handle] = (m[c.handle] || 0) + 1; }); return m; };
+  function href(c) { return BASE + '/' + encodeURIComponent(c.handle) + (counts()[c.handle] > 1 ? '/' + c.serial : ''); }
+  function route() {
+    var p = location.pathname.replace(/\/+$/, '').split('/').slice(2).map(decodeURIComponent);
+    if (!p.length || !p[0]) return null;
+    var mine = DATA.cards.filter(function (c) { return c.handle && c.handle.toLowerCase() === p[0].toLowerCase(); });
+    if (!mine.length) return { missing: true };
+    if (p[1]) { var hit = mine.filter(function (c) { return String(c.serial) === p[1]; })[0]; return hit ? { card: hit } : { missing: true }; }
+    return { card: mine[0] };
+  }
+
+  /* ---- the countdown */
+  function clock() {
+    var w = DATA.wave, box = $('clock');
+    if (!w.closes_unix) { box.hidden = true; return; }
+    box.hidden = false;
+    var left = w.closes_unix - Math.floor(Date.now() / 1000);
+    var at = when(w.closes_unix);
+    if (left <= 0) {
+      var wasTicking = Boolean(tick);
+      box.classList.add('closed');
+      $('clockLabel').textContent = 'Voting is closed';
+      $('clockWhen').textContent = 'It closed ' + at + '. Ranks and votes below are as they stood.';
+      $('clockLcd').innerHTML = '00<small>H</small>00<small>M</small>';
+      $('clockText').textContent = 'Voting on The Memes Main Stage closed ' + at + '.';
+      if (tick) { clearInterval(tick); tick = null; }
+      /* the moment it closes, every Vote button becomes a closed one */
+      if (wasTicking && !playing()) render();
+      return;
+    }
+    var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    $('clockLabel').textContent = 'Voting closes in';
+    $('clockWhen').textContent = at + ', your time';
+    $('clockLcd').innerHTML = (d ? d + '<small>D</small>' : '') + two(h) + '<small>H</small>' + two(m) + '<small>M</small>' + (reduce.matches ? '' : two(s) + '<small>S</small>');
+    $('clockText').textContent = 'Voting on The Memes Main Stage closes ' + at + '.';
+  }
+  function startClock() {
+    if (tick) clearInterval(tick);
+    clock();
+    /* one change a second at most, well under three; a minute with reduced motion */
+    if (DATA.wave.closes_unix && DATA.wave.closes_unix > Date.now() / 1000) tick = setInterval(clock, reduce.matches ? 30000 : 1000);
+  }
+
+  /* ---- the list */
+  function renderList() {
+    var cards = DATA.cards, live = cards.filter(function (c) { return c.status === 'ACTIVE'; });
+    $('stageSec').hidden = !live.length;
+    $('stageCount').textContent = live.length + (live.length === 1 ? ' card' : ' cards');
+    $('allCount').textContent = cards.length + (cards.length === 1 ? ' card' : ' cards');
+    $('stage').innerHTML = live.map(function (c) {
+      return '<li' + acc(c) + '>' +
+        '<span class="rk" title="Rank ' + e(c.rank) + '">' + e(c.rank == null ? '...' : c.rank) + '</span>' +
+        '<span class="who"><a href="' + e(href(c)) + '">' + e(c.name) + '</a><span class="mono">@' + e(c.handle) + ' &middot; ' + e(c.meme_name || '') + '</span></span>' +
+        '<span class="tdh">' + fmt(c.rating) + '<small>TDH</small></span>' +
+        '<span class="vt">' + fmt(c.voters) + '<small>' + (c.voters === 1 ? 'voter' : 'voters') + '</small></span>' +
+        trend(c) + voteBtn(c) + '</li>';
+    }).join('');
+    $('grid').innerHTML = cards.length ? cards.map(function (c) {
+      return '<a class="tile" href="' + e(href(c)) + '"' + acc(c) + '>' +
+        '<div class="well">' + img(c, ['AUTOx600', 'AUTOx450', 'AUTOx800'], c.name) + '</div>' +
+        '<div class="cap"><div class="nm"><span>' + e(c.name) + '</span>' + chip(c) + '</div>' +
+        '<div class="meta"><span class="mono">@' + e(c.handle) + '</span><span class="mono">' + e(c.meme_name || '') + '</span></div>' +
+        '<div class="nums"><span class="mono">Rank <span class="num">' + e(c.rank == null ? '...' : c.rank) + '</span></span>' +
+        '<span class="num">' + fmt(c.rating) + ' <span class="mono">TDH</span></span></div></div></a>';
+    }).join('') : '<p class="empty">No submissions right now.</p>';
+  }
+
+  /* ---- the detail view */
+  var LABEL = { title: 'Title', description: 'Description', artist: 'Artist', seizeArtistProfile: '6529 profile', memeName: 'Meme',
+    pointsPower: 'Power', pointsWisdom: 'Wisdom', pointsLoki: 'Loki', pointsSpeed: 'Speed', punk6529: 'Punk 6529', threeD: '3D', om: 'OM', gm: 'GM',
+    about_artist: 'About the artist', additional_action_plan: 'Action plan', additional_media: 'More media', commentary: 'Commentary' };
+  var label = function (k) { return LABEL[k] || k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, function (x) { return x.toUpperCase(); }); };
+  var POINTS = ['pointsPower', 'pointsWisdom', 'pointsLoki', 'pointsSpeed'];
+  var WORDS = ['description', 'commentary', 'about_artist', 'additional_action_plan'];
+  var isUrl = function (s) { return typeof s === 'string' && /^https:\/\/[^\s]+$/.test(s); };
+  function value(v) {
+    if (v === 'true' || v === true) return 'Yes';
+    if (v === 'false' || v === false) return 'No';
+    if (isUrl(v)) return '<a href="' + e(v) + '" target="_blank" rel="noopener">' + e(v.replace(/^https:\/\//, '')) + '</a>';
+    if (v && typeof v === 'object') {
+      var rows = Object.keys(v).map(function (k) {
+        var x = v[k];
+        if (x == null || x === '' || (Array.isArray(x) && !x.length)) return '';
+        var shown = Array.isArray(x) ? x.map(function (y) { return isUrl(y) ? value(y) : e(typeof y === 'object' ? JSON.stringify(y) : y); }).join('\n') : value(x);
+        return label(k) + ': ' + shown;
+      }).filter(Boolean);
+      return rows.length ? rows.join('\n') : 'None';
+    }
+    return e(v === '' ? 'None' : v);
+  }
+  function fieldsHtml(c) {
+    var f = {}; c.fields.forEach(function (p) { f[p[0]] = p[1]; });
+    var pts = POINTS.filter(function (k) { return k in f; });
+    var words = WORDS.filter(function (k) { return f[k] && f[k] !== c.text; });
+    var rest = c.fields.filter(function (p) { return POINTS.indexOf(p[0]) < 0 && WORDS.indexOf(p[0]) < 0; });
+    return '<div class="fields">' +
+      (pts.length ? '<h3>Points</h3><div class="points">' + pts.map(function (k) { return '<div><span class="mono">' + e(label(k)) + '</span><span class="num">' + e(f[k]) + '</span></div>'; }).join('') + '</div>' : '') +
+      (words.length ? '<h3>In their words</h3><dl class="kv">' + words.map(function (k) { return '<dt>' + e(label(k)) + '</dt><dd>' + value(f[k]) + '</dd>'; }).join('') + '</dl>' : '') +
+      '<h3>Every field</h3><dl class="kv">' +
+      '<dt>Serial</dt><dd>' + e(c.serial) + '</dd><dt>Drop</dt><dd>' + e(c.drop_id) + '</dd>' +
+      '<dt>Submitted</dt><dd>' + e(c.submitted_unix ? when(c.submitted_unix, { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '') + '</dd>' +
+      '<dt>Status</dt><dd>' + chip(c) + '</dd>' +
+      (c.media ? '<dt>Media</dt><dd>' + e(c.media.mime) + (c.media.width ? ', ' + e(c.media.width) + ' &times; ' + e(c.media.height) : '') + '</dd>' : '') +
+      rest.map(function (p) { return '<dt>' + e(label(p[0])) + '</dt><dd>' + value(p[1]) + '</dd>'; }).join('') +
+      '</dl></div>';
+  }
+  function histHtml(c) {
+    var s = HISTORY && HISTORY.series && HISTORY.series[c.serial];
+    if (!s || !s.length) return '<div class="hist"><span class="mono">Rank history</span><p>' + (HISTORY ? 'Nothing kept yet for this card.' : 'Reading the history...') + '</p></div>';
+    var since = when(s[0][0], { day: 'numeric', month: 'short', year: 'numeric' });
+    if (s.length < 2) return '<div class="hist"><span class="mono">Rank history</span><p>Rank ' + e(s[0][1]) + ' on ' + e(since) + '. This page started keeping ranks then; the line grows from here.</p></div>';
+    var t0 = s[0][0], t1 = s[s.length - 1][0] || t0 + 1, rs = s.map(function (p) { return p[1]; });
+    var lo = Math.min.apply(null, rs), hi = Math.max.apply(null, rs); if (hi === lo) { hi += 1; lo = Math.max(1, lo - 1); }
+    var W = 600, H = 110, pad = 8;
+    var pts = s.map(function (p) {
+      var x = pad + (p[0] - t0) / Math.max(1, t1 - t0) * (W - 2 * pad);
+      var y = pad + (p[1] - lo) / (hi - lo) * (H - 2 * pad);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    return '<div class="hist"><span class="mono">Rank history &middot; best ' + e(lo) + ', worst ' + e(hi) + '</span>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Rank from ' + e(rs[0]) + ' to ' + e(rs[rs.length - 1]) + ' since ' + e(since) + '">' +
+      '<polyline points="' + pts + '" fill="none" stroke="' + e(c.accent || '#E7B62F') + '" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>' +
+      '<p>Since ' + e(since) + ', when this page started keeping ranks. Higher on the chart is a better rank.</p></div>';
+  }
+  function renderDetail(c) {
+    var order = DATA.cards, i = order.indexOf(c), prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
+    var own = order.filter(function (x) { return x.handle === c.handle; });
+    $('detail').setAttribute('style', c.accent ? '--acc:' + c.accent : '');
+    $('detail').innerHTML =
+      '<div class="dnav"><a class="ghost" href="' + BASE + '" data-go>&#8592; All cards</a>' +
+      '<span class="step"><a class="ghost" href="' + e(href(prev)) + '" data-go aria-label="Previous card: ' + e(prev.name) + '">&#8592;</a>' +
+      '<a class="ghost" href="' + e(href(next)) + '" data-go aria-label="Next card: ' + e(next.name) + '">&#8594;</a></span></div>' +
+      '<div class="dhead"><div><h2>' + e(c.name) + '</h2>' +
+      '<div class="by">' + (c.title !== c.name ? '&ldquo;' + e(c.title) + '&rdquo; &middot; ' : '') + '@' + e(c.handle) + (c.meme_name ? ' &middot; ' + e(c.meme_name) : '') + '</div>' +
+      (own.length > 1 ? '<div class="by">Also from @' + e(c.handle) + ': ' + own.filter(function (x) { return x !== c; }).map(function (x) { return '<a href="' + e(href(x)) + '" data-go>' + e(x.name) + '</a>'; }).join(', ') + '</div>' : '') +
+      '</div><div>' + chip(c) + '</div></div>' +
+      '<div class="dgrid"><div>' +
+      '<div class="stage-box" id="box">' + img(c, ['AUTOx1080', 'AUTOx800', 'AUTOx600'], c.name, true) +
+      (c.live ? '<button class="play" id="play" type="button">Play the live card</button>' : '') + '</div>' +
+      '<div class="under">' + (c.live ? '<a class="ghost" href="' + e(c.live) + '" target="_blank" rel="noopener">Open in its own tab &#8599;</a>' : (c.media ? '<a class="ghost" href="' + e(c.media.url) + '" target="_blank" rel="noopener">Full size &#8599;</a>' : '')) +
+      (c.links.arweave ? '<a class="ghost" href="' + e(c.links.arweave) + '" target="_blank" rel="noopener">Arweave &#8599;</a>' : '') +
+      '<button class="ghost" type="button" id="share">Share</button></div>' +
+      '</div><div>' +
+      '<div class="stats">' +
+      '<div><span class="mono">Rank</span><span class="num rkn">' + e(c.rank == null ? '...' : c.rank) + '</span></div>' +
+      '<div><span class="mono">TDH</span><span class="num">' + fmt(c.rating) + '</span></div>' +
+      '<div><span class="mono">Voters</span><span class="num">' + fmt(c.voters) + '</span></div>' +
+      '<div><span class="mono">24 h</span><span class="num">' + trend(c) + '</span></div></div>' +
+      (c.realtime != null && c.realtime !== c.rating ? '<p class="read">' + fmt(c.realtime) + ' TDH given right now. Rank follows each vote over 24 hours, so the number above catches up.</p>' : '') +
+      '<div class="actions">' + voteBtn(c) + '</div>' +
+      (c.text ? '<div class="text">' + e(c.text) + '</div>' : '') +
+      histHtml(c) +
+      '</div></div>' + fieldsHtml(c);
+    document.title = c.name + ', The Southern Node ... MintFace';
+    var play = $('play');
+    if (play) play.addEventListener('click', function () {
+      var box = $('box'), im = box.querySelector('img');
+      var ratio = im && im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1.25;
+      box.innerHTML = '<iframe src="' + e(c.live) + '" title="' + e(c.name) + ', the live card" style="aspect-ratio:1/' + ratio.toFixed(4) + ';max-height:82vh" ' +
+        'allow="fullscreen; clipboard-write" sandbox="allow-scripts allow-same-origin allow-popups allow-downloads"></iframe>';
+      box.querySelector('iframe').focus();
+    });
+    $('share').addEventListener('click', function () {
+      var url = location.origin + href(c), b = this;
+      if (navigator.share) { navigator.share({ title: c.name + ', The Southern Node', url: url }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { b.textContent = 'Link copied'; }, function () { prompt('The link', url); });
+    });
+    if (!historyAsked) {
+      historyAsked = true;
+      fetch('/api/southernnode?history=1').then(function (r) { return r.ok ? r.json() : { series: {} }; }).catch(function () { return { series: {} }; })
+        .then(function (h) { HISTORY = h; var r = route(); if (r && r.card) { var el = document.querySelector('.hist'); if (el) el.outerHTML = histHtml(r.card); } });
+    }
+  }
+
+  var playing = function () { return Boolean(document.querySelector('#box iframe')); };
+  function render() {
+    if (!DATA) return;
+    var r = route();
+    var detail = r && r.card;
+    $('list').hidden = Boolean(detail);
+    $('detail').hidden = !detail;
+    if (detail) renderDetail(r.card);
+    else { renderList(); document.title = 'The Southern Node ... MintFace'; }
+    if (r && r.missing) $('read').textContent = 'No card at that address. Here is every card instead.';
+  }
+  function go(url, keepScroll) {
+    history.pushState(null, '', url);
+    render();
+    if (!keepScroll) { var d = $('detail'); (d.hidden ? $('main') : d).scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' }); }
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a');
+    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || a.target) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname !== BASE && u.pathname.indexOf(BASE + '/') !== 0)) return;
+    ev.preventDefault();
+    go(u.pathname);
+  });
+  addEventListener('popstate', render);
+  addEventListener('keydown', function (ev) {
+    if ($('detail').hidden || /input|textarea|select/i.test((ev.target.tagName || ''))) return;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      var a = document.querySelectorAll('.dnav .step a')[ev.key === 'ArrowLeft' ? 0 : 1];
+      if (a) go(a.getAttribute('href'), true);
+    }
+  });
+  /* swipe between cards on a phone, anywhere but inside a playing card */
+  var sx = null, sy = null;
+  $('detail').addEventListener('touchstart', function (ev) { var t = ev.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  $('detail').addEventListener('touchend', function (ev) {
+    if (sx == null) return;
+    var t = ev.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    var a = document.querySelectorAll('.dnav .step a')[dx > 0 ? 0 : 1];
+    if (a) go(a.getAttribute('href'), true);
+  }, { passive: true });
+
+  function head() {
+    var ids = DATA.identities.filter(function (i) { return i.found !== false; });
+    var others = ids.filter(function (i) { return i.rep != null; });
+    $('family').innerHTML = 'The family: <a href="https://6529.io/' + e(ids[0] ? ids[0].handle : 'southern_node') + '" target="_blank" rel="noopener">@' + e(ids[0] ? ids[0].handle : 'southern_node') + '</a>' +
+      (others.length ? ' and the ' + others.length + ' profiles it backs with MemesNominee rep: ' + others.map(function (i) { return '<a href="https://6529.io/' + e(i.handle) + '" target="_blank" rel="noopener">@' + e(i.handle) + '</a>'; }).join(', ') + '.' : '.');
+    var rd = $('read');
+    rd.className = 'read' + (DATA.stale ? ' stale' : '');
+    rd.textContent = DATA.stale ? "6529 isn't answering right now. This is the reading from " + ago(DATA.read_unix) + '.' : 'Read from 6529 ' + ago(DATA.read_unix) + '.';
+  }
+
+  function load() {
+    return fetch('/api/southernnode').then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      var first = !DATA;
+      DATA = d;
+      head(); startClock();
+      /* a refresh never stops a card that's playing */
+      if (first || !playing()) render();
+      /* a shared link to a card opens at the card */
+      if (first && !$('detail').hidden) $('detail').scrollIntoView({ block: 'start' });
+    }).catch(function () {
+      if (!DATA) $('grid').innerHTML = "<p class=\"empty\">6529 isn't answering right now. Try again in a minute.</p>";
+    });
+  }
+  load();
+  /* fresh numbers every two minutes while the page is open and in view */
+  setInterval(function () { if (!document.hidden) load(); }, 120000);
+})();
+</script>
+</body>
+</html>
