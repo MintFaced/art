@@ -107,7 +107,7 @@ head('Prose, in the footer of every page that has one');
   const misplaced = withFoot.filter((p) => {
     const f = footOf(p);
     if (/href="\/studio">Studio<\/a>/.test(f)) return !/href="\/studio">Studio<\/a>\s*<a class="smallcaps" href="\/prose">Prose<\/a>/.test(f);
-    return !/href="\/prose">Prose<\/a>\s*<div class="sig">/.test(f);
+    return !/href="\/prose">Prose<\/a>\s*(<a class="smallcaps" href="\/southernnode">The Southern Node<\/a>\s*)?(<div class="sig">|$)/.test(f);
   });
   ok(!misplaced.length, 'straight after Studio, or last where a page has no Studio link',
     misplaced.map((p) => p.name).join(', '));
@@ -117,6 +117,21 @@ head('Prose, in the footer of every page that has one');
   ok(prosePages.length >= 2 && essayPages.every((p) => artPages.includes(p)),
     `/prose and its ${essayPages.length} essay${essayPages.length === 1 ? '' : 's'} are checked here too`,
     prosePages.map((p) => p.name).join(', '));
+}
+
+head('The Southern Node, last in every footer');
+{
+  /* A quiet link to /southernnode, after Prose on every page with a footer.
+     Its own page drops the coordinates line: The Southern Node's public copy
+     says Hawke's Bay and nothing finer. */
+  const footOf = (p) => (p.text.match(/<footer class="foot">([\s\S]*?)<\/footer>/) || [])[1];
+  const withFoot = artPages.filter((p) => footOf(p) !== undefined);
+  const missing = withFoot.filter((p) => !/href="\/prose">Prose<\/a>\s*<a class="smallcaps" href="\/southernnode">The Southern Node<\/a>/.test(footOf(p)));
+  ok(!missing.length, `all ${withFoot.length} footers carry it, straight after Prose`, missing.map((p) => p.name).join(', '));
+  const twice = withFoot.filter((p) => footOf(p).split('href="/southernnode"').length > 2);
+  ok(!twice.length, 'and once', twice.map((p) => p.name).join(', '));
+  const own = artPages.find((p) => p.name === 'southernnode.html');
+  ok(own && !/class="sig"/.test(footOf(own) || '') && !/\d+\.\d+&deg;S/.test(own.text), 'its own page has no coordinates', own ? '' : 'southernnode.html not checked');
 }
 
 head('It is a rule with words on it');
