@@ -1,6 +1,8 @@
 /* The Southern Node page's data: wallets never leave, entry ids are 6529's,
    the node's moves map by serial, history thins evenly. No network. */
 import assert from 'node:assert/strict';
+import { cardFor, headFor, withHead } from '../../api/southernnode-page.js';
+import { sitemap } from '../../api/sitemap.js';
 import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink } from '../../api/_lib/southernnode.js';
 
 let n = 0;
@@ -82,6 +84,37 @@ ok('a snapshot is one row per card', () => {
 ok('links', () => {
   assert.equal(arweave('https://arweave.net/x'), 'https://arweave.net/x');
   assert.equal(dropLink('w', 'd'), 'https://6529.io/waves/w?drop=d');
+});
+
+const DATA = { wave: { voting_open: false, closes_unix: 1 }, read_unix: 1797600000, cards: [
+  { serial: 11, handle: 'state', name: 'Network State', rank: 178, rating: 135823, voters: 9 },
+  { serial: 12, handle: 'state', name: 'Energy', rank: 479, rating: 6901, voters: 1 },
+  { serial: 13, handle: 'money', name: 'Fake Money', rank: 19, rating: 6602029, voters: 3 },
+] };
+
+ok('a card address finds its card, any case; a wrong one finds nothing', () => {
+  assert.equal(cardFor(DATA, ['STATE', '12']).name, 'Energy');
+  assert.equal(cardFor(DATA, ['money']).name, 'Fake Money');
+  assert.equal(cardFor(DATA, ['state', '99']), null);
+  assert.equal(cardFor(DATA, ['nobody']), null);
+});
+
+ok("a card's head replaces the page's, one of each tag", () => {
+  const page = '<head><title>The Southern Node ... MintFace</title>\n<meta name="description" content="x">\n<meta property="og:title" content="x">\n<meta property="og:image" content="x">\n<meta name="twitter:card" content="x">\n</head><body></body>';
+  const out = withHead(page, headFor(DATA.cards[1], DATA, 'https://mintface.art', '/southernnode/state/12'));
+  for (const t of ['<title>', 'name="description"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"']) assert.equal(out.split(t).length, 2, t);
+  assert.ok(out.includes('content="https://mintface.art/api/og?southernnode=12"'));
+  assert.ok(out.includes('Energy by @state. Rank 479 on The Memes Main Stage, 6,901 TDH from 1 voter.'));
+  assert.ok(!out.includes('Vote on 6529'), 'voting closed, so no call to vote');
+});
+
+ok('the sitemap lists every card once, by its own address', () => {
+  const xml = sitemap('https://mintface.art', { collections: [{ slug: 'pixelarcade' }], essays: ['why-collect-mintface'], southernnode: DATA });
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.includes('https://mintface.art/southernnode/state/11'));
+  assert.ok(locs.includes('https://mintface.art/southernnode/money'));
+  assert.ok(locs.includes('https://mintface.art/c/pixelarcade') && locs.includes('https://mintface.art/prose/why-collect-mintface'));
+  assert.equal(new Set(locs).size, locs.length);
 });
 
 console.log(`southernnode: ${n} passed`);
