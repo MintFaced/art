@@ -44,9 +44,10 @@ Every state change is a commit to `data/state.json`, which triggers a deploy. Th
 
    ### The expiry date matters more than it looks
 
-   **Current token expires: Friday 18 December 2026.** Minted 2026-09-20 on a 90 day
-   life, replacing one that was minted 2026-08-16 on the 30 day default and expired
-   2026-09-15 unnoticed.
+   **Current token expires: never.** Minted 2026-12-19 with no expiry date, replacing
+   the 2026-09-20 token, which expired 2026-12-18 and was caught by the 401 alarm
+   email the same morning. With no expiry GitHub sends no expiration header, so the
+   ten day warning below stays silent; a revoked token still trips the 401 alarm.
 
    Write the date down every time you rotate, because a fine grained token dies
    quietly and takes the evidence with it. Every cron records its night's work by
