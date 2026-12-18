@@ -92,6 +92,7 @@ const foot = `<footer class="foot">
   <a class="smallcaps" href="mailto:ryan@mintface.art">Contact</a>
   <a class="smallcaps" href="/studio">Studio</a>
   <a class="smallcaps" href="/prose">Prose</a>
+  <a class="smallcaps" href="/southernnode">The Southern Node</a>
   <div class="sig">MintFace &middot; 39.64&deg;S 176.85&deg;E</div>
 </footer>
 
