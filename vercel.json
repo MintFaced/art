@@ -170,7 +170,11 @@
       "destination": "/set"
     },
     {
-      "source": "/southernnode/:path+",
+      "source": "/southernnode/:handle",
+      "destination": "/southernnode"
+    },
+    {
+      "source": "/southernnode/:handle/:serial",
       "destination": "/southernnode"
     },
     {
