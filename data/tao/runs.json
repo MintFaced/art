@@ -3,6 +3,50 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxtj74v4",
+   "at": "2026-12-18T21:59:51.904Z",
+   "ok": true,
+   "ms": 116217,
+   "blocks": {
+    "from": 25820496,
+    "to": 26660081,
+    "scanned": 839586
+   },
+   "chain_events": 0,
+   "changed_hands": {
+    "works": 0,
+    "sales": 0,
+    "transfers": 0,
+    "mints": 0
+   },
+   "wallets_affected": 0,
+   "tao": {
+    "live": 79328817,
+    "was": 79262254,
+    "delta": 66563,
+    "lost_to_sales": 311368,
+    "wallets": 3447
+   },
+   "register": {
+    "collectors": 3554,
+    "with_page": 796,
+    "private": 0,
+    "named": 1155
+   },
+   "classified": 0,
+   "unclassified": 0,
+   "events": 13108,
+   "owners_cursor_age_hours": 25,
+   "owners_cursor_blocks_behind": 7419,
+   "files": 5,
+   "pages": 0,
+   "movements": [],
+   "movers": [],
+   "alarms": [
+    "the ownership sweep has not finished for 25 hours ... its cursor is on block 26652662, 7,419 behind tonight's head of 26660081, so who holds what is that old. TAO is unaffected: it reads its own event history, not the register."
+   ]
+  },
+  {
    "run_id": "rmxs2p993",
    "at": "2026-12-17T21:30:17.751Z",
    "ok": true,
@@ -5335,47 +5379,6 @@
    "events": 13095,
    "owners_cursor_age_hours": 0.5,
    "owners_cursor_blocks_behind": 99,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": []
-  },
-  {
-   "run_id": "rmu9953gm",
-   "at": "2026-09-20T03:23:50.086Z",
-   "ok": true,
-   "ms": 59307,
-   "blocks": {
-    "from": 25820496,
-    "to": 26016009,
-    "scanned": 195514
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 73509345,
-    "was": 73507350,
-    "delta": 1995,
-    "lost_to_sales": 279567,
-    "wallets": 3437
-   },
-   "register": {
-    "collectors": 3677,
-    "with_page": 807,
-    "private": 0,
-    "named": 1157
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13095,
-   "owners_cursor_age_hours": 0.6,
-   "owners_cursor_blocks_behind": 128,
    "files": 5,
    "pages": 0,
    "movements": [],
