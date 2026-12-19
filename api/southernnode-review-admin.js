@@ -4,7 +4,8 @@
  * that X account is linked to his wallet, as it is for chat and notes.
  *
  * GET                                 the queue: pending, approved (waiting for
- *                                     the rep), recently paid, recently sent back
+ *                                     the rep), recently paid, recently sent back;
+ *                                     {login:true} when it isn't him
  * POST {action:'approve', id}         -> the rep line: what to set the total to
  * POST {action:'send_back', id, reason}
  * POST {action:'paid', id}
@@ -37,6 +38,10 @@ async function gate(request) {
 }
 
 export async function GET(request) {
+  /* signed out is an answer, not a failure: the page asks before anyone has
+     signed in, and a 401 there is only noise in the console. Nothing about the
+     queue is in it. */
+  if (reviewReady() && !(await artistOf(request))) return json({ login: true });
   const stop = await gate(request);
   if (stop) return stop;
   try {

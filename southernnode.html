@@ -681,7 +681,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     var R = REVIEW, card = on === 'card';
     return '<div class="rv"' + (ch.accent ? ' style="--acc:' + e(ch.accent) + '"' : '') + ' data-ch="' + e(ch.id) + '">' +
       (card ? '<div class="rv-top"><span class="mono">Review challenge</span><span class="rv-rep">+' + fmt(R.rep) + ' rep</span></div>' : '') +
-      '<p class="rv-blurb">' + e(ch.blurb) + '</p>' +
+      (card ? '<p class="rv-blurb">' + e(ch.blurb) + '</p>' : '') +
       '<ol class="tasks">' + ch.tasks.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ol>' +
       '<p class="rv-line">+' + fmt(R.rep) + ' rep from @' + e(R.rater) + ' for a 60 to 90 second screen recording of all three, posted with ' + e(R.hashtag) + '. One per person.</p>' +
       '<div class="rv-btns">' + (card ? '' : openLink(ch)) +

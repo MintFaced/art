@@ -112,7 +112,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   }
   function load() {
     return fetch(API, { credentials: 'same-origin' }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); }).then(function (x) {
-      if (x.status === 401) {
+      if (x.status === 401 || x.j.login) {
         $('body').innerHTML = '<p class="none">This page is Ryan\'s. Sign in as MintFace with the button at the top, then <button class="btn" type="button" id="again">try again</button>.</p>';
         $('again').addEventListener('click', load);
         return;
