@@ -208,6 +208,93 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 .points .num{font-size:24px;display:block;margin-top:4px}
 .empty{color:var(--dim);font-size:15px;padding:40px 0}
 
+/* the Software Review Challenge: a box under each card, and its own page at
+   /southernnode/review. Status words ride on data-st, never a class. */
+.rv-link{margin:14px 0 0;font-size:14px}
+.rv-link a{color:var(--gold);text-decoration:none;border-bottom:1px solid #5a4a17;padding-bottom:1px}
+.rv-link a:hover{border-bottom-color:var(--gold)}
+.rv{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc,var(--gold));border-radius:12px;padding:16px 18px}
+.rv-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rv-top .mono{color:var(--gold)}
+.rv-rep{font-family:var(--fascia);font-size:24px;line-height:1;color:var(--gold);white-space:nowrap}
+.rv-blurb{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:var(--dim)}
+.tasks{margin:12px 0 0;padding:0;list-style:none;counter-reset:t}
+.tasks li{counter-increment:t;position:relative;padding:9px 0 9px 38px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--paper)}
+.tasks li::before{content:counter(t);position:absolute;left:4px;top:6px;font-family:var(--fascia);font-size:22px;line-height:1;color:var(--acc,var(--gold))}
+.rv-line{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--grey)}
+.rv-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rv-btns .ghost[aria-expanded="true"]{color:var(--bone);border-color:#5a5b60}
+.tpl{margin-top:14px}
+.tpl[hidden]{display:none}
+.seg{display:inline-flex;border:1px solid #3a3b3f;border-radius:8px;overflow:hidden}
+.seg button{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:none;border:0;color:var(--dim);padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:#17181A}
+.tpl textarea{display:block;width:100%;box-sizing:border-box;margin-top:10px;min-height:250px;resize:vertical;background:var(--well);color:var(--paper);
+  border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--font-mono);font-size:13px;line-height:1.55}
+.tpl .row{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.tpl .row span{font-size:12.5px;color:var(--grey)}
+.paid{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.paid ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.paid a{color:var(--teal);font-size:14px}
+.paid p{margin:6px 0 0;font-size:13px;color:var(--grey)}
+
+.review[hidden]{display:none}
+.rvw-big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-top:6px}
+.rvw-big .num{font-size:clamp(54px,10vw,112px);line-height:.9;color:var(--gold);text-shadow:.05em .05em 0 #17181A}
+.rvw-big .mono{color:var(--bone);padding-bottom:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 14px 13px;font-size:14px;line-height:1.55;color:var(--dim)}
+.steps li::before{content:counter(s);display:block;font-family:var(--fascia);font-size:28px;line-height:1;color:var(--gold);margin-bottom:8px}
+.steps b{color:var(--paper);font-weight:500}
+.rules{margin:0;padding:0 0 0 18px;max-width:46em}
+.rules li{font-size:15px;line-height:1.6;color:var(--paper);padding:5px 0}
+.rules a{color:var(--teal)}
+.twelve{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:w}
+.twelve li{border-bottom:1px solid var(--line)}
+.twelve summary{counter-increment:w;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 4px;cursor:pointer;list-style:none}
+.twelve summary::-webkit-details-marker{display:none}
+.twelve summary::before{content:counter(w);grid-row:span 2;font-family:var(--fascia);font-size:28px;line-height:1;color:var(--acc,var(--gold))}
+.twelve summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.twelve .nm{color:var(--bone);font-size:17px}
+.twelve summary:hover .nm{text-decoration:underline;text-underline-offset:4px}
+.twelve summary .mono::after{content:"+";display:inline-block;margin-left:10px;font-size:15px;color:var(--bone);transition:transform .15s}
+.twelve details[open] summary .mono::after{transform:rotate(45deg)}
+.twelve .bl{grid-column:2/4;font-size:13.5px;line-height:1.5;color:var(--grey)}
+.twelve .rv{margin:0 0 16px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:12px;padding:18px;max-width:760px}
+.fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fld.wide,.form .tick,.form .go{grid-column:1/-1}
+.fld input,.fld select{font:inherit;font-size:16px;color:var(--paper);background:var(--well);border:1px solid #34363b;border-radius:8px;padding:11px 12px;min-width:0;width:100%;box-sizing:border-box}
+.fld input:focus,.fld select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.at{position:relative;display:block}
+.at::before{content:"@";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--grey);font-size:16px;pointer-events:none}
+.at input{padding-left:28px}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--dim);cursor:pointer}
+.tick input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.tick b{color:var(--paper);font-weight:500}
+.go{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.go .vote{border:0;cursor:pointer;font-size:12px;padding:13px 20px}
+.go .vote[disabled]{opacity:.55;cursor:wait}
+.msg{margin:0;font-size:14px;line-height:1.5;color:var(--dim);min-height:1.5em}
+.msg[data-st="bad"]{color:var(--down)}
+.msg[data-st="good"]{color:var(--up)}
+.look{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;max-width:560px}
+.look .fld{flex:1 1 220px}
+.mine{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);max-width:760px}
+.mine li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px;color:var(--paper)}
+.mine .why{grid-column:1/-1;font-size:13.5px;color:var(--down)}
+.mine a{color:var(--teal);font-size:13px}
+.st{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:4px 9px 3px;border:1px solid #3a3b3f;color:var(--dim);white-space:nowrap;align-self:start}
+.st[data-st="paid"]{color:var(--led);border-color:#24462f}
+.st[data-st="approved"]{color:var(--gold);border-color:#5a4a17}
+.st[data-st="sent_back"]{color:var(--down);border-color:#5a2f2b}
+.boardl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.boardl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.boardl a{color:var(--bone);text-decoration:none}
+.boardl a:hover{text-decoration:underline;text-underline-offset:4px}
+.boardl .post{color:var(--teal);font-size:13px;white-space:nowrap}
+
 @media(max-width:900px){
   .stage li{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"rk who who" "rk tdh vote";row-gap:8px}
   .stage .rk{grid-area:rk;font-size:26px}
@@ -235,6 +322,13 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kv{grid-template-columns:110px minmax(0,1fr)}
   .points{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv{padding:14px 14px 15px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form{grid-template-columns:1fr;padding:15px}
+  .twelve summary{grid-template-columns:40px minmax(0,1fr) auto}
+  .twelve summary::before{font-size:24px}
+  .boardl li{grid-template-columns:minmax(0,1fr) auto}
+  .boardl .sw{grid-column:1/-1;grid-row:2;font-size:13.5px}
 }
 </style>
 </head>
@@ -243,11 +337,12 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 
 <main id="main" class="sn">
 <div class="wrap">
-  <section class="sn-head">
+  <section class="sn-head" id="head">
     <div class="mono kicker">Southern Node Foundry &middot; The Memes Main Stage</div>
     <h1>The Southern Node</h1>
     <svg class="cable" viewBox="0 0 340 38" aria-hidden="true"><path d="M4 6 C 70 6, 70 30, 150 30 S 250 10, 300 18" fill="none" stroke="#D42A1F" stroke-width="5" stroke-linecap="round"/><rect x="298" y="11" width="26" height="15" rx="3" fill="#2C2E31"/><rect x="324" y="14" width="10" height="3" rx="1" fill="#8D887A"/><rect x="324" y="20" width="10" height="3" rx="1" fill="#8D887A"/></svg>
     <p class="sub" id="sub">Every card from one node in Hawke's Bay and the profiles it backs, on The Memes Main Stage. Ranked live by TDH. Press a card to play it.</p>
+    <p class="rv-link"><a href="/southernnode/review">Software Review Challenge &middot; +1,690 rep for each one you test drive &#8594;</a></p>
     <div class="fam" id="fam" hidden>
       <p class="fam-cap" id="famCap"></p>
       <div class="fam-strip" id="famStrip" role="tablist" aria-label="The family"></div>
@@ -278,6 +373,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   </div>
 
   <section class="detail" id="detail" hidden></section>
+  <section class="review" id="review" hidden></section>
 </div>
 </main>
 
@@ -303,6 +399,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   var e = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var DATA = null, HISTORY = null, historyAsked = false, tick = null;
+  var REVIEW = null, reviewBuilt = false;
   var BASE = '/southernnode';
 
   /* ---- the strip backing: STATE's strip, LEFT, four units of red, LEFT mirrored */
@@ -386,8 +483,10 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   var counts = function () { var m = {}; DATA.cards.forEach(function (c) { m[c.handle] = (m[c.handle] || 0) + 1; }); return m; };
   function href(c) { return BASE + '/' + encodeURIComponent(c.handle) + (counts()[c.handle] > 1 ? '/' + c.serial : ''); }
   function route() {
-    var p = location.pathname.replace(/\/+$/, '').split('/').slice(2).map(decodeURIComponent);
+    var p = location.pathname.replace(/\/+$/, '').split('/').slice(2).map(function (x) { try { return decodeURIComponent(x); } catch (err) { return x; } });
     if (!p.length || !p[0]) return null;
+    if (p[0].toLowerCase() === 'review' && !p[1]) return { review: true };
+    if (!DATA) return null;
     var mine = DATA.cards.filter(function (c) { return c.handle && c.handle.toLowerCase() === p[0].toLowerCase(); });
     if (!mine.length) return { missing: true };
     if (p[1]) { var hit = mine.filter(function (c) { return String(c.serial) === p[1]; })[0]; return hit ? { card: hit } : { missing: true }; }
@@ -527,6 +626,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
       '<div class="under">' + (c.live ? '<a class="ghost" href="' + e(c.live) + '" target="_blank" rel="noopener">Open in its own tab &#8599;</a>' : (c.media ? '<a class="ghost" href="' + e(c.media.url) + '" target="_blank" rel="noopener">Full size &#8599;</a>' : '')) +
       (c.links.arweave ? '<a class="ghost" href="' + e(c.links.arweave) + '" target="_blank" rel="noopener">Arweave &#8599;</a>' : '') +
       '<button class="ghost" type="button" id="share">Share</button></div>' +
+      '<div id="rv"></div>' +
       '</div><div>' +
       '<div class="stats">' +
       '<div><span class="mono">Rank</span><span class="num rkn">' + e(c.rank == null ? '...' : c.rank) + '</span></div>' +
@@ -539,6 +639,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
       histHtml(c) +
       '</div></div>' + fieldsHtml(c);
     document.title = c.name + ', The Southern Node ... MintFace';
+    fillReview(c);
     var play = $('play');
     if (play) play.addEventListener('click', function () {
       var box = $('box'), im = box.querySelector('img');
@@ -559,10 +660,233 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     }
   }
 
+  /* ---- the Software Review Challenge. Its words, its twelve and its board
+     come from /api/southernnode-review, which needs nothing from 6529, so the
+     challenge still shows when 6529 is slow. One box serves a card's page and
+     each row of /southernnode/review. */
+  var RAPI = '/api/southernnode-review';
+  var WORD = { pending: 'Waiting to be watched', approved: 'Approved, rep on its way', paid: 'Paid', sent_back: 'Sent back' };
+  var chOf = function (id) { return REVIEW ? REVIEW.challenges.filter(function (c) { return c.id === String(id); })[0] || null : null; };
+  var cleanH = function (v) { var h = String(v || '').trim().replace(/^https?:\/\/(www\.)?6529\.io\//i, '').replace(/^6529\.io\//i, '').replace(/^@/, '').replace(/\/+$/, ''); return /^[A-Za-z0-9_]{1,32}$/.test(h) ? h : ''; };
+  var where = function (p) { return p === '6529' ? 'on 6529' : 'on X'; };
+  function tplText(ch, p) {
+    return String(REVIEW.templates[p] || '').replace('[Software]', ch.name)
+      .replace('[task one]', ch.tasks[0]).replace('[task two]', ch.tasks[1]).replace('[task three]', ch.tasks[2]);
+  }
+  function openLink(ch) {
+    if (/^https?:/.test(ch.url)) return '<a class="ghost" href="' + e(ch.url) + '" target="_blank" rel="noopener">Open it &#8599;</a>';
+    return '<a class="ghost" href="' + e(ch.url) + '">' + (ch.card ? 'Open its page' : 'Open the page') + ' &#8594;</a>';
+  }
+  function boxHtml(ch, on) {
+    var R = REVIEW, card = on === 'card';
+    return '<div class="rv"' + (ch.accent ? ' style="--acc:' + e(ch.accent) + '"' : '') + ' data-ch="' + e(ch.id) + '">' +
+      (card ? '<div class="rv-top"><span class="mono">Review challenge</span><span class="rv-rep">+' + fmt(R.rep) + ' rep</span></div>' : '') +
+      (card ? '<p class="rv-blurb">' + e(ch.blurb) + '</p>' : '') +
+      '<ol class="tasks">' + ch.tasks.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ol>' +
+      '<p class="rv-line">+' + fmt(R.rep) + ' rep from @' + e(R.rater) + ' for a 60 to 90 second screen recording of all three, posted with ' + e(R.hashtag) + '. One per person.</p>' +
+      '<div class="rv-btns">' + (card ? '' : openLink(ch)) +
+      '<button class="ghost" type="button" data-tpl aria-expanded="false">Post template</button>' +
+      (card ? '<a class="vote" href="' + BASE + '/review?software=' + encodeURIComponent(ch.id) + '#submit">Submit your review</a>'
+            : '<button class="vote" type="button" data-pick="' + e(ch.id) + '">Send this one</button>') + '</div>' +
+      '<div class="tpl" hidden><div class="seg" role="group" aria-label="Where you post it">' +
+      '<button type="button" data-p="x" aria-pressed="true">X</button><button type="button" data-p="6529" aria-pressed="false">6529</button></div>' +
+      '<textarea readonly rows="12" aria-label="The post, ready to copy">' + e(tplText(ch, 'x')) + '</textarea>' +
+      '<div class="row"><button class="ghost" type="button" data-copy>Copy</button><span data-said></span></div></div>' +
+      (card ? '<div class="paid" data-paid></div>' : '') + '</div>';
+  }
+  function paidHtml(id) {
+    var mine = (REVIEW.board || []).filter(function (b) { return b.software === String(id); });
+    return '<span class="mono">Paid reviews' + (mine.length ? ' &middot; ' + mine.length : '') + '</span>' +
+      (mine.length ? '<ul>' + mine.map(function (b) { return '<li><a href="' + e(b.url) + '" target="_blank" rel="noopener nofollow ugc">@' + e(b.handle) + ' ' + where(b.platform) + ' &#8599;</a></li>'; }).join('') + '</ul>'
+        : '<p>None yet. Be the first.</p>');
+  }
+  function fillReview(c) {
+    var slot = $('rv');
+    if (!slot) return;
+    var ch = chOf(c.serial);
+    slot.innerHTML = ch ? boxHtml(ch, 'card') : '';
+    var p = slot.querySelector('[data-paid]');
+    if (p) p.innerHTML = paidHtml(ch.id);
+  }
+
+  /* the box's buttons, wherever the box is */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-tpl],[data-p],[data-copy],[data-pick]');
+    if (!t) return;
+    var box = t.closest('.rv'), ch = box && chOf(box.getAttribute('data-ch'));
+    if (t.hasAttribute('data-pick')) { pick(t.getAttribute('data-pick'), true); return; }
+    if (!ch) return;
+    var tpl = box.querySelector('.tpl'), ta = tpl.querySelector('textarea'), said = tpl.querySelector('[data-said]');
+    if (t.hasAttribute('data-tpl')) {
+      var open = tpl.hidden;
+      tpl.hidden = !open;
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (t.hasAttribute('data-p')) {
+      var p = t.getAttribute('data-p');
+      [].forEach.call(tpl.querySelectorAll('[data-p]'), function (b) { b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); });
+      ta.value = tplText(ch, p);
+      said.textContent = '';
+      return;
+    }
+    var onX = tpl.querySelector('[data-p="x"]').getAttribute('aria-pressed') === 'true';
+    var done = function () { said.textContent = 'Copied. Add your verdict' + (onX ? ' and your handle' : '') + ' before you post.'; };
+    var manual = function () {
+      ta.focus(); ta.select();
+      try { if (document.execCommand('copy')) { done(); return; } } catch (err) {}
+      said.textContent = 'Select the text and copy it.';
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, manual);
+    else manual();
+  });
+
+  /* ---- /southernnode/review */
+  function rule(r) {
+    var x = e(r);
+    return '<li>' + (REVIEW.test_pdf ? x.replace('test PDF', '<a href="' + e(REVIEW.test_pdf) + '" target="_blank" rel="noopener">test PDF</a>') : x) + '</li>';
+  }
+  function formHtml() {
+    return '<form class="form" id="rvForm" novalidate>' +
+      '<label class="fld"><span class="mono">Your 6529 handle</span><span class="at"><input id="fHandle" name="handle" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourhandle"></span></label>' +
+      '<label class="fld"><span class="mono">Software</span><select id="fSoft" name="software"><option value="">Pick one</option>' +
+      REVIEW.challenges.map(function (c) { return '<option value="' + e(c.id) + '">' + e(c.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld wide"><span class="mono">Link to your post</span><input id="fUrl" name="url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://x.com/... or https://6529.io/..."></label>' +
+      '<label class="tick"><input type="checkbox" id="fTick"><span>Posted on X? Tick to say your post includes <b>6529.io/<span id="fTickH">yourhandle</span></b>. X posts are checked by eye.</span></label>' +
+      '<div class="go"><button class="vote" type="submit" id="fGo">Send it</button><p class="msg" id="fMsg" role="status" aria-live="polite"></p></div></form>';
+  }
+  function say(el, text, st) { el.textContent = text; if (st) el.setAttribute('data-st', st); else el.removeAttribute('data-st'); }
+  function lookup(h) {
+    var out = $('lOut');
+    h = cleanH(h);
+    if (!h) { out.innerHTML = '<p class="msg" data-st="bad">Type a 6529 handle.</p>'; return; }
+    out.innerHTML = '<p class="msg">Looking...</p>';
+    fetch(RAPI + '?handle=' + encodeURIComponent(h)).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.error) { out.innerHTML = '<p class="msg" data-st="bad">' + e(d.error) + '</p>'; return; }
+      if (!d.reviews.length) { out.innerHTML = '<p class="msg">Nothing from @' + e(d.handle) + ' yet.</p>'; return; }
+      out.innerHTML = '<ul class="mine">' + d.reviews.map(function (v) {
+        var ch = chOf(v.software);
+        return '<li><span>' + e(ch ? ch.name : v.software) + ' &middot; <a href="' + e(v.url) + '" target="_blank" rel="noopener nofollow ugc">your post ' + where(v.platform) + ' &#8599;</a></span>' +
+          '<span class="st" data-st="' + e(v.status) + '">' + e(WORD[v.status] || v.status) + '</span>' +
+          (v.status === 'sent_back' && v.reason ? '<span class="why">' + e(v.reason) + ' Fix it, post again and send the new link.</span>' : '') + '</li>';
+      }).join('') + '</ul>';
+    }).catch(function () { out.innerHTML = '<p class="msg" data-st="bad">That didn\'t load. Try again in a minute.</p>'; });
+  }
+  function wireReview() {
+    $('fHandle').addEventListener('input', function () { $('fTickH').textContent = cleanH(this.value) || 'yourhandle'; });
+    $('rvForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = $('fMsg'), btn = $('fGo'), ch = chOf($('fSoft').value);
+      var body = { handle: $('fHandle').value, software: $('fSoft').value, url: $('fUrl').value.trim(), tick: $('fTick').checked };
+      if (!cleanH(body.handle)) { say(msg, 'Add your 6529 handle.', 'bad'); $('fHandle').focus(); return; }
+      if (!ch) { say(msg, 'Pick the software you reviewed.', 'bad'); $('fSoft').focus(); return; }
+      if (!body.url) { say(msg, 'Paste the link to your post.', 'bad'); $('fUrl').focus(); return; }
+      btn.disabled = true;
+      say(msg, 'Checking...', '');
+      fetch(RAPI, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          btn.disabled = false;
+          if (!x.ok || !x.j.ok) { say(msg, x.j.error || 'That didn\'t go through. Try again.', 'bad'); return; }
+          say(msg, 'Got it. Your ' + ch.name + ' review is in and waiting to be watched. Rep lands within 7 days.', 'good');
+          $('fUrl').value = ''; $('fTick').checked = false;
+          $('lHandle').value = x.j.review.handle;
+          lookup(x.j.review.handle);
+        })
+        .catch(function () { btn.disabled = false; say(msg, 'That didn\'t go through. Check your connection and try again.', 'bad'); });
+    });
+    $('rvLook').addEventListener('submit', function (ev) { ev.preventDefault(); lookup($('lHandle').value); });
+  }
+  function reviewParts() {
+    var R = REVIEW, n = {};
+    (R.board || []).forEach(function (b) { n[b.software] = (n[b.software] || 0) + 1; });
+    var open = [].map.call(document.querySelectorAll('#twelve details[open]'), function (d) { return d.getAttribute('data-ch'); });
+    $('twelve').innerHTML = R.challenges.map(function (c) {
+      return '<li' + (c.accent ? ' style="--acc:' + e(c.accent) + '"' : '') + '><details data-ch="' + e(c.id) + '"' + (open.indexOf(c.id) >= 0 ? ' open' : '') + '>' +
+        '<summary><span class="nm">' + e(c.name) + '</span><span class="mono">' + (n[c.id] ? n[c.id] + ' paid' : '@' + e(c.handle)) + '</span>' +
+        '<span class="bl">' + e(c.blurb) + '</span></summary>' + boxHtml(c, 'row') + '</details></li>';
+    }).join('');
+    var b = R.board || [];
+    $('boardCount').textContent = b.length ? b.length + (b.length === 1 ? ' review' : ' reviews') : '';
+    $('boardList').innerHTML = b.length ? b.map(function (x) {
+      var ch = chOf(x.software);
+      return '<li><a href="https://6529.io/' + encodeURIComponent(x.handle) + '" target="_blank" rel="noopener">@' + e(x.handle) + '</a>' +
+        '<a class="sw" href="' + e(ch ? ch.url : BASE + '/review') + '"' + (ch && /^https?:/.test(ch.url) ? ' target="_blank" rel="noopener"' : '') + '>' + e(ch ? ch.name : x.software) + '</a>' +
+        '<a class="post" href="' + e(x.url) + '" target="_blank" rel="noopener nofollow ugc">' + (x.platform === '6529' ? 'On 6529' : 'On X') + ' &#8599;</a></li>';
+    }).join('') : '<li><span class="msg">None paid yet. The first ones land here once their videos are watched.</span></li>';
+  }
+  /* a ?software= picks it in the form; a # lands on its part of the page */
+  function pick(id, land) {
+    var sel = $('fSoft');
+    if (!sel || !chOf(id)) return;
+    sel.value = String(id);
+    if (land) {
+      $('submit').scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+      $('fHandle').focus({ preventScroll: true });
+    }
+  }
+  function reviewArrive() {
+    if (!reviewBuilt) return false;
+    var id = new URLSearchParams(location.search).get('software');
+    if (id) pick(id, false);
+    var to = location.hash && document.getElementById(location.hash.slice(1));
+    if (!to) return false;
+    to.scrollIntoView({ block: 'start' });
+    if (location.hash === '#submit') $('fHandle').focus({ preventScroll: true });
+    return true;
+  }
+  function renderReview() {
+    var box = $('review');
+    if (!REVIEW) { if (!box.innerHTML) box.innerHTML = '<p class="empty">Reading the challenge...</p>'; return; }
+    if (reviewBuilt) { reviewArrive(); return; }
+    reviewBuilt = true;
+    var R = REVIEW, n = R.challenges.length, cable = document.querySelector('#head .cable');
+    box.innerHTML =
+      '<div class="sn-head"><div class="mono kicker">Southern Node Foundry &middot; ' + e(R.hashtag) + '</div>' +
+      '<h1>Software Review Challenge</h1>' + (cable ? cable.outerHTML : '') +
+      '<p class="sub">Pick one of ' + n + ' Southern Node Foundry software, do its three tasks on a 60 to 90 second screen recording, post it, then send the link here. Each one you do is worth rep from @' + e(R.rater) + ' on 6529, and the bugs you find count as much as the praise.</p>' +
+      '<div class="rvw-big"><span class="num">+' + fmt(R.rep) + '</span><span class="mono">rep per software &middot; ' + e(R.category) + ' &middot; all ' + n + ' = ' + fmt(R.rep * n) + '</span></div></div>' +
+      '<div class="strip" aria-hidden="true"></div>' +
+      '<section class="sec"><h2><span>How it works</span></h2><ol class="steps">' +
+      '<li><b>Pick one</b> of the twelve below and open it.</li>' +
+      '<li><b>Record</b> yourself doing its three tasks, in 60 to 90 seconds.</li>' +
+      '<li><b>Post it</b> on X tagging ' + e(R.tags.x) + ', or on 6529 tagging ' + e(R.tags['6529']) + ', with ' + e(R.hashtag) + '.</li>' +
+      '<li><b>Send the link</b> below. Once the video is watched, the rep goes out on 6529.</li></ol></section>' +
+      '<section class="sec"><h2><span>The rules</span></h2><ul class="rules">' + R.rules.map(rule).join('') + '</ul></section>' +
+      '<section class="sec"><h2><span>The twelve</span><span>three tasks each</span></h2><ol class="twelve" id="twelve"></ol></section>' +
+      '<section class="sec" id="submit"><h2><span>Send your review</span></h2>' + formHtml() + '</section>' +
+      '<section class="sec" id="mine"><h2><span>Where\'s mine?</span></h2>' +
+      '<form class="look" id="rvLook" novalidate><label class="fld"><span class="mono">Your 6529 handle</span><span class="at"><input id="lHandle" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourhandle"></span></label>' +
+      '<button class="ghost" type="submit">Check</button></form><div id="lOut"></div></section>' +
+      '<section class="sec" id="board"><h2><span>Paid reviews</span><span id="boardCount"></span></h2><ol class="boardl" id="boardList"></ol></section>';
+    reviewParts();
+    wireReview();
+    reviewArrive();
+  }
+  function loadReview() {
+    return fetch(RAPI).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      REVIEW = d;
+      var r = route();
+      if (r && r.review) render();
+      else if (r && r.card && !$('detail').hidden) fillReview(r.card);
+    }).catch(function () {
+      var r = route();
+      if (r && r.review && !REVIEW) $('review').innerHTML = '<p class="empty">The challenge can\'t be read right now. Try again in a minute.</p>';
+    });
+  }
+
   var playing = function () { return Boolean(document.querySelector('#box iframe')); };
   function render() {
+    var r = route(), rv = Boolean(r && r.review);
+    $('head').hidden = rv;
+    $('review').hidden = !rv;
+    if (rv) {
+      $('list').hidden = true; $('detail').hidden = true;
+      renderReview();
+      document.title = 'Software Review Challenge, The Southern Node ... MintFace';
+      return;
+    }
     if (!DATA) return;
-    var r = route();
     var detail = r && r.card;
     $('list').hidden = Boolean(detail);
     $('detail').hidden = !detail;
@@ -573,15 +897,20 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   function go(url, keepScroll) {
     history.pushState(null, '', url);
     render();
-    if (!keepScroll) { var d = $('detail'); (d.hidden ? $('main') : d).scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' }); }
+    if (keepScroll) return;
+    if (!$('review').hidden && reviewArrive()) return;
+    var d = $('detail'), rv = $('review');
+    (!d.hidden ? d : !rv.hidden ? rv : $('main')).scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a');
     if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || a.target) return;
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin || (u.pathname !== BASE && u.pathname.indexOf(BASE + '/') !== 0)) return;
+    /* Ryan's queue is a page of its own */
+    if (u.pathname.indexOf(BASE + '/review/') === 0) return;
     ev.preventDefault();
-    go(u.pathname);
+    go(u.pathname + u.search + u.hash);
   });
   addEventListener('popstate', render);
   addEventListener('keydown', function (ev) {
@@ -719,6 +1048,8 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
       if (!DATA) $('grid').innerHTML = "<p class=\"empty\">6529 isn't answering right now. Try again in a minute.</p>";
     });
   }
+  loadReview();
+  render();
   load();
   /* fresh numbers every two minutes while the page is open and in view */
   setInterval(function () { if (!document.hidden) load(); }, 120000);

@@ -1,4 +1,7 @@
 import { useRequestOrigin } from './_lib/data.js';
+import source from '../data/source/southernnode.json' with { type: 'json' };
+
+const REVIEW = source.review;
 
 /* /southernnode/{handle} and /southernnode/{handle}/{serial}, with each card's
  * own head. southernnode.html is one file serving every card, and a crawler
@@ -42,6 +45,32 @@ export function headFor(card, data, origin, path) {
   ].join('\n');
 }
 
+/** /southernnode/review: the Software Review Challenge's own head. */
+export function reviewHead(origin, review) {
+  const rep = Number(review.rep).toLocaleString('en-US');
+  const title = 'Software Review Challenge, The Southern Node';
+  const description = `Test drive Southern Node Foundry software: do three tasks on a screen recording, post it, and get +${rep} rep from @southern_node for each one.`;
+  const image = `${origin}/api/og?southernnode=review`;
+  const url = `${origin}/southernnode/review`;
+  return [
+    `<title>${esc(title)} ... MintFace</title>`,
+    `<meta name="description" content="${esc(description)}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="MintFace">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:url" content="${esc(url)}">`,
+    `<meta property="og:image" content="${esc(image)}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="Software Review Challenge, +${rep} rep">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
+    `<meta name="twitter:image" content="${esc(image)}">`,
+  ].join('\n');
+}
+
 /** Every tag the card's head replaces, taken out of the page's own head. */
 export function withHead(html, head) {
   return html
@@ -57,6 +86,12 @@ export async function GET(request) {
 
   const page = await fetch(`${origin}/southernnode.html`);
   let html = await page.text();
+  if (parts.length === 1 && parts[0].toLowerCase() === 'review') {
+    return new Response(withHead(html, reviewHead(origin, REVIEW)), {
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' },
+    });
+  }
   try {
     const r = await fetch(`${origin}/api/southernnode`, { headers: { accept: 'application/json' } });
     const data = r.ok ? await r.json() : null;
