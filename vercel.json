@@ -55,6 +55,9 @@
     },
     "api/cron/southernnode.js": {
       "maxDuration": 30
+    },
+    "api/southernnode-review.js": {
+      "maxDuration": 30
     }
   },
   "redirects": [
@@ -172,6 +175,10 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
+    },
+    {
+      "source": "/southernnode/review/admin",
+      "destination": "/southernnode-admin.html"
     },
     {
       "source": "/southernnode/:handle",

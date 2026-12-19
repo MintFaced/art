@@ -1,5 +1,5 @@
 {
-  "_note": "The Southern Node page (/southernnode), read by api/_lib/southernnode.js. Who counts is a rule, not a list: the rater itself, plus every profile the rater has given rep in this category on 6529. A new identity shows up on its own the moment the rep is given. Its cards show under their 6529 titles until they get a name here: one line per card, keyed by the drop's serial number. accent is the card's own colour, for its tile. identities is the family strip at the top of the page, in this order: each identity's one-word job, its blurb, its block colour, and ink for its text when white won't read. Copy here is public copy: no em-dashes, and the node is in Hawke's Bay. An identity the rule finds but this list doesn't name still shows, last, in plain grey.",
+  "_note": "The Southern Node page (/southernnode), read by api/_lib/southernnode.js. Who counts is a rule, not a list: the rater itself, plus every profile the rater has given rep in this category on 6529. A new identity shows up on its own the moment the rep is given. Its cards show under their 6529 titles until they get a name here: one entry per card, keyed by the drop's serial number. A card's challenge is its part of the Software Review Challenge (see review, at the end). accent is the card's own colour, for its tile. identities is the family strip at the top of the page, in this order: each identity's one-word job, its blurb, its block colour, and ink for its text when white won't read. Copy here is public copy: no em-dashes, and the node is in Hawke's Bay. An identity the rule finds but this list doesn't name still shows, last, in plain grey.",
   "rater": "southern_node",
   "category": "MemesNominee",
   "series": "Foundry",
@@ -42,18 +42,212 @@
     }
   },
   "cards": {
-    "1681097": { "name": "Wired In", "accent": "#D42A1F" },
-    "1711037": { "name": "Fake Money", "accent": "#F3C623" },
-    "1698694": { "name": "Exchange Rate", "accent": "#BFCAB3" },
-    "1726333": { "name": "Fine Print", "accent": "#F7E7B0" },
-    "1768486": { "name": "COLD STORAGE", "accent": "#8FB8FF" },
-    "1705030": { "name": "Network State", "accent": "#D98C9E" },
-    "1713172": { "name": "Voting Block", "accent": "#EAE3D3" },
-    "1741209": { "name": "Dash Board", "accent": "#4FE37C" },
-    "1757395": { "name": "Energy", "accent": "#B8742C" },
-    "1707967": { "name": "Heartland", "accent": "#93C4B8" },
-    "1739633": { "name": "Fantasy Charts", "accent": "#E8364B" },
-    "1708322": { "name": "Social Level", "accent": "#E7B62F" },
-    "1726071": { "name": "Short LIST", "accent": "#9FE0B0" }
+    "1681097": {
+      "name": "Wired In",
+      "accent": "#D42A1F"
+    },
+    "1711037": {
+      "name": "Fake Money",
+      "accent": "#F3C623",
+      "challenge": {
+        "handle": "money",
+        "blurb": "A fake $6529 note from a new country every time a block lands. Hold your phone sideways.",
+        "tasks": [
+          "Catch a block landing and the note switching to a new country.",
+          "Read out the red serial... it's the block number.",
+          "Spot the fake: name what the note is poking fun at."
+        ]
+      }
+    },
+    "1698694": {
+      "name": "Exchange Rate",
+      "accent": "#BFCAB3",
+      "challenge": {
+        "handle": "rate",
+        "blurb": "One number in, every unit out: USD, ETH, BTC, $6529, TDH, a mint, a set.",
+        "tasks": [
+          "Type your 6529 handle and watch the board fill with what you hold.",
+          "Set a TDH goal and a time to reach it, and read out what it costs in ETH.",
+          "Flip to Selling and show how much $6529 turns into BTC."
+        ]
+      }
+    },
+    "1726333": {
+      "name": "Fine Print",
+      "accent": "#F7E7B0",
+      "challenge": {
+        "handle": "block",
+        "blurb": "A free PDF editor that keeps nothing. Get document, edit document, download document.",
+        "tasks": [
+          "Open a test PDF, press TEXT, tap the page and type, then drag your text somewhere else.",
+          "Fill one of the PDF's own form fields and sign with a typed signature.",
+          "Download it and open the saved file to show the edits stuck."
+        ]
+      }
+    },
+    "1768486": {
+      "name": "COLD STORAGE",
+      "accent": "#8FB8FF"
+    },
+    "1705030": {
+      "name": "Network State",
+      "accent": "#D98C9E",
+      "challenge": {
+        "handle": "state",
+        "blurb": "Every 6529 validator on Earth, live, as a departure board.",
+        "tasks": [
+          "Wait for the board to catch up, then find the latest block and the region that made it.",
+          "Switch to MAP and watch the cable plug in, then switch to GLASS.",
+          "Find the invisible keys at the North Pole and Antarctica."
+        ]
+      }
+    },
+    "1713172": {
+      "name": "Voting Block",
+      "accent": "#EAE3D3",
+      "challenge": {
+        "handle": "block",
+        "blurb": "One block, 30 seconds, every voter a line trying to find its place in it.",
+        "tasks": [
+          "Watch one full block from first line to the seal... all 30 seconds.",
+          "Pick one line and follow it until it finds its home, or vanishes.",
+          "Press the strip to replay its search, then read out the caption: block, region and votes."
+        ]
+      }
+    },
+    "1741209": {
+      "name": "Dash Board",
+      "accent": "#4FE37C",
+      "challenge": {
+        "handle": "land",
+        "blurb": "Set it up once and it only ever shows what your profile cares about.",
+        "tasks": [
+          "Set up the board for your own handle (or punk6529, if yours holds no TDH).",
+          "Open the Southern Node Foundry board... the whole family on one screen.",
+          "Find the biggest mover on any of your boards today."
+        ]
+      }
+    },
+    "1757395": {
+      "name": "Energy",
+      "accent": "#B8742C"
+    },
+    "1707967": {
+      "name": "Heartland",
+      "accent": "#93C4B8",
+      "challenge": {
+        "handle": "land",
+        "blurb": "A new pin-up poster every block, set in the region that made it.",
+        "tasks": [
+          "Catch a block landing and the poster changing.",
+          "Collect posters from three different regions.",
+          "Find a slogan with a cable tail running into the box."
+        ]
+      }
+    },
+    "1739633": {
+      "name": "Fantasy Charts",
+      "accent": "#E8364B",
+      "challenge": {
+        "handle": "level",
+        "blurb": "Fantasy rugby where the players are real 6529 voters. You're the coach.",
+        "tasks": [
+          "Add three players inside the 169 budget and make one your captain.",
+          "Open a player's full card and read out how many of their last 60 picks won, and who they vote like.",
+          "Open MATCHES and read out the last winner and how many tries it scored."
+        ]
+      }
+    },
+    "1708322": {
+      "name": "Social Level",
+      "accent": "#E7B62F",
+      "challenge": {
+        "handle": "level",
+        "blurb": "One man, 100 levels, from the dirty street to Monaco and beyond. Live level changes as they happen.",
+        "tasks": [
+          "Catch a live level change, or one from the 48-hour replay.",
+          "Slide from level 1 to level 100 and stop at the one that made you laugh.",
+          "Search your own handle and show where you landed."
+        ]
+      }
+    },
+    "1726071": {
+      "name": "Short LIST",
+      "accent": "#9FE0B0",
+      "challenge": {
+        "handle": "level",
+        "blurb": "The main stage as a swipe deck. Keep or pass, and only what's new since your last visit.",
+        "tasks": [
+          "Turn blind mode on and do ten: KEEP or swipe right, PASS or swipe left.",
+          "Find an artist with past wins and one with none, and say how the number's colour changes.",
+          "Open your queue and copy your list to share it."
+        ]
+      }
+    }
+  },
+  "review": {
+    "_note": "The Software Review Challenge (/southernnode/review). Testers pick one software, do its 3 tasks on a 60 to 90 second screen recording, post it and send the link. Rep is given by hand on 6529 from the rater. Each card's own challenge sits on the card above, under challenge; the two that aren't cards are under pages. order is the order everywhere the 12 are listed. templates are filled on the page: [Software] and [task one], [task two], [task three]. All of this is public copy: no em-dashes, Hawke's Bay never Hastings.",
+    "rep": 1690,
+    "category": "Foundry Reviewer",
+    "hashtag": "#FoundryReview",
+    "tags": {
+      "x": "@mintface",
+      "6529": "@southern_node"
+    },
+    "order": [
+      "hub",
+      "receipts",
+      "1713172",
+      "1726333",
+      "1711037",
+      "1708322",
+      "1726071",
+      "1739633",
+      "1707967",
+      "1741209",
+      "1705030",
+      "1698694"
+    ],
+    "pages": {
+      "hub": {
+        "name": "The Southern Node page",
+        "handle": "southern_node",
+        "url": "/southernnode",
+        "challenge": {
+          "blurb": "Every Foundry card in one place, with live ranks and history.",
+          "tasks": [
+            "Find the highest-ranked card in the family and read out its rank.",
+            "Open a card that plays live, press play, then open it in its own tab.",
+            "Open that card's rank history and say where it peaked."
+          ]
+        }
+      },
+      "receipts": {
+        "name": "6529 Receipts",
+        "handle": "southern_node",
+        "url": "https://thesouthernnode.taila56de8.ts.net",
+        "challenge": {
+          "blurb": "The node prints a receipt every day it signs. This is the live version, for the whole network.",
+          "tasks": [
+            "Find The Southern Node's latest signing on the receipt.",
+            "Find how many accounts signed today, out of how many.",
+            "Find the line that surprised you most and read it out."
+          ]
+        }
+      }
+    },
+    "templates": {
+      "x": "Test drove [Software] from Southern Node Foundry\n\n1. [task one]\n2. [task two]\n3. [task three]\n\nVerdict: [your honest take]\n\n@mintface #FoundryReview\n6529: 6529.io/[your handle]",
+      "6529": "Test drove [Software] from Southern Node Foundry\n\n1. [task one]\n2. [task two]\n3. [task three]\n\nVerdict: [your honest take]\n\n@southern_node #FoundryReview"
+    },
+    "rules": [
+      "+1,690 rep per software from @southern_node, category Foundry Reviewer. All 12 = 20,280.",
+      "Rep is for doing the tasks and posting, not for liking it. Bugs and blunt verdicts earn the same rep.",
+      "One payout per person per software. Your own recording, your own 6529 profile.",
+      "Nothing private on screen. Use a test PDF in Fine Print.",
+      "Every video is watched before rep goes out. A missing task gets sent back with a note, and you can re-post.",
+      "Rep lands within 7 days."
+    ],
+    "test_pdf": "/assets/fine-print-test.pdf"
   }
 }

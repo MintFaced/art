@@ -4,6 +4,7 @@ import { nzdToUsd } from './_lib/fx.js';
 import { loadRegister } from './_lib/register.js';
 import { storeConfigured, pipe } from './_lib/kv.js';
 import { heroOf } from '../strip-plate.js';
+import snSource from '../data/source/southernnode.json' with { type: 'json' };
 
 /* Link previews as exhibition posters.
  *
@@ -427,7 +428,36 @@ function snFoot(w, narrow) {
 const snTitle = (text, size, shadow) => div({ fontFamily: 'Fascia', fontSize: `${size}px`, lineHeight: 1, color: SN.bone, textTransform: 'uppercase',
   textShadow: `${Math.round(size * 0.07)}px ${Math.round(size * 0.07)}px 0 ${shadow}` }, text);
 
+/* /southernnode/review's card: the challenge and what it pays. Drawn from the
+   source file alone, so it needs no reading from 6529 and works on a preview. */
+function southernNodeReviewCard() {
+  const r = snSource.review;
+  const n = r.order.length;
+  return div({ width: '1200px', height: '630px', flexDirection: 'column', justifyContent: 'space-between', padding: '54px 60px 40px',
+    backgroundImage: 'linear-gradient(180deg, #1D1E21 0%, #09090A 75%)', fontFamily: 'Geist', color: SN.bone }, [
+    div({ flexDirection: 'column' }, [
+      div({ fontFamily: 'Geist Mono', fontSize: '17px', letterSpacing: '0.14em', color: SN.gold }, `SOUTHERN NODE FOUNDRY · ${r.hashtag.toUpperCase()}`),
+      div({ marginTop: '16px' }, snTitle('Software Review Challenge', 72, SN.red)),
+    ]),
+    div({ alignItems: 'flex-end', gap: '34px' }, [
+      div({ fontFamily: 'Fascia', fontSize: '150px', lineHeight: 0.9, color: SN.gold, textShadow: '8px 8px 0 #17181A' }, `+${Number(r.rep).toLocaleString('en-US')}`),
+      div({ flexDirection: 'column', paddingBottom: '14px' }, [
+        div({ fontFamily: 'Fascia', fontSize: '56px', lineHeight: 1, color: SN.bone }, 'REP'),
+        div({ marginTop: '12px', fontSize: '24px', color: '#C2BDB0' }, `per software, from @${snSource.rater}`),
+      ]),
+    ]),
+    div({ flexDirection: 'column', width: '100%' }, [
+      snStrip(22),
+      div({ justifyContent: 'space-between', marginTop: '16px', fontFamily: 'Geist Mono', fontSize: '17px', letterSpacing: '0.14em', color: SN.mute }, [
+        div({}, `${n} SOFTWARE · 3 TASKS EACH · ONE SCREEN RECORDING`),
+        div({ color: SN.bone }, 'MINTFACE.ART/SOUTHERNNODE/REVIEW'),
+      ]),
+    ]),
+  ]);
+}
+
 async function southernNodeCard(which) {
+  if (which === 'review') return southernNodeReviewCard();
   const d = await get('api/southernnode');
   const cards = (d && d.cards) || [];
   if (which === 'page') {
