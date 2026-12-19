@@ -1,6 +1,6 @@
 {
  "_note": "Names that resolve forward to a wallet which publishes no reverse record. One name or none: a wallet two names point at is left as an address. Rebuilt by this sweep, which is what re-verifies them. See docs/NAMES.md.",
- "generated": "2026-12-16T21:00:51.813Z",
+ "generated": "2026-12-19T21:01:01.472Z",
  "source": "ens-subgraph",
  "names": {
   "0xcb748f312b8e0557587862225697aae325052f7d": "gregwhitton.eth",
@@ -81,6 +81,7 @@
   "0x1a73306100f9f27e153ef1044be99bfba644e7d2": "samalot.9dcc.eth",
   "0x2d1543711bd262108fd8a1afb43d8871f76c134c": "vault.fertilejim.eth",
   "0x2d3e27eabea0ecc21aaf37043f9b1ea29e453aba": "degen606.eth",
+  "0x365bfc36811707454df7b7d87e7581a49d1a71b5": "strawberryshortcake.eth",
   "0x30d6630d31171745017c8ab7cdcaae42bcc4d748": "guiabolso.eth",
   "0x2fff55556dec5ca31620572d3e8e193fef89379d": "thedeacono.eth",
   "0x42d358778dfb90c4bac92da6f4b4fe5b1b04560f": "newretro.eth",
@@ -91,7 +92,6 @@
   "0x3a6801f383c6327e7bfff23aac660627b52dccb3": "gotzanked.eth",
   "0x493db9ec4b5f38f8f21913296ce54dbd72b0ffb4": "alpha.prxt0.eth",
   "0x57f6ee7cb947bae939a9ecc766a55b6f143322f7": "sushi.lilnouns.eth",
-  "0x564d29d85cf45d5a1f1c7a45474c67b89f0eb29e": "altcoininvesting.eth",
   "0x562acb18144262027f6fb92a91c2a81e5c0c7239": "gpebblesequilibrium.eth",
   "0x5c75ed5beb9a43b68fae73706908b2fdf497f4a0": "secondhandnfts.eth",
   "0x52f7c1c2e69e2049e23cce0e2a7e3bf8393c3581": "paradigmstoriesvault.eth",
@@ -108,6 +108,7 @@
   "0x93ab3c4e6daa20b2b7ea65754a8c11311fbdba38": "62573.eth",
   "0x911f632cc251cc435bf3eb071cad3339c7a0e2d5": "jisun.eth",
   "0x81974c1a09e53c5129c6e4f74e547fda0adf4d2d": "angol11.eth",
+  "0x7deb4bb52b4235c8f68c70e0480df2aa3329dee8": "thefrogfather.eth",
   "0x8f71f86160ab1cfcccdbc5fdcc88fcc31c4b0db1": "moosecatmusic.eth",
   "0x94f052ca65a34d7f581bba95a749b1cf52689dd5": "heraldddd.eth",
   "0xad64c6233270e80256f29044d384bec1ef54315d": "kevinweber.eth",
@@ -139,12 +140,12 @@
   "0xcbcb8a49716228e93f31759500a5d378f3582954": "panathas.eth",
   "0xd769cd834caf60ed90afc1a6265c8ce88c5f98e9": "nftholder18.eth",
   "0xcc5370516e8580e1296a42852fdeb37615398602": "spotcockroach.eth",
-  "0xffe9a8d18e5df54d3f30353056ca0c9a26415527": "cryptodadjokes.eth",
   "0xf549dffa66bd19b26d8884a6dbbe70314321a7a1": "solumproject.eth",
   "0xf930b0a0500d8f53b2e7efa4f7bcb5cc0c71067e": "wilt.9dcc.eth",
   "0xfb47b2ca7df248d36cf0e4f63bfd0503c25debd4": "vault.punk8164.eth",
   "0xfcad652b5d59151be29d0e18e740fdad204fd575": "jemison.eth",
-  "0xf2439241881964006369c0e2377d45f3740f48a0": "reviverart.eth"
+  "0xf2439241881964006369c0e2377d45f3740f48a0": "reviverart.eth",
+  "0xffe9a8d18e5df54d3f30353056ca0c9a26415527": "cryptodadjokes.eth"
  },
  "ambiguous": {
   "0x9addd91874b08f6856bf6b4a2263665d2bc0d933": [
@@ -570,8 +571,8 @@
   ]
  },
  "counts": {
-  "asked": 2399,
-  "named": 142,
+  "asked": 2402,
+  "named": 143,
   "ambiguous": 71
  }
 }
