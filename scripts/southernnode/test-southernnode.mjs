@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { cardFor, headFor, withHead } from '../../api/southernnode-page.js';
 import { sitemap } from '../../api/sitemap.js';
-import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink } from '../../api/_lib/southernnode.js';
+import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink, family } from '../../api/_lib/southernnode.js';
+import source from '../../data/source/southernnode.json' with { type: 'json' };
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
@@ -115,6 +116,27 @@ ok('the sitemap lists every card once, by its own address', () => {
   assert.ok(locs.includes('https://mintface.art/southernnode/money'));
   assert.ok(locs.includes('https://mintface.art/c/pixelarcade') && locs.includes('https://mintface.art/prose/why-collect-mintface'));
   assert.equal(new Set(locs).size, locs.length);
+});
+
+ok('the family follows the source order, rater first, a new identity last and plain', () => {
+  const copy = { southern_node: { job: 'Backbone', colour: '#d32011', blurb: 'B.' }, block: { job: 'Trust', colour: '#1868b8', blurb: 'T.' }, rate: { job: 'Price', colour: '#5f9ed2', ink: '#0c2a45', blurb: 'P.' } };
+  const out = family([{ handle: 'newcomer', rep: 50000, found: true }, { handle: 'rate', rep: 50000, found: true }, { handle: 'Block', rep: 50001, found: true }, { handle: 'southern_node', rep: null, found: true }], copy, 'southern_node');
+  assert.deepEqual(out.map((i) => i.handle), ['southern_node', 'Block', 'rate', 'newcomer']);
+  assert.deepEqual(out[2], { handle: 'rate', rep: 50000, found: true, job: 'Price', blurb: 'P.', colour: '#5f9ed2', ink: '#0c2a45' });
+  assert.deepEqual(out[3], { handle: 'newcomer', rep: 50000, found: true, job: null, blurb: null, colour: null, ink: null });
+  assert.equal(out[1].job, 'Trust');
+});
+
+ok("the family's copy is public copy: every job and blurb, no em-dashes, never Hastings", () => {
+  const ids = Object.entries(source.identities);
+  assert.deepEqual(ids.map(([h]) => h), ['southern_node', 'block', 'money', 'level', 'land', 'state', 'rate']);
+  for (const [h, c] of ids) {
+    assert.ok(c.job && !/\s/.test(c.job), `${h} has a one-word job`);
+    assert.ok(c.blurb && c.blurb.length > 80, `${h} has a blurb`);
+    assert.match(c.colour, /^#[0-9a-f]{6}$/i);
+    assert.ok(!/[\u2014\u2013]/.test(c.blurb + c.job), `${h}: no em or en dashes`);
+    assert.ok(!/hastings/i.test(c.blurb), `${h}: Hawke's Bay, never Hastings`);
+  }
 });
 
 console.log(`southernnode: ${n} passed`);

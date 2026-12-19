@@ -164,6 +164,27 @@ export function movesFromBoard(board) {
   return out;
 }
 
+/** The family strip at the top of the page: every identity the rule found,
+ *  with its job, blurb and colours from the source file, in the file's order.
+ *  The rater always leads. One the file doesn't name yet goes last, with no
+ *  words and no colour of its own, so a new identity still shows the day its
+ *  rep is given. */
+export function family(list, copy = config.identities || {}, rater = config.rater) {
+  const key = (h) => String(h || '').toLowerCase();
+  const named = new Map(Object.entries(copy).map(([h, c], i) => [key(h), { ...c, i }]));
+  const at = (h) => (key(h) === key(rater) ? -1 : named.get(key(h))?.i ?? named.size);
+  return list
+    .map((id, i) => ({ id, i }))
+    .sort((a, b) => at(a.id.handle) - at(b.id.handle) || a.i - b.i)
+    .map(({ id }) => {
+      const c = named.get(key(id.handle)) || {};
+      return {
+        handle: id.handle, rep: id.rep ?? null, found: id.found,
+        job: c.job || null, blurb: c.blurb || null, colour: c.colour || null, ink: c.ink || null,
+      };
+    });
+}
+
 const ORDER = { ACTIVE: 0, WINNER: 1 };
 
 /** Everything the page shows, read fresh. Throws if 6529 can't be read. */
@@ -227,7 +248,7 @@ export async function read({ now = Date.now(), get = getJSON } = {}) {
       next_decision_unix: competition?.decisions?.next_decision_time ? Math.round(competition.decisions.next_decision_time / 1000) : null,
       link: `https://6529.io/waves/${waveId}`,
     },
-    identities: identities.map(({ handle, rep: r, found }) => ({ handle, rep: r, found })),
+    identities: family(identities),
     cards,
     sources: { node },
   };
@@ -277,7 +298,7 @@ export async function current(opts) {
     const why = String(e.message || e).slice(0, 200);
     console.error('southernnode read', why);
     const last = await lastGood();
-    return last ? { data: { ...last, stale: true, stale_reason: why }, kept: null } : { data: null, error: why };
+    return last ? { data: { ...last, identities: family(last.identities || []), stale: true, stale_reason: why }, kept: null } : { data: null, error: why };
   }
 }
 
