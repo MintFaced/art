@@ -1,8 +1,46 @@
 {
-  "_note": "The Southern Node page (/southernnode), read by api/_lib/southernnode.js. Who counts is a rule, not a list: the rater itself, plus every profile the rater has given rep in this category on 6529. A new identity shows up on its own the moment the rep is given. Its cards show under their 6529 titles until they get a name here: one line per card, keyed by the drop's serial number. accent is the card's own colour, for its tile.",
+  "_note": "The Southern Node page (/southernnode), read by api/_lib/southernnode.js. Who counts is a rule, not a list: the rater itself, plus every profile the rater has given rep in this category on 6529. A new identity shows up on its own the moment the rep is given. Its cards show under their 6529 titles until they get a name here: one line per card, keyed by the drop's serial number. accent is the card's own colour, for its tile. identities is the family strip at the top of the page, in this order: each identity's one-word job, its blurb, its block colour, and ink for its text when white won't read. Copy here is public copy: no em-dashes, and the node is in Hawke's Bay. An identity the rule finds but this list doesn't name still shows, last, in plain grey.",
   "rater": "southern_node",
   "category": "MemesNominee",
   "series": "Foundry",
+  "identities": {
+    "southern_node": {
+      "job": "Backbone",
+      "colour": "#d32011",
+      "blurb": "A machine in Hawke's Bay that never stops reading the chain. It keeps the history, counts every vote and feeds live data to every card in this family. Costs less than a mint... does work the whole network leans on."
+    },
+    "block": {
+      "job": "Trust",
+      "colour": "#1868b8",
+      "blurb": "Turns the part of the chain nobody sees into something anyone can watch, and the tools people rent elsewhere into something they own. Trust is built by showing, not telling. Cheap to earn this way... ruinous to lose."
+    },
+    "money": {
+      "job": "Story",
+      "colour": "#2f8f66",
+      "blurb": "Money is a story people agree to believe. This tells the $6529 story in every country's own accent, one note per block, until the idea travels further than the currency. Printing costs nothing... belief compounds."
+    },
+    "level": {
+      "job": "Curation",
+      "colour": "#b4325a",
+      "blurb": "Makes reputation something you can see, play with and be proud of. It gives the people curating The Memes faster ways to find what's good and more reasons to stay in the game. A sharper main stage lifts every card already collected."
+    },
+    "land": {
+      "job": "Home",
+      "colour": "#683340",
+      "blurb": "Gives people a place to live on the network, not just pass through. A home screen that knows what moved while you were away, and a reason to come back every day. Daily return is the cheapest growth a network ever gets."
+    },
+    "state": {
+      "job": "Reach",
+      "colour": "#1d3650",
+      "blurb": "Puts the network on a real map. Every validator visible, every region counted, power found where it's cheapest. Decentralisation you can point at is worth far more than decentralisation you're told about."
+    },
+    "rate": {
+      "job": "Price",
+      "colour": "#5f9ed2",
+      "ink": "#0c2a45",
+      "blurb": "One number in, every unit out... dollars, ether, bitcoin, $6529, TDH, a mint, a set. When anyone can price the network in their own terms, the door gets wider. One card of clarity pays every newcomer who walks through it."
+    }
+  },
   "cards": {
     "1681097": { "name": "Wired In", "accent": "#D42A1F" },
     "1711037": { "name": "Fake Money", "accent": "#F3C623" },

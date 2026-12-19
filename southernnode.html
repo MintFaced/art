@@ -72,9 +72,39 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   -webkit-text-stroke:.09em var(--red);paint-order:stroke fill;text-shadow:.06em .06em 0 #17181A}
 .cable{display:block;width:min(340px,60vw);height:38px;margin:2px 0 0 4px}
 .sn-head .sub{font-size:15px;line-height:1.65;color:var(--dim);max-width:44em;margin:18px 0 0}
-.sn-head .family{margin-top:12px;color:var(--grey);font-size:13px;line-height:1.7;max-width:50em}
-.sn-head .family a{color:var(--dim);text-decoration:none;border-bottom:1px solid #3a3b3f}
-.sn-head .family a:hover{color:var(--bone)}
+
+/* the family: seven connected blocks, the parent wider; one panel below.
+   Hover, focus or a tap opens a block's panel; nothing moves on its own. The
+   panels share one grid cell, so the page below never jumps between them. */
+.fam{margin-top:20px}
+.fam[hidden]{display:none}
+.fam-cap{margin:0 0 9px;color:var(--grey);font-size:12px;line-height:1.5}
+.fam-strip{display:flex;gap:2px;background:#08080A;border:2px solid #08080A;border-radius:10px;
+  box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.fb{position:relative;flex:1 1 0;min-width:0;margin:0;border:0;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none;
+  background:var(--c);color:var(--ink);font:inherit;text-align:left;padding:13px 12px 12px;min-height:64px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.22);-webkit-tap-highlight-color:transparent}
+.fb.parent{flex-grow:1.45}
+.fb:first-child{border-radius:8px 0 0 8px}
+.fb:last-child{border-radius:0 8px 8px 0}
+.fb .h{display:block;overflow:hidden;font-family:var(--fascia);font-size:var(--fs,17px);line-height:1.08;letter-spacing:.01em}
+.fb .j{display:block;overflow:hidden;white-space:nowrap;font-family:var(--font-mono);font-size:10px;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.fam-strip.tight .j{display:none}
+.fb[aria-selected="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -4px 0 var(--ink)}
+.fb[aria-selected="true"]::after{content:"";position:absolute;left:14px;bottom:-13px;border:8px solid transparent;border-top-color:var(--c);border-bottom:0}
+.fb:focus{outline:none}
+.fb:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
+.fam-panels{display:grid;margin-top:12px}
+.fp{grid-area:1/1;visibility:hidden;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);
+  border-radius:10px;padding:16px 18px 15px}
+.fp.on{visibility:visible}
+.fp .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.fp .hd{font-family:var(--fascia);font-size:22px;line-height:1.1;color:var(--paper)}
+.fp .jb{color:var(--gold)}
+.fp p{margin:9px 0 0;max-width:46em;font-size:14.5px;line-height:1.65;color:var(--dim)}
+.fp a.mono{display:inline-block;margin-top:11px;text-decoration:none;text-transform:none;letter-spacing:.04em;font-size:11.5px;color:var(--bone);border-bottom:1px solid #3a3b3f;padding-bottom:1px}
+.fp a.mono:hover{border-bottom-color:var(--bone)}
 
 /* the countdown */
 .clock{margin:30px 0 22px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px;
@@ -192,6 +222,12 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   .sn .wrap{padding:0 18px}
   .sn-head{padding:34px 0 22px}
   .clock{padding:14px 14px 16px}
+  .fb{padding:11px 3px 10px;min-height:52px;gap:5px;text-align:center}
+  .fb .h{letter-spacing:0}
+  .fb[aria-selected="true"]::after{left:50%;margin-left:-8px}
+  .fp{padding:14px 14px 13px}
+  .fp .hd{font-size:19px}
+  .fp p{font-size:14px}
   .grid{grid-template-columns:1fr 1fr;gap:12px}
   .tile .cap{padding:10px}
   .tile .nm{font-size:15px}
@@ -212,7 +248,11 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     <h1>The Southern Node</h1>
     <svg class="cable" viewBox="0 0 340 38" aria-hidden="true"><path d="M4 6 C 70 6, 70 30, 150 30 S 250 10, 300 18" fill="none" stroke="#D42A1F" stroke-width="5" stroke-linecap="round"/><rect x="298" y="11" width="26" height="15" rx="3" fill="#2C2E31"/><rect x="324" y="14" width="10" height="3" rx="1" fill="#8D887A"/><rect x="324" y="20" width="10" height="3" rx="1" fill="#8D887A"/></svg>
     <p class="sub" id="sub">Every card from one node in Hawke's Bay and the profiles it backs, on The Memes Main Stage. Ranked live by TDH. Press a card to play it.</p>
-    <p class="family" id="family"></p>
+    <div class="fam" id="fam" hidden>
+      <p class="fam-cap" id="famCap"></p>
+      <div class="fam-strip" id="famStrip" role="tablist" aria-label="The family"></div>
+      <div class="fam-panels" id="famPanels"></div>
+    </div>
 
     <div class="clock" id="clock" hidden>
       <div class="what">
@@ -545,7 +585,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   });
   addEventListener('popstate', render);
   addEventListener('keydown', function (ev) {
-    if ($('detail').hidden || /input|textarea|select/i.test((ev.target.tagName || ''))) return;
+    if (ev.defaultPrevented || $('detail').hidden || /input|textarea|select/i.test((ev.target.tagName || ''))) return;
     if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
       var a = document.querySelectorAll('.dnav .step a')[ev.key === 'ArrowLeft' ? 0 : 1];
       if (a) go(a.getAttribute('href'), true);
@@ -562,11 +602,102 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     if (a) go(a.getAttribute('href'), true);
   }, { passive: true });
 
+  /* ---- the family strip. Built once, and again only if the family changes,
+     so a refresh never moves the open block or the keyboard focus. Every
+     change of block waits at least FAM_GAP ms after the last, so a pointer
+     sweeping the strip can't flash the panel more than three times a second. */
+  var FAM_GAP = 400, famSig = '', famSel = null, famWant = null, famLast = 0, famTimer = null, famW = 0;
+  var hex = function (c, d) { return /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : d; };
+  var slug = function (h) { return String(h).replace(/[^a-z0-9_-]/gi, '-'); };
+  function famTabs() { return [].slice.call($('famStrip').querySelectorAll('[role="tab"]')); }
+  function famApply(h) {
+    if (h === famSel) return;
+    famSel = h; famLast = Date.now();
+    famTabs().forEach(function (t) {
+      var on = t.getAttribute('data-h') === h;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (!$('famStrip').contains(document.activeElement)) t.tabIndex = on ? 0 : -1;
+    });
+    [].forEach.call($('famPanels').children, function (p) { p.classList.toggle('on', p.getAttribute('data-h') === h); });
+  }
+  function famPick(h) {
+    famWant = h;
+    if (famTimer) return;
+    var wait = famLast + FAM_GAP - Date.now();
+    if (wait > 0) famTimer = setTimeout(function () { famTimer = null; famApply(famWant); }, wait);
+    else famApply(h);
+  }
+  /* the handles share one size, the largest that fits every block; the job
+     words go when any one of them won't fit */
+  function famFit() {
+    var strip = $('famStrip'), w = strip.clientWidth;
+    if (!w) return;
+    famW = w;
+    var hs = strip.querySelectorAll('.h'), js = strip.querySelectorAll('.j'), size = 17, k, fits;
+    strip.classList.remove('tight');
+    for (; size >= 8; size -= 0.5) {
+      strip.style.setProperty('--fs', size + 'px');
+      for (fits = true, k = 0; k < hs.length; k++) if (hs[k].scrollWidth > hs[k].clientWidth + 0.5) { fits = false; break; }
+      if (fits) break;
+    }
+    for (k = 0; k < js.length; k++) if (js[k].scrollWidth > js[k].clientWidth + 0.5) { strip.classList.add('tight'); break; }
+  }
+  function family(ids) {
+    var sig = JSON.stringify(ids.map(function (i) { return [i.handle, i.job, i.colour, i.ink, i.blurb]; }));
+    if (sig === famSig) return;
+    famSig = sig;
+    var strip = $('famStrip'), refocus = strip.contains(document.activeElement) && document.activeElement.getAttribute('data-h');
+    var others = ids.length - 1;
+    $('famCap').textContent = '@' + ids[0].handle + (others > 0 ? ' and the ' + others + ' profile' + (others === 1 ? '' : 's') + ' it backs with MemesNominee rep.' : '.');
+    strip.innerHTML = ids.map(function (i) {
+      var id = slug(i.handle), c = hex(i.colour, '#3A3C40'), ink = hex(i.ink, '#FFFFFF');
+      var shown = e(i.handle).replace(/_/g, '_<wbr>');
+      return '<button type="button" role="tab" class="fb" id="fam-t-' + id + '" aria-controls="fam-p-' + id + '" aria-selected="false" tabindex="-1" data-h="' + e(i.handle) + '" style="--c:' + c + ';--ink:' + ink + '">' +
+        '<span class="h">@' + shown + '</span>' + (i.job ? '<span class="j">' + e(i.job) + '</span>' : '') + '</button>';
+    }).join('');
+    $('famPanels').innerHTML = ids.map(function (i) {
+      var id = slug(i.handle), c = hex(i.colour, '#3A3C40');
+      return '<div class="fp" role="tabpanel" id="fam-p-' + id + '" aria-labelledby="fam-t-' + id + '" data-h="' + e(i.handle) + '" style="--c:' + c + '">' +
+        '<div class="top"><span class="hd">@' + e(i.handle) + '</span>' + (i.job ? '<span class="mono jb">' + e(i.job) + '</span>' : '') + '</div>' +
+        (i.blurb ? '<p>' + e(i.blurb) + '</p>' : '') +
+        '<a class="mono" href="https://6529.io/' + encodeURIComponent(i.handle) + '" target="_blank" rel="noopener">6529.io/' + e(i.handle) + ' &#8599;</a></div>';
+    }).join('');
+    /* the rater leads, a little wider: it's the parent */
+    strip.firstChild.classList.add('parent');
+    var keep = famSel && ids.some(function (i) { return i.handle === famSel; }) ? famSel : ids[0].handle;
+    famSel = null; clearTimeout(famTimer); famTimer = null;
+    famApply(keep);
+    famTabs().forEach(function (t) { t.tabIndex = t.getAttribute('data-h') === keep ? 0 : -1; });
+    $('fam').hidden = false;
+    famFit();
+    if (refocus) famTabs().forEach(function (t) { if (t.getAttribute('data-h') === refocus) t.focus(); });
+  }
+  (function famWire() {
+    var strip = $('famStrip');
+    var tabOf = function (ev) { var t = ev.target.closest && ev.target.closest('[role="tab"]'); return t && strip.contains(t) ? t : null; };
+    strip.addEventListener('mouseover', function (ev) { var t = tabOf(ev); if (t) famPick(t.getAttribute('data-h')); });
+    strip.addEventListener('click', function (ev) { var t = tabOf(ev); if (t) famPick(t.getAttribute('data-h')); });
+    strip.addEventListener('focusin', function (ev) {
+      var t = tabOf(ev); if (!t) return;
+      famTabs().forEach(function (x) { x.tabIndex = x === t ? 0 : -1; });
+      famPick(t.getAttribute('data-h'));
+    });
+    strip.addEventListener('keydown', function (ev) {
+      var tabs = famTabs(), i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+      if (j == null) return;
+      ev.preventDefault();
+      tabs[(j + tabs.length) % tabs.length].focus();
+    });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (strip.clientWidth !== famW) famFit(); }).observe(strip);
+    else addEventListener('resize', famFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { famW = 0; famFit(); });
+  })();
+
   function head() {
     var ids = DATA.identities.filter(function (i) { return i.found !== false; });
-    var others = ids.filter(function (i) { return i.rep != null; });
-    $('family').innerHTML = 'The family: <a href="https://6529.io/' + e(ids[0] ? ids[0].handle : 'southern_node') + '" target="_blank" rel="noopener">@' + e(ids[0] ? ids[0].handle : 'southern_node') + '</a>' +
-      (others.length ? ' and the ' + others.length + ' profiles it backs with MemesNominee rep: ' + others.map(function (i) { return '<a href="https://6529.io/' + e(i.handle) + '" target="_blank" rel="noopener">@' + e(i.handle) + '</a>'; }).join(', ') + '.' : '.');
+    if (ids.length) family(ids);
     var rd = $('read');
     rd.className = 'read' + (DATA.stale ? ' stale' : '');
     rd.textContent = DATA.stale ? "6529 isn't answering right now. This is the reading from " + ago(DATA.read_unix) + '.' : 'Read from 6529 ' + ago(DATA.read_unix) + '.';
