@@ -1711,7 +1711,68 @@
    "image": null,
    "opens": "2026-12-12T03:26:25.917Z",
    "closes": "2026-12-20T00:00:00.000Z",
-   "published": true
+   "published": true,
+   "banked": {
+    "number": 8,
+    "kind": "candidates",
+    "rule": {
+     "voters": 5,
+     "tao": 500000
+    },
+    "total": 0,
+    "collectors": 0,
+    "leader": {
+     "hex": "#202100",
+     "total": 0,
+     "voters": 0
+    },
+    "locked": null,
+    "locked_by": null,
+    "locked_at": null,
+    "met": null,
+    "closed_early": null,
+    "why": "The leading colour needs 5 collectors and 500,000 TAO. It has 0 and 0.",
+    "progress": {
+     "voters": {
+      "at": 0,
+      "of": 5
+     },
+     "tao": {
+      "at": 0,
+      "of": 500000
+     }
+    },
+    "ledger": [
+     {
+      "address": "0xdd6b80649e8d472eb8fb52eb7eecfd2dc219ace7",
+      "name": "MintFace",
+      "candidate": "#202100",
+      "at": "2026-12-14T01:40:06.527Z",
+      "clamped": false
+     }
+    ],
+    "candidates": [
+     {
+      "hex": "#202100",
+      "total": 0,
+      "voters": 0,
+      "share": 0,
+      "proposed_by": "0xdd6b80649e8d472eb8fb52eb7eecfd2dc219ace7",
+      "proposed_name": "MintFace",
+      "wallets": [
+       {
+        "address": "0xdd6b80649e8d472eb8fb52eb7eecfd2dc219ace7",
+        "name": "MintFace",
+        "amount": 69420,
+        "weight": 69420,
+        "clamped": false,
+        "artist": true
+       }
+      ]
+     }
+    ],
+    "banked_at": "2026-12-20T00:05:42.391Z"
+   }
   }
  ],
  "series": {
@@ -1748,5 +1809,5 @@
   ],
   "field_share": 0.25
  },
- "rev": 5
+ "rev": 6
 }
