@@ -3,6 +3,47 @@
  "keep": 90,
  "runs": [
   {
+   "run_id": "rmxxsgnk8",
+   "at": "2026-12-21T21:30:17.288Z",
+   "ok": true,
+   "ms": 113545,
+   "blocks": {
+    "from": 25820496,
+    "to": 26681459,
+    "scanned": 860964
+   },
+   "chain_events": 0,
+   "changed_hands": {
+    "works": 0,
+    "sales": 0,
+    "transfers": 0,
+    "mints": 0
+   },
+   "wallets_affected": 0,
+   "tao": {
+    "live": 79522283,
+    "was": 79457066,
+    "delta": 65217,
+    "lost_to_sales": 312231,
+    "wallets": 3447
+   },
+   "register": {
+    "collectors": 3554,
+    "with_page": 796,
+    "private": 0,
+    "named": 1152
+   },
+   "classified": 0,
+   "unclassified": 0,
+   "events": 13112,
+   "owners_cursor_age_hours": 0.5,
+   "owners_cursor_blocks_behind": 101,
+   "files": 5,
+   "pages": 0,
+   "movements": [],
+   "movers": []
+  },
+  {
    "run_id": "rmxwd0t7v",
    "at": "2026-12-20T21:30:17.707Z",
    "ok": true,
@@ -5452,47 +5493,6 @@
    "events": 13095,
    "owners_cursor_age_hours": 0.5,
    "owners_cursor_blocks_behind": 101,
-   "files": 5,
-   "pages": 0,
-   "movements": [],
-   "movers": []
-  },
-  {
-   "run_id": "rmud6tzj8",
-   "at": "2026-09-22T21:30:17.252Z",
-   "ok": true,
-   "ms": 52828,
-   "blocks": {
-    "from": 25820496,
-    "to": 26035720,
-    "scanned": 215225
-   },
-   "chain_events": 0,
-   "changed_hands": {
-    "works": 0,
-    "sales": 0,
-    "transfers": 0,
-    "mints": 0
-   },
-   "wallets_affected": 0,
-   "tao": {
-    "live": 73688847,
-    "was": 73623680,
-    "delta": 65167,
-    "lost_to_sales": 279567,
-    "wallets": 3437
-   },
-   "register": {
-    "collectors": 3677,
-    "with_page": 807,
-    "private": 0,
-    "named": 1157
-   },
-   "classified": 0,
-   "unclassified": 0,
-   "events": 13095,
-   "owners_cursor_age_hours": 0.5,
-   "owners_cursor_blocks_behind": 99,
    "files": 5,
    "pages": 0,
    "movements": [],
