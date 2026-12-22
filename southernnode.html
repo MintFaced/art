@@ -125,6 +125,46 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 .sec h2{font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
   margin:0 0 14px;display:flex;justify-content:space-between;gap:12px}
 
+/* the software calendar: one row per live software card, a bar from the day
+   it was submitted to the day it expires, all on one time line. The solid bar
+   is the first run of days, the hatched one the days a big vote added, and the
+   red line is today. A big vote's voter is named under the dates, cut short if
+   the handle is long. Status words ride on data-st and data-end, never a class. */
+#calSec{scroll-margin-top:84px}
+.cal{border-top:1px solid var(--line)}
+.cal ol{list-style:none;margin:0;padding:0}
+.cal-axis,.cr{display:grid;grid-template-columns:220px minmax(0,1fr) 190px;column-gap:18px;align-items:center}
+.cal-axis{height:34px;border-bottom:1px solid var(--line)}
+.cal-axis .ax{grid-column:2;position:relative;height:100%;overflow:hidden}
+.cal-axis .tk{position:absolute;bottom:5px;padding-left:5px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--grey);white-space:nowrap}
+.cal-axis .tk.now{bottom:auto;top:3px;padding:0;transform:translateX(-50%);color:var(--down)}
+.cr{padding:11px 0;border-bottom:1px solid var(--line)}
+.cr .cn{min-width:0}
+.cr .cn a{text-decoration:none;font-size:16px;color:var(--bone)}
+.cr .cn a:hover{text-decoration:underline;text-underline-offset:4px}
+.cr .cn .mono{display:block;margin-top:4px}
+.cr .ct{position:relative;height:24px;border-radius:6px;overflow:hidden;background-color:var(--well);background-image:var(--ticks,none);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.cr .cb,.cr .cx{position:absolute;top:5px;bottom:5px}
+.cr .cb{border-radius:4px;background:var(--acc,var(--gold))}
+.cr .cb[data-end="joined"]{border-radius:4px 0 0 4px}
+.cr .cb[data-end="open"]{border-radius:4px 0 0 4px;background:linear-gradient(90deg,var(--acc,var(--gold)) 0 70%,transparent)}
+.cr .cx{border-radius:0 4px 4px 0;box-shadow:inset 0 0 0 1px var(--acc,var(--gold));
+  background:repeating-linear-gradient(135deg,var(--acc,var(--gold)) 0 3px,transparent 3px 7px)}
+.cr .ct::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:0;width:var(--now,0%);background:rgba(9,9,10,.58)}
+.cr .ct::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:var(--now,0%);width:2px;margin-left:-1px;background:var(--red)}
+.cr .cw{text-align:right;white-space:nowrap}
+.cr .cw .num{font-size:24px;line-height:1;color:var(--paper)}
+.cr .cw small{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-left:7px}
+.cr .cw .mono{display:block;margin-top:6px}
+.cr .cw .cby{max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.cr .cw .cby:hover{text-decoration:underline;text-underline-offset:3px}
+.cr[data-st="soon"] .cw .num{color:var(--gold)}
+.cr[data-st="over"] .cw .num{color:var(--down)}
+.cr[data-st="safe"] .cw .num{color:var(--led)}
+.cal-rule{margin:12px 0 0;max-width:62em;font-size:13px;line-height:1.6;color:var(--grey)}
+
 /* the ranked strip */
 .stage{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .stage li{display:grid;grid-template-columns:76px minmax(0,1fr) 150px 70px 64px 150px;align-items:center;gap:14px;
@@ -304,6 +344,11 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   .stage .vt,.stage .trend{display:none}
   .stage .vote{grid-area:vote;padding:9px 11px}
   .dgrid{grid-template-columns:1fr}
+  .cal-axis,.cr{grid-template-columns:minmax(0,1fr) auto}
+  .cal-axis .ax{grid-column:1/-1}
+  .cr{grid-template-areas:"cn cw" "ct ct";row-gap:10px}
+  .cr .cn{grid-area:cn}.cr .cw{grid-area:cw}.cr .ct{grid-area:ct}
+  .cr .cw .cby{max-width:165px;margin-left:auto}
 }
 @media(max-width:640px){
   .sn .wrap{padding:0 18px}
@@ -343,6 +388,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     <svg class="cable" viewBox="0 0 340 38" aria-hidden="true"><path d="M4 6 C 70 6, 70 30, 150 30 S 250 10, 300 18" fill="none" stroke="#D42A1F" stroke-width="5" stroke-linecap="round"/><rect x="298" y="11" width="26" height="15" rx="3" fill="#2C2E31"/><rect x="324" y="14" width="10" height="3" rx="1" fill="#8D887A"/><rect x="324" y="20" width="10" height="3" rx="1" fill="#8D887A"/></svg>
     <p class="sub" id="sub">Every card from one node in Hawke's Bay and the profiles it backs, on The Memes Main Stage. Ranked live by TDH. Press a card to play it.</p>
     <p class="rv-link"><a href="/southernnode/review">Software Review Challenge &middot; +1,690 rep for each one you test drive &#8594;</a></p>
+    <p class="rv-link" id="calLink" hidden><a href="#calSec">Software calendar &middot; when each one expires &#8595;</a></p>
     <div class="fam" id="fam" hidden>
       <p class="fam-cap" id="famCap"></p>
       <div class="fam-strip" id="famStrip" role="tablist" aria-label="The family"></div>
@@ -362,6 +408,11 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   </section>
 
   <div class="list" id="list">
+    <section class="sec" id="calSec" hidden>
+      <h2><span>Software calendar</span><span id="calCount"></span></h2>
+      <div class="cal" id="cal"></div>
+      <p class="cal-rule" id="calRule"></p>
+    </section>
     <section class="sec" id="stageSec" hidden>
       <h2><span>On the main stage now</span><span id="stageCount"></span></h2>
       <ol class="stage" id="stage"></ol>
@@ -526,8 +577,74 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     if (DATA.wave.closes_unix && DATA.wave.closes_unix > Date.now() / 1000) tick = setInterval(clock, reduce.matches ? 30000 : 1000);
   }
 
+  /* ---- the software calendar: when each live software card was submitted and
+     when it expires. The dates and the rule arrive worked out from
+     /api/southernnode (each card's expiry, and expiry_rules); this only draws
+     them. An older reading with no expiry on it shows no calendar. */
+  var DAY = 86400;
+  function renderCal() {
+    var R = DATA.expiry_rules, sec = $('calSec');
+    var rows = DATA.cards.filter(function (c) { return c.expiry && c.submitted_unix; });
+    sec.hidden = !R || !rows.length;
+    $('calLink').hidden = sec.hidden;
+    if (sec.hidden) return;
+    var now = Date.now() / 1000;
+    /* soonest to expire first; the ones that don't expire last */
+    rows.sort(function (a, b) { return (a.expiry.expires_unix || Infinity) - (b.expiry.expires_unix || Infinity) || a.submitted_unix - b.submitted_unix; });
+    var t0 = Math.min.apply(null, rows.map(function (c) { return c.submitted_unix; }).concat([now])) - 3 * DAY;
+    var t1 = Math.max.apply(null, rows.map(function (c) { return c.expiry.expires_unix || c.expiry.base_unix; }).concat([now])) + 5 * DAY;
+    var at = function (t) { return Math.max(0, Math.min(100, (t - t0) / (t1 - t0) * 100)); };
+    var pc = function (n) { return n.toFixed(2) + '%'; };
+    var day = function (unix) { return when(unix, { day: 'numeric', month: 'short' }); };
+    /* a line at the first of each month, in the reader's own time */
+    var ticks = [], d = new Date(t0 * 1000);
+    for (d = new Date(d.getFullYear(), d.getMonth() + 1, 1); d.getTime() / 1000 < t1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) ticks.push(d.getTime() / 1000);
+    var cal = $('cal');
+    cal.style.setProperty('--now', pc(at(now)));
+    cal.style.setProperty('--ticks', ticks.length ? ticks.map(function (t) {
+      var p = pc(at(t));
+      return 'linear-gradient(90deg,transparent calc(' + p + ' - .5px),#2A2B2F calc(' + p + ' - .5px),#2A2B2F calc(' + p + ' + .5px),transparent calc(' + p + ' + .5px))';
+    }).join(',') : 'none');
+    /* a month that starts at the very edge has no room for its name */
+    var axis = '<div class="cal-axis" aria-hidden="true"><div class="ax">' + ticks.filter(function (t) { return at(t) < 92; }).map(function (t) {
+      return '<span class="tk" style="left:' + pc(at(t)) + '">' + e(when(t, new Date(t * 1000).getMonth() === 0 ? { month: 'short', year: 'numeric' } : { month: 'short' })) + '</span>';
+    }).join('') + '<span class="tk now" style="left:' + pc(at(now)) + '">Today</span></div></div>';
+    cal.innerHTML = axis + '<ol>' + rows.map(function (c) {
+      var x = c.expiry, end = x.expires_unix, left = end == null ? null : Math.ceil((end - now) / DAY);
+      var st = x.quorum ? 'safe' : left <= 0 ? 'over' : left <= 14 ? 'soon' : 'ok';
+      var a = at(c.submitted_unix), b = at(x.quorum ? t1 : x.base_unix), z = at(end || t1);
+      /* the voter whose big vote added the days; not on a row that never expires */
+      var by = x.extended && !x.quorum && x.by ? x.by : null;
+      var span = e(day(c.submitted_unix)) + ' &#8594; ' + (x.quorum ? 'no expiry' : e(day(end)) + (x.extended && !by ? ' &middot; +' + R.extra_days : ''));
+      var said = c.name + ', submitted ' + day(c.submitted_unix) + (x.quorum ? ', does not expire.' : left <= 0 ? ', expired ' + day(end) + '.' : ', expires ' + day(end) + ', ' + left + (left === 1 ? ' day' : ' days') + ' left.') +
+        (by ? ' ' + R.extra_days + ' days added by a vote from @' + by + '.' : '');
+      return '<li class="cr" data-st="' + st + '"' + acc(c) + '>' +
+        '<span class="cn"><a href="' + e(href(c)) + '">' + e(c.name) + '</a>' +
+        '<span class="mono">@' + e(c.handle) + ' &middot; ' + fmt(c.voters || 0) + '/' + R.quorum + ' voters</span></span>' +
+        '<span class="ct" role="img" aria-label="' + e(said) + '">' +
+        '<span class="cb" data-end="' + (x.quorum ? 'open' : x.extended ? 'joined' : 'closed') + '" style="left:' + pc(a) + ';width:' + pc(b - a) + '"></span>' +
+        (x.extended && !x.quorum ? '<span class="cx" style="left:' + pc(b) + ';width:' + pc(z - b) + '"></span>' : '') + '</span>' +
+        '<span class="cw">' + (x.quorum ? '<span class="num">Stays</span>'
+          : left <= 0 ? '<span class="num">Expired</span>'
+          : '<span class="num">' + left + '</span><small>' + (left === 1 ? 'day left' : 'days left') + '</small>') +
+        '<span class="mono">' + span + '</span>' +
+        (by ? '<a class="mono cby" href="https://6529.io/' + encodeURIComponent(by) + '" target="_blank" rel="noopener">+' + R.extra_days + ' from @' + e(by) + '</a>' : '') +
+        '</span></li>';
+    }).join('') + '</ol>';
+    $('calCount').textContent = rows.length + ' live';
+    $('calRule').textContent = 'Software expires ' + R.days + ' days after it is submitted. One voter with ' + fmt(R.big_vote) + ' TDH or more on it adds ' + R.extra_days +
+      ' days, so collectors have time to gather around that pick. ' + R.quorum + ' voters or more and it does not expire.';
+  }
+  /* the link under the title jumps down to it; handled here, so the page's own
+     link handling below leaves it alone */
+  $('calLink').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    $('calSec').scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+
   /* ---- the list */
   function renderList() {
+    renderCal();
     var cards = DATA.cards, live = cards.filter(function (c) { return c.status === 'ACTIVE'; });
     $('stageSec').hidden = !live.length;
     $('stageCount').textContent = live.length + (live.length === 1 ? ' card' : ' cards');
