@@ -11,7 +11,8 @@
  *
  * The software calendar: each live software card carries when it expires,
  * worked out here from the rule in the source file (expiry). The largest single
- * vote reaches the page as a number only; who cast it does not.
+ * vote reaches the page as a number. Who cast it reaches the page only when that
+ * vote is big_vote or more, as a handle in expiry.by, and nowhere else.
  *
  * The store keeps two things, both under the southernnode: prefix because
  * previews and production share one store:
@@ -110,8 +111,10 @@ export function expiryRules(rules = config.expiry) {
  *  cover: not software, not live, or no submission time.
  *    days after it was submitted;
  *    extra_days more if one voter has big_vote or more on it;
- *    never, at quorum voters or more (expires_unix is then null). */
-export function expiryOf(card, rules = expiryRules()) {
+ *    never, at quorum voters or more (expires_unix is then null).
+ *  voter is the handle behind the largest vote: it is kept, as by, only when
+ *  that vote is big_vote or more. */
+export function expiryOf(card, rules = expiryRules(), voter = null) {
   if (!rules || !card || !card.software || card.status !== 'ACTIVE' || !card.submitted_unix) return null;
   const quorum = Number(card.voters) >= rules.quorum;
   const extended = Number(card.top_vote) >= rules.big_vote;
@@ -122,14 +125,26 @@ export function expiryOf(card, rules = expiryRules()) {
     days: quorum ? null : days,
     extended,
     quorum,
+    by: extended ? voter : null,
   };
 }
 
-/** The largest single vote on an entry, as a number; null with no voters.
- *  6529 lists the top voters with their profiles: only the size is kept. */
+/* A real 6529 handle. A profile without one gets a placeholder starting "id-",
+   which the hyphen rules out. */
+const HANDLE = /^[A-Za-z0-9_]{1,32}$/;
+
+/** The largest single vote on an entry and its voter's handle; both null with
+ *  no voters. 6529 lists the top voters with their profiles: nothing else of a
+ *  profile is kept, and a missing or placeholder handle is null. */
 export function topVote(voteSummary) {
-  const sizes = (voteSummary?.top_raters || []).map((r) => Number(r?.rating)).filter(Number.isFinite);
-  return sizes.length ? Math.max(...sizes) : null;
+  let top = { rating: null, handle: null };
+  for (const r of voteSummary?.top_raters || []) {
+    const rating = Number(r?.rating);
+    if (!Number.isFinite(rating) || (top.rating !== null && rating <= top.rating)) continue;
+    const h = r.profile?.handle;
+    top = { rating, handle: typeof h === 'string' && HANDLE.test(h) ? h : null };
+  }
+  return top;
 }
 
 /* ---------------------------------------------------------------- one card */
@@ -161,6 +176,7 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, r
   const live = /html/i.test(mime) ? arweave(media.url) : null;
   const still = /^image\//i.test(mime) ? media.url : (extra.preview_image || null);
   const mv = moves.get(serial) || {};
+  const top = topVote(v);
   const card = {
     serial,
     drop_id: drop.id,
@@ -179,7 +195,7 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, r
     realtime: v.realtime_rating ?? null,
     prediction: v.rating_prediction ?? null,
     voters: v.raters_count ?? null,
-    top_vote: topVote(v),
+    top_vote: top.rating,
     software: typeof own.software === 'boolean' ? own.software : Boolean(own.challenge),
     move: mv.move ?? null,
     move_24h: mv.move_24h ?? null,
@@ -190,7 +206,7 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, r
     fields,
     links: { drop: dropLink(waveId, drop.id), arweave: live },
   };
-  card.expiry = expiryOf(card, rules);
+  card.expiry = expiryOf(card, rules, top.handle);
   return card;
 }
 

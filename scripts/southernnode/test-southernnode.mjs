@@ -155,14 +155,14 @@ ok('the rule in the source file is the one Ryan set: 60 days, 5m adds 30, 69 vot
 });
 
 ok('software expires 60 days after it was submitted', () => {
-  assert.deepEqual(expiryOf(soft(), RULES), { expires_unix: T + 60 * DAY, base_unix: T + 60 * DAY, days: 60, extended: false, quorum: false });
+  assert.deepEqual(expiryOf(soft(), RULES), { expires_unix: T + 60 * DAY, base_unix: T + 60 * DAY, days: 60, extended: false, quorum: false, by: null });
   assert.equal(expiryOf(soft({ voters: null, top_vote: null }), RULES).expires_unix, T + 60 * DAY);
 });
 
 ok('one voter at 5m or more adds 30 days; one TDH short adds none', () => {
   assert.equal(expiryOf(soft({ top_vote: 4999999 }), RULES).expires_unix, T + 60 * DAY);
   const x = expiryOf(soft({ top_vote: 5000000 }), RULES);
-  assert.deepEqual(x, { expires_unix: T + 90 * DAY, base_unix: T + 60 * DAY, days: 90, extended: true, quorum: false });
+  assert.deepEqual(x, { expires_unix: T + 90 * DAY, base_unix: T + 60 * DAY, days: 90, extended: true, quorum: false, by: null });
 });
 
 ok('69 voters or more and it does not expire; 68 still does', () => {
@@ -187,14 +187,58 @@ const voted = { ...ctx, vote_summary: { ...ctx.vote_summary, top_raters: [
   { rating: -40, profile: { handle: 'against' } },
 ] } };
 
-ok('the largest single vote reaches the page as a number, and who cast it does not', () => {
-  assert.equal(topVote(voted.vote_summary), 7155355);
-  assert.equal(topVote({ top_raters: [] }), null);
-  assert.equal(topVote(undefined), null);
-  const c = toCard(voted, { waveId: 'w1', cards: { 1681097: { name: 'Wired In', challenge: { handle: 'x', tasks: [] } } }, rules: RULES });
-  assert.equal(c.top_vote, 7155355);
+/* the card as the page gets it, when the largest vote is this one */
+const votedBy = (rating, profile) => toCard({ ...ctx, vote_summary: { ...ctx.vote_summary, top_raters: [
+  { rating: 12, profile: { handle: 'small', primary_address: WALLET } },
+  { rating, profile },
+] } }, { waveId: 'w1', cards: { 1681097: { software: true } }, rules: RULES });
+const noWallet = (c) => assert.ok(!JSON.stringify(c).includes(WALLET.slice(2)), 'no wallet anywhere');
+
+ok('the largest single vote is found with its voter, whatever the order', () => {
+  assert.deepEqual(topVote(voted.vote_summary), { rating: 7155355, handle: VOTER });
+  assert.deepEqual(topVote({ top_raters: [] }), { rating: null, handle: null });
+  assert.deepEqual(topVote(undefined), { rating: null, handle: null });
+});
+
+ok('a voter at 5m or more is named in expiry.by, by handle only, and nowhere else', () => {
+  for (const rating of [5000000, 7155355]) {
+    const c = votedBy(rating, { id: 'profile-id-1', handle: VOTER, primary_address: WALLET });
+    assert.equal(c.top_vote, rating);
+    assert.equal(c.expiry.by, VOTER);
+    assert.equal(c.expiry.extended, true);
+    const s = JSON.stringify(c);
+    assert.equal(s.split(VOTER).length, 2, 'named once');
+    assert.ok(!s.includes('small') && !s.includes('profile-id-1') && !s.includes('top_raters'));
+    noWallet(c);
+  }
+});
+
+ok('one TDH short of 5m and no voter is named anywhere in the card', () => {
+  const c = votedBy(4999999, { handle: VOTER, primary_address: WALLET });
+  assert.equal(c.top_vote, 4999999);
+  assert.equal(c.expiry.by, null);
+  assert.equal(c.expiry.extended, false);
   const s = JSON.stringify(c);
-  assert.ok(!s.includes(VOTER) && !s.includes('top_raters') && !s.includes(WALLET.slice(2)));
+  assert.ok(!s.includes(VOTER) && !s.includes('small'));
+  noWallet(c);
+});
+
+ok('a voter with no handle, a placeholder or a malformed one is not named, and the card is still extended', () => {
+  for (const handle of [undefined, null, '', 'id-0xabc123', 'id-' + WALLET, WALLET, 'a b', '<b>x</b>', 'x'.repeat(33)]) {
+    const c = votedBy(5000000, { handle, primary_address: WALLET });
+    assert.equal(c.expiry.by, null, String(handle));
+    assert.equal(c.expiry.extended, true);
+    assert.equal(c.expiry.days, 90);
+    noWallet(c);
+  }
+  assert.equal(votedBy(5000000, undefined).expiry.by, null);
+});
+
+ok('Wired In, COLD STORAGE and Energy are on the calendar too', () => {
+  for (const [serial, name] of [['1681097', 'Wired In'], ['1768486', 'COLD STORAGE'], ['1757395', 'Energy']]) {
+    assert.equal(source.cards[serial].name, name);
+    assert.equal(source.cards[serial].software, true);
+  }
 });
 
 ok('software is every card with a challenge, unless the card says otherwise', () => {
@@ -203,17 +247,18 @@ ok('software is every card with a challenge, unless the card says otherwise', ()
   assert.equal(withChallenge.software, true);
   const at = withChallenge.submitted_unix;
   assert.equal(at, Math.round(ctx.entry.submitted_at / 1000));
-  assert.deepEqual(withChallenge.expiry, { expires_unix: at + 90 * DAY, base_unix: at + 60 * DAY, days: 90, extended: true, quorum: false });
+  assert.deepEqual(withChallenge.expiry, { expires_unix: at + 90 * DAY, base_unix: at + 60 * DAY, days: 90, extended: true, quorum: false, by: VOTER });
   assert.equal(card({}).software, false);
   assert.equal(card({}).expiry, null);
   assert.equal(card({ software: true }).expiry.days, 90);
   assert.equal(card({ software: false, challenge: { handle: 'x', tasks: [] } }).expiry, null);
 });
 
-ok('the page file draws the calendar first in the list and never names a voter', () => {
+ok('the page file draws the calendar first in the list and names only the voter in expiry.by', () => {
   const html = readFileSync(new URL('../../southernnode.html', import.meta.url), 'utf8');
   assert.ok(html.indexOf('id="calSec"') > 0 && html.indexOf('id="calSec"') < html.indexOf('id="stageSec"'));
   assert.ok(html.includes('renderCal();') && html.includes('DATA.expiry_rules'));
+  assert.ok(html.includes("encodeURIComponent(by)") && html.includes("' from @' + e(by)"), 'the handle is escaped');
   assert.ok(!html.includes('top_raters'));
 });
 

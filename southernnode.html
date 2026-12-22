@@ -128,7 +128,8 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 /* the software calendar: one row per live software card, a bar from the day
    it was submitted to the day it expires, all on one time line. The solid bar
    is the first run of days, the hatched one the days a big vote added, and the
-   red line is today. Status words ride on data-st and data-end, never a class. */
+   red line is today. A big vote's voter is named under the dates, cut short if
+   the handle is long. Status words ride on data-st and data-end, never a class. */
 #calSec{scroll-margin-top:84px}
 .cal{border-top:1px solid var(--line)}
 .cal ol{list-style:none;margin:0;padding:0}
@@ -157,6 +158,8 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 .cr .cw .num{font-size:24px;line-height:1;color:var(--paper)}
 .cr .cw small{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-left:7px}
 .cr .cw .mono{display:block;margin-top:6px}
+.cr .cw .cby{max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.cr .cw .cby:hover{text-decoration:underline;text-underline-offset:3px}
 .cr[data-st="soon"] .cw .num{color:var(--gold)}
 .cr[data-st="over"] .cw .num{color:var(--down)}
 .cr[data-st="safe"] .cw .num{color:var(--led)}
@@ -345,6 +348,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
   .cal-axis .ax{grid-column:1/-1}
   .cr{grid-template-areas:"cn cw" "ct ct";row-gap:10px}
   .cr .cn{grid-area:cn}.cr .cw{grid-area:cw}.cr .ct{grid-area:ct}
+  .cr .cw .cby{max-width:165px;margin-left:auto}
 }
 @media(max-width:640px){
   .sn .wrap{padding:0 18px}
@@ -609,8 +613,11 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
       var x = c.expiry, end = x.expires_unix, left = end == null ? null : Math.ceil((end - now) / DAY);
       var st = x.quorum ? 'safe' : left <= 0 ? 'over' : left <= 14 ? 'soon' : 'ok';
       var a = at(c.submitted_unix), b = at(x.quorum ? t1 : x.base_unix), z = at(end || t1);
-      var span = e(day(c.submitted_unix)) + ' &#8594; ' + (x.quorum ? 'no expiry' : e(day(end)) + (x.extended ? ' &middot; +' + R.extra_days : ''));
-      var said = c.name + ', submitted ' + day(c.submitted_unix) + (x.quorum ? ', does not expire.' : left <= 0 ? ', expired ' + day(end) + '.' : ', expires ' + day(end) + ', ' + left + (left === 1 ? ' day' : ' days') + ' left.');
+      /* the voter whose big vote added the days; not on a row that never expires */
+      var by = x.extended && !x.quorum && x.by ? x.by : null;
+      var span = e(day(c.submitted_unix)) + ' &#8594; ' + (x.quorum ? 'no expiry' : e(day(end)) + (x.extended && !by ? ' &middot; +' + R.extra_days : ''));
+      var said = c.name + ', submitted ' + day(c.submitted_unix) + (x.quorum ? ', does not expire.' : left <= 0 ? ', expired ' + day(end) + '.' : ', expires ' + day(end) + ', ' + left + (left === 1 ? ' day' : ' days') + ' left.') +
+        (by ? ' ' + R.extra_days + ' days added by a vote from @' + by + '.' : '');
       return '<li class="cr" data-st="' + st + '"' + acc(c) + '>' +
         '<span class="cn"><a href="' + e(href(c)) + '">' + e(c.name) + '</a>' +
         '<span class="mono">@' + e(c.handle) + ' &middot; ' + fmt(c.voters || 0) + '/' + R.quorum + ' voters</span></span>' +
@@ -620,7 +627,9 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
         '<span class="cw">' + (x.quorum ? '<span class="num">Stays</span>'
           : left <= 0 ? '<span class="num">Expired</span>'
           : '<span class="num">' + left + '</span><small>' + (left === 1 ? 'day left' : 'days left') + '</small>') +
-        '<span class="mono">' + span + '</span></span></li>';
+        '<span class="mono">' + span + '</span>' +
+        (by ? '<a class="mono cby" href="https://6529.io/' + encodeURIComponent(by) + '" target="_blank" rel="noopener">+' + R.extra_days + ' from @' + e(by) + '</a>' : '') +
+        '</span></li>';
     }).join('') + '</ol>';
     $('calCount').textContent = rows.length + ' live';
     $('calRule').textContent = 'Software expires ' + R.days + ' days after it is submitted. One voter with ' + fmt(R.big_vote) + ' TDH or more on it adds ' + R.extra_days +
