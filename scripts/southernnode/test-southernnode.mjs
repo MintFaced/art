@@ -1,9 +1,11 @@
 /* The Southern Node page's data: wallets never leave, entry ids are 6529's,
-   the node's moves map by serial, history thins evenly. No network. */
+   the node's moves map by serial, history thins evenly, and the software
+   calendar's rule gives each live software card its expiry. No network. */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { cardFor, headFor, withHead } from '../../api/southernnode-page.js';
 import { sitemap } from '../../api/sitemap.js';
-import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink, family } from '../../api/_lib/southernnode.js';
+import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink, family, expiryRules, expiryOf, topVote } from '../../api/_lib/southernnode.js';
 import source from '../../data/source/southernnode.json' with { type: 'json' };
 
 let n = 0;
@@ -137,6 +139,82 @@ ok("the family's copy is public copy: every job and blurb, no em-dashes, never H
     assert.ok(!/[\u2014\u2013]/.test(c.blurb + c.job), `${h}: no em or en dashes`);
     assert.ok(!/hastings/i.test(c.blurb), `${h}: Hawke's Bay, never Hastings`);
   }
+});
+
+/* ---- the software calendar */
+const RULES = { days: 60, big_vote: 5000000, extra_days: 30, quorum: 69 };
+const DAY = 86400, T = 1794902191;
+const soft = (over = {}) => ({ software: true, status: 'ACTIVE', submitted_unix: T, voters: 3, top_vote: 100, ...over });
+
+ok('the rule in the source file is the one Ryan set: 60 days, 5m adds 30, 69 voters stays', () => {
+  assert.deepEqual(expiryRules(), RULES);
+  assert.ok(!/[\u2014\u2013]/.test(source.expiry._note) && !/hastings/i.test(source.expiry._note));
+  assert.equal(expiryRules(null), null);
+  assert.equal(expiryRules({ ...RULES, quorum: 0 }), null);
+  assert.equal(expiryRules({ ...RULES, days: '60' }), null);
+});
+
+ok('software expires 60 days after it was submitted', () => {
+  assert.deepEqual(expiryOf(soft(), RULES), { expires_unix: T + 60 * DAY, base_unix: T + 60 * DAY, days: 60, extended: false, quorum: false });
+  assert.equal(expiryOf(soft({ voters: null, top_vote: null }), RULES).expires_unix, T + 60 * DAY);
+});
+
+ok('one voter at 5m or more adds 30 days; one TDH short adds none', () => {
+  assert.equal(expiryOf(soft({ top_vote: 4999999 }), RULES).expires_unix, T + 60 * DAY);
+  const x = expiryOf(soft({ top_vote: 5000000 }), RULES);
+  assert.deepEqual(x, { expires_unix: T + 90 * DAY, base_unix: T + 60 * DAY, days: 90, extended: true, quorum: false });
+});
+
+ok('69 voters or more and it does not expire; 68 still does', () => {
+  assert.equal(expiryOf(soft({ voters: 68 }), RULES).expires_unix, T + 60 * DAY);
+  const x = expiryOf(soft({ voters: 69, top_vote: 5000000 }), RULES);
+  assert.equal(x.expires_unix, null);
+  assert.equal(x.days, null);
+  assert.ok(x.quorum && x.extended);
+});
+
+ok('only live software is on the calendar', () => {
+  assert.equal(expiryOf(soft({ software: false }), RULES), null);
+  assert.equal(expiryOf(soft({ status: 'WINNER' }), RULES), null);
+  assert.equal(expiryOf(soft({ submitted_unix: null }), RULES), null);
+  assert.equal(expiryOf(soft(), null), null);
+});
+
+const VOTER = 'SomeBigVoter';
+const voted = { ...ctx, vote_summary: { ...ctx.vote_summary, top_raters: [
+  { rating: 12, profile: { handle: 'small' } },
+  { rating: 7155355, profile: { handle: VOTER, primary_address: WALLET } },
+  { rating: -40, profile: { handle: 'against' } },
+] } };
+
+ok('the largest single vote reaches the page as a number, and who cast it does not', () => {
+  assert.equal(topVote(voted.vote_summary), 7155355);
+  assert.equal(topVote({ top_raters: [] }), null);
+  assert.equal(topVote(undefined), null);
+  const c = toCard(voted, { waveId: 'w1', cards: { 1681097: { name: 'Wired In', challenge: { handle: 'x', tasks: [] } } }, rules: RULES });
+  assert.equal(c.top_vote, 7155355);
+  const s = JSON.stringify(c);
+  assert.ok(!s.includes(VOTER) && !s.includes('top_raters') && !s.includes(WALLET.slice(2)));
+});
+
+ok('software is every card with a challenge, unless the card says otherwise', () => {
+  const card = (own) => toCard(voted, { waveId: 'w1', cards: { 1681097: own }, rules: RULES });
+  const withChallenge = card({ challenge: { handle: 'x', tasks: [] } });
+  assert.equal(withChallenge.software, true);
+  const at = withChallenge.submitted_unix;
+  assert.equal(at, Math.round(ctx.entry.submitted_at / 1000));
+  assert.deepEqual(withChallenge.expiry, { expires_unix: at + 90 * DAY, base_unix: at + 60 * DAY, days: 90, extended: true, quorum: false });
+  assert.equal(card({}).software, false);
+  assert.equal(card({}).expiry, null);
+  assert.equal(card({ software: true }).expiry.days, 90);
+  assert.equal(card({ software: false, challenge: { handle: 'x', tasks: [] } }).expiry, null);
+});
+
+ok('the page file draws the calendar first in the list and never names a voter', () => {
+  const html = readFileSync(new URL('../../southernnode.html', import.meta.url), 'utf8');
+  assert.ok(html.indexOf('id="calSec"') > 0 && html.indexOf('id="calSec"') < html.indexOf('id="stageSec"'));
+  assert.ok(html.includes('renderCal();') && html.includes('DATA.expiry_rules'));
+  assert.ok(!html.includes('top_raters'));
 });
 
 console.log(`southernnode: ${n} passed`);

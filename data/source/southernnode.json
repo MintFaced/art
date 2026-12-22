@@ -3,6 +3,13 @@
   "rater": "southern_node",
   "category": "MemesNominee",
   "series": "Foundry",
+  "expiry": {
+    "_note": "The software calendar at the top of /southernnode. Software is every card with a challenge below; a card can say \"software\": true or false to be put on the calendar or kept off it. A live software submission expires days after it was submitted. One voter with big_vote TDH or more on it adds extra_days, so collectors have time to gather around that pick. At quorum voters or more it does not expire. The page prints these numbers, so changing one here changes the calendar and its wording together.",
+    "days": 60,
+    "big_vote": 5000000,
+    "extra_days": 30,
+    "quorum": 69
+  },
   "identities": {
     "southern_node": {
       "job": "Backbone",

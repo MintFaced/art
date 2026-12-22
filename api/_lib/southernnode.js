@@ -9,6 +9,10 @@
  * comes anywhere near it. Wallet fields (payment_info, airdrop_config, any
  * address) are dropped here and never reach the page.
  *
+ * The software calendar: each live software card carries when it expires,
+ * worked out here from the rule in the source file (expiry). The largest single
+ * vote reaches the page as a number only; who cast it does not.
+ *
  * The store keeps two things, both under the southernnode: prefix because
  * previews and production share one store:
  *   southernnode:last   the last good reading, served when 6529 is down;
@@ -90,6 +94,44 @@ function parseMaybe(s) {
   try { return JSON.parse(t); } catch { return s; }
 }
 
+/* ---------------------------------------------------------------- expiry */
+
+const DAY_S = 86400;
+
+/** The calendar's rule as the page prints it, or null if the source file has
+ *  none or it isn't four whole numbers. */
+export function expiryRules(rules = config.expiry) {
+  if (!rules) return null;
+  const r = { days: rules.days, big_vote: rules.big_vote, extra_days: rules.extra_days, quorum: rules.quorum };
+  return Object.values(r).every((n) => Number.isInteger(n) && n > 0) ? r : null;
+}
+
+/** When a live software card expires. Null for anything the rule doesn't
+ *  cover: not software, not live, or no submission time.
+ *    days after it was submitted;
+ *    extra_days more if one voter has big_vote or more on it;
+ *    never, at quorum voters or more (expires_unix is then null). */
+export function expiryOf(card, rules = expiryRules()) {
+  if (!rules || !card || !card.software || card.status !== 'ACTIVE' || !card.submitted_unix) return null;
+  const quorum = Number(card.voters) >= rules.quorum;
+  const extended = Number(card.top_vote) >= rules.big_vote;
+  const days = rules.days + (extended ? rules.extra_days : 0);
+  return {
+    expires_unix: quorum ? null : card.submitted_unix + days * DAY_S,
+    base_unix: card.submitted_unix + rules.days * DAY_S,
+    days: quorum ? null : days,
+    extended,
+    quorum,
+  };
+}
+
+/** The largest single vote on an entry, as a number; null with no voters.
+ *  6529 lists the top voters with their profiles: only the size is kept. */
+export function topVote(voteSummary) {
+  const sizes = (voteSummary?.top_raters || []).map((r) => Number(r?.rating)).filter(Number.isFinite);
+  return sizes.length ? Math.max(...sizes) : null;
+}
+
 /* ---------------------------------------------------------------- one card */
 
 export const arweave = (u) => {
@@ -101,7 +143,7 @@ export const arweave = (u) => {
 export const dropLink = (waveId, dropId) => `https://6529.io/waves/${waveId}?drop=${dropId}`;
 
 /** The page's view of one entry-context, wallet fields left out. */
-export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards } = {}) {
+export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, rules = expiryRules() } = {}) {
   const { entry = {}, drop = {}, metadata = [], vote_summary: v = {} } = ctx;
   const serial = drop.serial_no;
   const own = cards[String(serial)] || {};
@@ -119,7 +161,7 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards } 
   const live = /html/i.test(mime) ? arweave(media.url) : null;
   const still = /^image\//i.test(mime) ? media.url : (extra.preview_image || null);
   const mv = moves.get(serial) || {};
-  return {
+  const card = {
     serial,
     drop_id: drop.id,
     entry_id: entry.id || null,
@@ -137,6 +179,8 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards } 
     realtime: v.realtime_rating ?? null,
     prediction: v.rating_prediction ?? null,
     voters: v.raters_count ?? null,
+    top_vote: topVote(v),
+    software: typeof own.software === 'boolean' ? own.software : Boolean(own.challenge),
     move: mv.move ?? null,
     move_24h: mv.move_24h ?? null,
     media: media ? { url: live || media.url, mime, width: media.width ?? null, height: media.height ?? null } : null,
@@ -146,6 +190,8 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards } 
     fields,
     links: { drop: dropLink(waveId, drop.id), arweave: live },
   };
+  card.expiry = expiryOf(card, rules);
+  return card;
 }
 
 /* ---------------------------------------------------------------- the reading */
@@ -249,6 +295,7 @@ export async function read({ now = Date.now(), get = getJSON } = {}) {
       link: `https://6529.io/waves/${waveId}`,
     },
     identities: family(identities),
+    expiry_rules: expiryRules(),
     cards,
     sources: { node },
   };
