@@ -127,7 +127,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 
 /* the ranked strip */
 .stage{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.stage li{display:grid;grid-template-columns:76px minmax(0,1fr) 140px 70px 112px 56px 150px;align-items:center;gap:14px;
+.stage li{display:grid;grid-template-columns:76px minmax(0,1fr) 140px 70px 112px 150px 56px 150px;align-items:center;gap:14px;
   padding:12px 4px;border-bottom:1px solid var(--line)}
 .stage .rk{font-family:var(--fascia);font-size:34px;line-height:1;color:var(--acc,var(--gold))}
 .stage .who a{text-decoration:none;font-size:17px;color:var(--bone)}
@@ -144,14 +144,17 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 .stage .dl{min-width:0;text-align:right;font-family:var(--fascia);font-size:20px;line-height:1.1;color:var(--paper)}
 .stage .dl small{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;color:var(--grey);margin-top:3px;text-transform:uppercase;white-space:nowrap}
 .stage .dl[data-band="purple"] .n,.stage .dl[data-band="over"] .n{font-size:15px;letter-spacing:.03em}
-.stage .dl .by{display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;
-  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim)}
-.stage .dl .by:hover{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
 [data-band="green"]{--band:var(--dl-green)}
 [data-band="orange"]{--band:var(--dl-orange)}
 [data-band="red"],[data-band="over"]{--band:var(--dl-red)}
 [data-band="purple"]{--band:var(--dl-purple)}
 .stage .dl[data-band] .n{color:var(--band,var(--paper))}
+/* the biggest backer: whoever has the largest single vote on the submission.
+   A long handle is cut, never the column widened. */
+.stage .bk{min-width:0;text-align:right;font-family:var(--font-mono)}
+.stage .bk small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;white-space:nowrap}
+.stage .bk a{display:block;min-width:0;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font-size:12px;color:var(--bone)}
+.stage .bk a:hover{text-decoration:underline;text-underline-offset:3px}
 .dl-key{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
 .dl-key li{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .dl-key li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--band)}
@@ -315,17 +318,24 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
 .boardl a:hover{text-decoration:underline;text-underline-offset:4px}
 .boardl .post{color:var(--teal);font-size:13px;white-space:nowrap}
 
-@media(max-width:900px){
-  .stage li{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"rk who dl" "rk tdh vote";row-gap:8px}
+/* the ranked strip stacks before the rest of the page does: its eight columns
+   need this much room to leave the name 220px or more */
+@media(max-width:1160px){
+  .stage li{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"rk who dl" "rk bk bk" "rk tdh vote";row-gap:0}
   .stage .rk{grid-area:rk;font-size:26px}
   .stage .who{grid-area:who}
   .stage .dl{grid-area:dl;align-self:start;font-size:17px;max-width:128px}
-  .stage li[data-dl="none"]{grid-template-areas:"rk who who" "rk tdh vote"}
-  .stage li[data-dl="none"] .dl{display:none}
-  .stage .tdh{grid-area:tdh;text-align:left;font-size:17px;display:flex;gap:12px;align-items:baseline}
+  .stage li[data-dl="none"]{grid-template-areas:"rk who who" "rk bk bk" "rk tdh vote"}
+  .stage li[data-dl="none"] .dl,.stage .bk[data-bk="none"]{display:none}
+  .stage .bk{grid-area:bk;display:flex;gap:8px;align-items:baseline;margin-top:8px;text-align:left}
+  .stage .bk small{flex:none}
+  .stage .bk a{margin:0}
+  .stage .tdh{grid-area:tdh;margin-top:8px;text-align:left;font-size:17px;display:flex;gap:12px;align-items:baseline}
   .stage .tdh small{display:inline;margin:0}
   .stage .vt,.stage .trend{display:none}
-  .stage .vote{grid-area:vote;padding:9px 11px}
+  .stage .vote{grid-area:vote;margin-top:8px;padding:9px 11px}
+}
+@media(max-width:900px){
   .dgrid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -578,20 +588,31 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
       (d.band === 'purple' ? '<span class="n">Unlimited</span><small>no expiry</small>'
         : d.band === 'over' ? '<span class="n">Expired</span><small>' + e(shortDay(d.end)) + '</small>'
         : '<span class="n">' + d.n + '</span><small>' + (d.n === 1 ? 'day left' : 'days left') + '</small>') +
-      (d.by ? '<a class="by" href="https://6529.io/' + encodeURIComponent(d.by) + '" target="_blank" rel="noopener">+' + R.extra_days + ' @' + e(d.by) + '</a>' : '') +
-      '<span class="vh">' + e(said) + '</span></span>';
+      '<span class="vh">' + e(said + (c.backer ? ' Biggest backer @' + c.backer + '.' : '')) + '</span></span>';
   }
-  /* what the colours mean and the rule behind them, under the ranked strip */
+  /* the biggest backer, worked out by /api/southernnode: a handle, or nothing
+     to show (too little TDH yet, no handle, or an older reading) */
+  function bkCell(c) {
+    if (!c.backer) return '<span class="bk" data-bk="none" aria-hidden="true"></span>';
+    return '<span class="bk"><small>Biggest backer</small>' +
+      '<a href="https://6529.io/' + encodeURIComponent(c.backer) + '" title="@' + e(c.backer) + '" target="_blank" rel="noopener">@' + e(c.backer) + '</a></span>';
+  }
+  /* what the colours mean and the rules behind the days and the backer, under
+     the ranked strip */
   function renderKey(any) {
     var R = DATA.expiry_rules, key = $('dlKey'), rule = $('dlRule');
-    key.hidden = rule.hidden = !any || !R;
-    if (key.hidden) return;
+    var days = Boolean(any && R), from = DATA.backer_from;
+    var named = from ? 'The biggest backer is named once a submission reaches ' + fmt(from) + ' TDH.' : '';
+    key.hidden = !days;
+    rule.hidden = !days && !named;
+    rule.textContent = named;
+    if (!days) return;
     key.innerHTML = '<li data-band="green">' + GREEN_FROM + ' days or more</li>' +
       '<li data-band="orange">' + ORANGE_FROM + ' to ' + (GREEN_FROM - 1) + ' days</li>' +
       '<li data-band="red">Under ' + ORANGE_FROM + ' days</li>' +
       '<li data-band="purple">Unlimited</li>';
     rule.textContent = 'Days left: software expires ' + R.days + ' days after it is submitted. One voter with ' + fmt(R.big_vote) + ' TDH or more on it adds ' + R.extra_days +
-      ' days, so collectors have time to gather around that pick. ' + R.quorum + ' voters or more and it does not expire.';
+      ' days, so collectors have time to gather around that pick. ' + R.quorum + ' voters or more and it does not expire.' + (named ? ' ' + named : '');
   }
 
   /* ---- the list */
@@ -607,7 +628,7 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
         '<span class="who"><a href="' + e(href(c)) + '">' + e(c.name) + '</a><span class="mono">@' + e(c.handle) + ' &middot; ' + e(c.meme_name || '') + '</span></span>' +
         '<span class="tdh">' + fmt(c.rating) + '<small>TDH</small></span>' +
         '<span class="vt">' + fmt(c.voters) + '<small>' + (c.voters === 1 ? 'voter' : 'voters') + '</small></span>' +
-        dlCell(c) + trend(c) + voteBtn(c) + '</li>';
+        dlCell(c) + bkCell(c) + trend(c) + voteBtn(c) + '</li>';
     }).join('');
     $('grid').innerHTML = cards.length ? cards.map(function (c) {
       return '<a class="tile" href="' + e(href(c)) + '"' + acc(c) + '>' +
