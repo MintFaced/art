@@ -9,10 +9,15 @@
  * comes anywhere near it. Wallet fields (payment_info, airdrop_config, any
  * address) are dropped here and never reach the page.
  *
- * The software calendar: each live software card carries when it expires,
+ * Days left: each live software card carries when it expires,
  * worked out here from the rule in the source file (expiry). The largest single
- * vote reaches the page as a number. Who cast it reaches the page only when that
- * vote is big_vote or more, as a handle in expiry.by, and nowhere else.
+ * vote reaches the page as a number.
+ *
+ * Who is named: one voter at most, the one behind the largest single vote, and
+ * by handle only. backer names them on a live submission, software or not, once
+ * its rating is the source file's backer.from TDH or more. expiry.by names them
+ * when that one vote is big_vote or more. No other voter, and no list of
+ * voters, reaches the page.
  *
  * The store keeps two things, both under the southernnode: prefix because
  * previews and production share one store:
@@ -99,7 +104,7 @@ function parseMaybe(s) {
 
 const DAY_S = 86400;
 
-/** The calendar's rule as the page prints it, or null if the source file has
+/** The expiry rule as the page prints it, or null if the source file has
  *  none or it isn't four whole numbers. */
 export function expiryRules(rules = config.expiry) {
   if (!rules) return null;
@@ -147,6 +152,23 @@ export function topVote(voteSummary) {
   return top;
 }
 
+/* ---------------------------------------------------------------- the biggest backer */
+
+/** The TDH a submission needs before its biggest backer is named, or null (and
+ *  nobody is named) if the source file has none or it isn't a whole number. */
+export function backerFrom(rule = config.backer) {
+  const from = rule?.from;
+  return Number.isInteger(from) && from > 0 ? from : null;
+}
+
+/** The biggest backer's handle for a live card at from TDH or more, else null.
+ *  voter is the handle topVote found. If the largest vote has no handle to show
+ *  nobody is named: the second largest is not the biggest. */
+export function backerOf(card, from = backerFrom(), voter = null) {
+  if (!from || !card || card.status !== 'ACTIVE' || !(Number(card.rating) >= from)) return null;
+  return voter;
+}
+
 /* ---------------------------------------------------------------- one card */
 
 export const arweave = (u) => {
@@ -158,7 +180,7 @@ export const arweave = (u) => {
 export const dropLink = (waveId, dropId) => `https://6529.io/waves/${waveId}?drop=${dropId}`;
 
 /** The page's view of one entry-context, wallet fields left out. */
-export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, rules = expiryRules() } = {}) {
+export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, rules = expiryRules(), from = backerFrom() } = {}) {
   const { entry = {}, drop = {}, metadata = [], vote_summary: v = {} } = ctx;
   const serial = drop.serial_no;
   const own = cards[String(serial)] || {};
@@ -207,6 +229,7 @@ export function toCard(ctx, { waveId, moves = new Map(), cards = config.cards, r
     links: { drop: dropLink(waveId, drop.id), arweave: live },
   };
   card.expiry = expiryOf(card, rules, top.handle);
+  card.backer = backerOf(card, from, top.handle);
   return card;
 }
 
@@ -312,6 +335,7 @@ export async function read({ now = Date.now(), get = getJSON } = {}) {
     },
     identities: family(identities),
     expiry_rules: expiryRules(),
+    backer_from: backerFrom(),
     cards,
     sources: { node },
   };

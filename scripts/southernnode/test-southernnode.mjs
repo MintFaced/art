@@ -1,11 +1,12 @@
 /* The Southern Node page's data: wallets never leave, entry ids are 6529's,
-   the node's moves map by serial, history thins evenly, and the software
-   calendar's rule gives each live software card its expiry. No network. */
+   the node's moves map by serial, history thins evenly, the software expiry
+   rule gives each live software card its expiry, and only a submission's
+   biggest backer is ever named. No network. */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cardFor, headFor, withHead } from '../../api/southernnode-page.js';
 import { sitemap } from '../../api/sitemap.js';
-import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink, family, expiryRules, expiryOf, topVote } from '../../api/_lib/southernnode.js';
+import { uuid5, scrubText, scrubDeep, toCard, movesFromBoard, thin, snapshotOf, arweave, dropLink, family, expiryRules, expiryOf, topVote, backerFrom, backerOf } from '../../api/_lib/southernnode.js';
 import source from '../../data/source/southernnode.json' with { type: 'json' };
 
 let n = 0;
@@ -141,7 +142,7 @@ ok("the family's copy is public copy: every job and blurb, no em-dashes, never H
   }
 });
 
-/* ---- the software calendar */
+/* ---- when software expires */
 const RULES = { days: 60, big_vote: 5000000, extra_days: 30, quorum: 69 };
 const DAY = 86400, T = 1794902191;
 const soft = (over = {}) => ({ software: true, status: 'ACTIVE', submitted_unix: T, voters: 3, top_vote: 100, ...over });
@@ -173,7 +174,7 @@ ok('69 voters or more and it does not expire; 68 still does', () => {
   assert.ok(x.quorum && x.extended);
 });
 
-ok('only live software is on the calendar', () => {
+ok('only live software gets days left', () => {
   assert.equal(expiryOf(soft({ software: false }), RULES), null);
   assert.equal(expiryOf(soft({ status: 'WINNER' }), RULES), null);
   assert.equal(expiryOf(soft({ submitted_unix: null }), RULES), null);
@@ -187,11 +188,15 @@ const voted = { ...ctx, vote_summary: { ...ctx.vote_summary, top_raters: [
   { rating: -40, profile: { handle: 'against' } },
 ] } };
 
-/* the card as the page gets it, when the largest vote is this one */
-const votedBy = (rating, profile) => toCard({ ...ctx, vote_summary: { ...ctx.vote_summary, top_raters: [
-  { rating: 12, profile: { handle: 'small', primary_address: WALLET } },
-  { rating, profile },
-] } }, { waveId: 'w1', cards: { 1681097: { software: true } }, rules: RULES });
+/* the card as the page gets it, when the largest vote is this one and the
+   submission's total is this much */
+const FROM = 500000;
+const votedBy = (rating, profile, { total = 100, own = { software: true }, status = 'ACTIVE' } = {}) => toCard({ ...ctx,
+  entry: { ...ctx.entry, status },
+  vote_summary: { ...ctx.vote_summary, rating: total, top_raters: [
+    { rating: 12, profile: { handle: 'small', primary_address: WALLET } },
+    { rating, profile },
+  ] } }, { waveId: 'w1', cards: { 1681097: own }, rules: RULES, from: FROM });
 const noWallet = (c) => assert.ok(!JSON.stringify(c).includes(WALLET.slice(2)), 'no wallet anywhere');
 
 ok('the largest single vote is found with its voter, whatever the order', () => {
@@ -200,32 +205,38 @@ ok('the largest single vote is found with its voter, whatever the order', () => 
   assert.deepEqual(topVote(undefined), { rating: null, handle: null });
 });
 
-ok('a voter at 5m or more is named in expiry.by, by handle only, and nowhere else', () => {
+const BIG = { id: 'profile-id-1', handle: VOTER, primary_address: WALLET };
+const NOT_HANDLES = [undefined, null, '', 'id-0xabc123', 'id-' + WALLET, WALLET, 'a b', '<b>x</b>', 'x'.repeat(33)];
+
+ok('a voter at 5m or more is named in expiry.by, and as the backer, by handle only and nowhere else', () => {
   for (const rating of [5000000, 7155355]) {
-    const c = votedBy(rating, { id: 'profile-id-1', handle: VOTER, primary_address: WALLET });
+    const c = votedBy(rating, BIG, { total: rating + 12 });
     assert.equal(c.top_vote, rating);
     assert.equal(c.expiry.by, VOTER);
     assert.equal(c.expiry.extended, true);
+    assert.equal(c.backer, VOTER);
     const s = JSON.stringify(c);
-    assert.equal(s.split(VOTER).length, 2, 'named once');
+    assert.equal(s.split(VOTER).length, 3, 'expiry.by and backer, nowhere else');
     assert.ok(!s.includes('small') && !s.includes('profile-id-1') && !s.includes('top_raters'));
     noWallet(c);
   }
 });
 
-ok('one TDH short of 5m and no voter is named anywhere in the card', () => {
-  const c = votedBy(4999999, { handle: VOTER, primary_address: WALLET });
+ok('one TDH short of 5m: expiry.by is null, and the voter is named once, as the backer', () => {
+  const c = votedBy(4999999, BIG, { total: 5000011 });
   assert.equal(c.top_vote, 4999999);
   assert.equal(c.expiry.by, null);
   assert.equal(c.expiry.extended, false);
+  assert.equal(c.backer, VOTER);
   const s = JSON.stringify(c);
-  assert.ok(!s.includes(VOTER) && !s.includes('small'));
+  assert.equal(s.split(VOTER).length, 2, 'named once');
+  assert.ok(!s.includes('small') && !s.includes('profile-id-1') && !s.includes('top_raters'));
   noWallet(c);
 });
 
 ok('a voter with no handle, a placeholder or a malformed one is not named, and the card is still extended', () => {
-  for (const handle of [undefined, null, '', 'id-0xabc123', 'id-' + WALLET, WALLET, 'a b', '<b>x</b>', 'x'.repeat(33)]) {
-    const c = votedBy(5000000, { handle, primary_address: WALLET });
+  for (const handle of NOT_HANDLES) {
+    const c = votedBy(5000000, { handle, primary_address: WALLET }, { total: 5000012 });
     assert.equal(c.expiry.by, null, String(handle));
     assert.equal(c.expiry.extended, true);
     assert.equal(c.expiry.days, 90);
@@ -234,7 +245,53 @@ ok('a voter with no handle, a placeholder or a malformed one is not named, and t
   assert.equal(votedBy(5000000, undefined).expiry.by, null);
 });
 
-ok('Wired In, COLD STORAGE and Energy are on the calendar too', () => {
+/* ---- the biggest backer */
+ok('the number in the source file is the one Ryan set: 500,000; anything but a whole number is off', () => {
+  assert.equal(backerFrom(), 500000);
+  assert.ok(!/[\u2014\u2013]/.test(source.backer._note) && !/hastings/i.test(source.backer._note));
+  for (const rule of [null, {}, { from: 0 }, { from: -1 }, { from: '500000' }, { from: 1.5 }]) {
+    assert.equal(backerFrom(rule), null);
+    assert.equal(backerOf({ status: 'ACTIVE', rating: 9e6 }, backerFrom(rule), VOTER), null);
+  }
+});
+
+ok('the biggest backer is named at 500,000 TDH in total or more, however small their own vote', () => {
+  for (const total of [500000, 500001, 7155355]) {
+    const c = votedBy(40000, BIG, { total });
+    assert.equal(c.backer, VOTER);
+    assert.equal(c.expiry.by, null);
+    noWallet(c);
+  }
+});
+
+ok('at 499,999 there is no backer and no voter is named anywhere in the card', () => {
+  const c = votedBy(499000, BIG, { total: 499999 });
+  assert.equal(c.backer, null);
+  const s = JSON.stringify(c);
+  assert.ok(!s.includes(VOTER) && !s.includes('small') && !s.includes('profile-id-1') && !s.includes('top_raters'));
+  noWallet(c);
+  assert.equal(votedBy(499000, BIG, { total: null }).backer, null);
+});
+
+ok('a biggest backer with no real handle gives null, never the second biggest', () => {
+  for (const profile of [undefined, ...NOT_HANDLES.map((handle) => ({ handle, primary_address: WALLET }))]) {
+    const c = votedBy(600000, profile, { total: 600012 });
+    assert.equal(c.backer, null, String(profile?.handle));
+    assert.ok(!JSON.stringify(c).includes('small'));
+    noWallet(c);
+  }
+});
+
+ok('a card that is not software gets a backer too; one that is no longer live does not', () => {
+  const c = votedBy(400000, BIG, { total: 500000, own: {} });
+  assert.equal(c.software, false);
+  assert.equal(c.expiry, null);
+  assert.equal(c.backer, VOTER);
+  noWallet(c);
+  assert.equal(votedBy(400000, BIG, { total: 500000, status: 'WINNER' }).backer, null);
+});
+
+ok('Wired In, COLD STORAGE and Energy get days left too', () => {
   for (const [serial, name] of [['1681097', 'Wired In'], ['1768486', 'COLD STORAGE'], ['1757395', 'Energy']]) {
     assert.equal(source.cards[serial].name, name);
     assert.equal(source.cards[serial].software, true);
@@ -254,12 +311,34 @@ ok('software is every card with a challenge, unless the card says otherwise', ()
   assert.equal(card({ software: false, challenge: { handle: 'x', tasks: [] } }).expiry, null);
 });
 
-ok('the page file draws the calendar first in the list and names only the voter in expiry.by', () => {
+ok('the page file shows days left as a column of the main stage list, not a section of its own', () => {
   const html = readFileSync(new URL('../../southernnode.html', import.meta.url), 'utf8');
-  assert.ok(html.indexOf('id="calSec"') > 0 && html.indexOf('id="calSec"') < html.indexOf('id="stageSec"'));
-  assert.ok(html.includes('renderCal();') && html.includes('DATA.expiry_rules'));
-  assert.ok(html.includes("encodeURIComponent(by)") && html.includes("' from @' + e(by)"), 'the handle is escaped');
+  for (const gone of ['id="calSec"', 'id="calLink"', 'renderCal', 'Software calendar']) assert.ok(!html.includes(gone), gone + ' is gone');
+  assert.ok(html.includes("dlCell(c) + bkCell(c) + trend(c) + voteBtn(c)"), 'the days sit in each row of the ranked strip');
+  assert.ok(html.includes('DATA.expiry_rules'));
+  /* the four colours and where each starts */
+  assert.ok(html.includes('GREEN_FROM = 30') && html.includes('ORANGE_FROM = 7'));
+  for (const band of ['green', 'orange', 'red', 'purple', 'over']) assert.ok(html.includes('[data-band="' + band + '"]'), band + ' has a colour');
+  /* whole days, so the last day reads 0 and then the card reads Expired */
+  assert.ok(html.includes('Math.floor(secs / DAY)') && html.includes("secs <= 0 ? 'over'"));
+  /* the card's own page still names the voter in expiry.by, escaped */
+  assert.ok(html.includes('expiresRow(c) +') && html.includes('encodeURIComponent(d.by)') && html.includes(">@' + e(d.by)"), 'the handle is escaped');
   assert.ok(!html.includes('top_raters'));
+});
+
+ok('the page file names the biggest backer in a column of its own', () => {
+  const html = readFileSync(new URL('../../southernnode.html', import.meta.url), 'utf8');
+  const dl = html.slice(html.indexOf('function dlCell'), html.indexOf('function bkCell'));
+  const bk = html.slice(html.indexOf('function bkCell'), html.indexOf('function renderKey'));
+  assert.ok(dl.length > 200 && bk.length > 200);
+  assert.ok(!dl.includes('<a ') && !dl.includes("+' + R.extra_days") && !dl.includes('class="by"') && !html.includes('.dl .by'), 'the "+30 @" line is gone');
+  assert.ok(dl.includes("e(said + (c.backer ? ' Biggest backer @' + c.backer"), 'and it is in the hidden sentence');
+  assert.ok(bk.includes('Biggest backer') && bk.includes('https://6529.io/') && bk.includes('rel="noopener"'));
+  /* every use of the handle is escaped, in the link and in the text */
+  assert.ok(bk.includes('encodeURIComponent(c.backer)') && bk.includes(">@' + e(c.backer)"));
+  assert.ok(!bk.replaceAll('encodeURIComponent(c.backer)', '').replaceAll('e(c.backer)', '').replace('!c.backer', '').includes('c.backer'));
+  /* the number comes from the reading */
+  assert.ok(html.includes('DATA.backer_from') && !html.includes('500,000') && !html.includes('500000'));
 });
 
 console.log(`southernnode: ${n} passed`);

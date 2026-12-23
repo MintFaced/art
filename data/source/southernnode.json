@@ -4,11 +4,15 @@
   "category": "MemesNominee",
   "series": "Foundry",
   "expiry": {
-    "_note": "The software calendar at the top of /southernnode. Software is every card with a challenge below; a card can say \"software\": true or false to be put on the calendar or kept off it. A live software submission expires days after it was submitted. One voter with big_vote TDH or more on it adds extra_days, so collectors have time to gather around that pick. The voter who reaches big_vote is named on the calendar. At quorum voters or more it does not expire. The page prints these numbers, so changing one here changes the calendar and its wording together.",
+    "_note": "The days left column in the main stage list on /southernnode. Software is every card with a challenge below; a card can say \"software\": true or false to be given days left or not. A live software submission expires days after it was submitted. One voter with big_vote TDH or more on it adds extra_days, so collectors have time to gather around that pick. The voter who reaches big_vote is named on the card's own page, beside the day it expires. At quorum voters or more it does not expire. The page prints these numbers, so changing one here changes the days left and the wording together.",
     "days": 60,
     "big_vote": 5000000,
     "extra_days": 30,
     "quorum": 69
+  },
+  "backer": {
+    "_note": "The biggest backer column in the main stage list on /southernnode. The biggest backer is the voter with the largest single vote on a submission. They are named, by 6529 handle only, on any live submission with from TDH or more in total, software or not. No other voter is named. The page prints this number, so changing it here changes who is named and the wording together.",
+    "from": 500000
   },
   "identities": {
     "southern_node": {
