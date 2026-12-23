@@ -9,7 +9,7 @@
  * comes anywhere near it. Wallet fields (payment_info, airdrop_config, any
  * address) are dropped here and never reach the page.
  *
- * The software calendar: each live software card carries when it expires,
+ * Days left: each live software card carries when it expires,
  * worked out here from the rule in the source file (expiry). The largest single
  * vote reaches the page as a number. Who cast it reaches the page only when that
  * vote is big_vote or more, as a handle in expiry.by, and nowhere else.
@@ -99,7 +99,7 @@ function parseMaybe(s) {
 
 const DAY_S = 86400;
 
-/** The calendar's rule as the page prints it, or null if the source file has
+/** The expiry rule as the page prints it, or null if the source file has
  *  none or it isn't four whole numbers. */
 export function expiryRules(rules = config.expiry) {
   if (!rules) return null;

@@ -1,6 +1,6 @@
 /* The Southern Node page's data: wallets never leave, entry ids are 6529's,
    the node's moves map by serial, history thins evenly, and the software
-   calendar's rule gives each live software card its expiry. No network. */
+   expiry rule gives each live software card its expiry. No network. */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cardFor, headFor, withHead } from '../../api/southernnode-page.js';
@@ -141,7 +141,7 @@ ok("the family's copy is public copy: every job and blurb, no em-dashes, never H
   }
 });
 
-/* ---- the software calendar */
+/* ---- when software expires */
 const RULES = { days: 60, big_vote: 5000000, extra_days: 30, quorum: 69 };
 const DAY = 86400, T = 1794902191;
 const soft = (over = {}) => ({ software: true, status: 'ACTIVE', submitted_unix: T, voters: 3, top_vote: 100, ...over });
@@ -173,7 +173,7 @@ ok('69 voters or more and it does not expire; 68 still does', () => {
   assert.ok(x.quorum && x.extended);
 });
 
-ok('only live software is on the calendar', () => {
+ok('only live software gets days left', () => {
   assert.equal(expiryOf(soft({ software: false }), RULES), null);
   assert.equal(expiryOf(soft({ status: 'WINNER' }), RULES), null);
   assert.equal(expiryOf(soft({ submitted_unix: null }), RULES), null);
@@ -234,7 +234,7 @@ ok('a voter with no handle, a placeholder or a malformed one is not named, and t
   assert.equal(votedBy(5000000, undefined).expiry.by, null);
 });
 
-ok('Wired In, COLD STORAGE and Energy are on the calendar too', () => {
+ok('Wired In, COLD STORAGE and Energy get days left too', () => {
   for (const [serial, name] of [['1681097', 'Wired In'], ['1768486', 'COLD STORAGE'], ['1757395', 'Energy']]) {
     assert.equal(source.cards[serial].name, name);
     assert.equal(source.cards[serial].software, true);
@@ -254,11 +254,18 @@ ok('software is every card with a challenge, unless the card says otherwise', ()
   assert.equal(card({ software: false, challenge: { handle: 'x', tasks: [] } }).expiry, null);
 });
 
-ok('the page file draws the calendar first in the list and names only the voter in expiry.by', () => {
+ok('the page file shows days left as a column of the main stage list, not a section of its own', () => {
   const html = readFileSync(new URL('../../southernnode.html', import.meta.url), 'utf8');
-  assert.ok(html.indexOf('id="calSec"') > 0 && html.indexOf('id="calSec"') < html.indexOf('id="stageSec"'));
-  assert.ok(html.includes('renderCal();') && html.includes('DATA.expiry_rules'));
-  assert.ok(html.includes("encodeURIComponent(by)") && html.includes("' from @' + e(by)"), 'the handle is escaped');
+  for (const gone of ['id="calSec"', 'id="calLink"', 'renderCal', 'Software calendar']) assert.ok(!html.includes(gone), gone + ' is gone');
+  assert.ok(html.includes("dlCell(c) + trend(c) + voteBtn(c)"), 'the days sit in each row of the ranked strip');
+  assert.ok(html.includes('DATA.expiry_rules'));
+  /* the four colours and where each starts */
+  assert.ok(html.includes('GREEN_FROM = 30') && html.includes('ORANGE_FROM = 7'));
+  for (const band of ['green', 'orange', 'red', 'purple', 'over']) assert.ok(html.includes('[data-band="' + band + '"]'), band + ' has a colour');
+  /* whole days, so the last day reads 0 and then the card reads Expired */
+  assert.ok(html.includes('Math.floor(secs / DAY)') && html.includes("secs <= 0 ? 'over'"));
+  /* only the voter in expiry.by is named, and the handle is escaped */
+  assert.ok(html.includes('encodeURIComponent(d.by)') && html.includes("' @' + e(d.by)"), 'the handle is escaped');
   assert.ok(!html.includes('top_raters'));
 });
 
