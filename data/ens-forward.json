@@ -1,6 +1,6 @@
 {
  "_note": "Names that resolve forward to a wallet which publishes no reverse record. One name or none: a wallet two names point at is left as an address. Rebuilt by this sweep, which is what re-verifies them. See docs/NAMES.md.",
- "generated": "2026-12-19T21:01:01.472Z",
+ "generated": "2026-12-23T21:00:42.435Z",
  "source": "ens-subgraph",
  "names": {
   "0xcb748f312b8e0557587862225697aae325052f7d": "gregwhitton.eth",
@@ -98,6 +98,7 @@
   "0x4908b92cb86c6a660f3d291117236b94c565d4d1": "vault.intrepid.eth",
   "0x6ecb6038d923606b3540c4c6ac267c73ab7fa3c5": "fvckrendervaultone.eth",
   "0x5feb99950fb969ab95ff9e0d587751fa70eb4d6c": "mellback.eth",
+  "0x71aa6c4e87225fcae2df49f977c7fc0d1e8d2112": "carcarly.eth",
   "0x6753377f04bb0eda6adb67e87480c92c15fd5762": "ibasafe.eth",
   "0x7829a2edf3ea4662f0e1f3797173efff9d58b353": "gaudiy.eth",
   "0x6aa759fbac7770956df0e27be35b7291f91a40c5": "ezenwa.eth",
@@ -412,10 +413,6 @@
    "klinefelter.eth",
    "punk5148.eth"
   ],
-  "0x71aa6c4e87225fcae2df49f977c7fc0d1e8d2112": [
-   "carcarly.eth",
-   "trieu.eth"
-  ],
   "0x7824b2dee01c493c478d23b2e10333900ac419db": [
    "kevinweber.9dcc.eth",
    "kweber.eth"
@@ -466,9 +463,7 @@
    "meowstic.eth"
   ],
   "0xaa2ea6a740ba76b7d15c719ff2fe4e3c0ebcbb58": [
-   "northdevon.eth",
    "woolacombe.eth",
-   "braunton.eth",
    "undertheknife.eth",
    "moonpalace.eth"
   ],
@@ -524,6 +519,7 @@
   ],
   "0xe3c53c7d0ccb5ea35043b13af31f5854cffeb8aa": [
    "lordoflords.eth",
+   "voojdab.eth",
    "argonaut8393.eth"
   ],
   "0xfc0c476530d9742cb116027c04559d0dc26bbd12": [
@@ -572,7 +568,7 @@
  },
  "counts": {
   "asked": 2402,
-  "named": 143,
-  "ambiguous": 71
+  "named": 144,
+  "ambiguous": 70
  }
 }
