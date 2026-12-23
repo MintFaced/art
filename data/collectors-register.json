@@ -1,6 +1,6 @@
 {
  "_note": "Every collector, for the register table. Built with data/collectors.json ... see api/_lib/collectors.js.",
- "generated": "2026-12-22T21:32:08.273Z",
+ "generated": "2026-12-23T21:00:43.607Z",
  "fields": ["address","name","ens","slug","private","works","unique","tao","rate","last","rank","fwd","x"],
  "rows": [
   ["0x8be5a2df6488b0937299d27f092716f4a9ab2fd8","visco.eth","visco.eth","visco.eth",0,82,11,1633182,1162.2,"2026-08-21",1,"",""],
@@ -234,7 +234,7 @@
   ["0xbf7d9f6f8793bba2b2a2bdff97ce361a08d4ff18","","","",0,1,0,73416,50.4,"2022-12-27",223,"",""],
   ["0x36adf08f752b7db97f452c31e9b1726adfb96c90","","","",0,1,0,73416,50.4,"2022-12-27",223,"",""],
   ["0x8e066f69ce11aeae7b796a399ccedee14291d0b2","stueylewis.eth","stueylewis.eth","",0,1,0,73415,50.4,"2022-12-27",231,"",""],
-  ["0x71aa6c4e87225fcae2df49f977c7fc0d1e8d2112","","","",0,1,0,73415,50.4,"2022-12-27",231,"",""],
+  ["0x71aa6c4e87225fcae2df49f977c7fc0d1e8d2112","","","",0,1,0,73415,50.4,"2022-12-27",231,"carcarly.eth",""],
   ["0x97c99aa33df79cdcd8799fd9e9c4692d90358f8b","jomud9.eth","jomud9.eth","",0,1,0,73415,50.4,"2022-12-27",231,"",""],
   ["0x9e5c94d271c8f90d52331bff73b9abebcdd65d7a","","","",0,1,0,73415,50.4,"2022-12-27",231,"",""],
   ["0x8ff6dd33b71215c952bcb24f8ecc4071f6316cca","","","",0,1,0,73415,50.4,"2022-12-27",231,"",""],
@@ -3100,7 +3100,7 @@
   ["0xa7ef0edab026c64b64367d4c8f87f80b6fca978e","","","",0,2,0,23,0,"2022-10-21",3095,"jjasonchambers.eth",""],
   ["0xbdc4a5c0ff7275736cad102c7408555fb5d6c495","blocknoob.eth","blocknoob.eth","",0,1,0,20,0,null,3096,"",""],
   ["0xc6c5ee2c54c79695ebef26f3171e5b96ed74578d","a1111ac011d0.eth","a1111ac011d0.eth","",0,1,0,2,0,null,3097,"",""],
-  ["0x73924aa28f23256d994e20803a6c63d9dd056d7d","","","0x73924aa2",0,19,19,0,0,"2026-12-18",3098,"",""],
+  ["0x73924aa28f23256d994e20803a6c63d9dd056d7d","","","0x73924aa2",0,20,20,0,0,"2026-12-22",3098,"",""],
   ["0xa891fde42e982148b5f2f6b06f04be8e706a190e","wall2wall.eth","wall2wall.eth","wall2wall.eth",0,18,18,0,0,null,3098,"",""],
   ["0x9b568c65c0f1bc630d44ef7bcb24a815343912f1","","","0x9b568c65",0,18,18,0,0,null,3098,"",""],
   ["0x1b49e7c19632d27b3362151ef1f1818e5eab69f7","","","0x1b49e7c1",0,16,16,0,0,null,3098,"",""],
