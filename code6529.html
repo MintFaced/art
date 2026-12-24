@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code 6529 ... MintFace</title>
+<meta name="description" content="Ten changes to 6529's open code. Less that nobody uses, more that a newcomer can follow.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintFace">
+<meta property="og:image" content="https://mintface.art/api/og?page=code6529">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mintface.art/api/og?page=code6529">
+<meta property="og:title" content="Code 6529 ... MintFace">
+<meta property="og:description" content="Ten changes to 6529's open code. Less that nobody uses, more that a newcomer can follow.">
+<!-- The mark, at every size a browser asks for. The white cut serves on a
+     dark scheme, which is also the tab icon once night is on. -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-white-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-white-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-white-512.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- The reading choice, before the first pixel. The stylesheet defaults to
+     prefers-color-scheme on its own, so this is only the override: the cookie
+     both deploys share, or this browser's own note of it. -->
+<meta name="theme-color" content="#faf9f6">
+<script>(function(){try{
+var c=document.cookie.match(/(?:^|;\s*)mf_theme=(day|night)/),
+    t=c?c[1]:localStorage.getItem('mf_theme');
+if(t!=='day'&&t!=='night')t=null;
+if(t)document.documentElement.setAttribute('data-theme',t);
+var n=(t||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day'))==='night';
+document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a1814':'#faf9f6');
+}catch(e){}})();</script>
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mintface.css">
+<style>
+.mast,.part,.close{max-width:760px;margin:0 auto;padding-left:28px;padding-right:28px}
+.mast{padding-top:60px}
+h1,h2,h3{font-family:var(--font-sans);font-weight:400;margin:0}
+h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
+.mono{font-family:var(--font-mono);font-weight:400;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.lede{font-size:clamp(18px,2.3vw,22px);line-height:1.5;color:var(--ink-3);margin:28px 0 0;max-width:31em;letter-spacing:-.01em}
+.tally{margin-top:26px}
+.part{padding-top:64px}
+.part h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;letter-spacing:-.02em}
+.part .note{font-size:15px;line-height:1.68;color:var(--ink-4);margin:12px 0 0;max-width:40em}
+.rows{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--rule)}
+.entry{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 18px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.entry .n,.entry .st{padding-top:5px}
+.entry h3{font-size:19px;line-height:1.3;letter-spacing:-.012em}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.entry p{font-size:15px;line-height:1.62;color:var(--ink-4);margin:7px 0 0;max-width:36em}
+.entry .ev{margin-top:11px}
+.st{white-space:nowrap;display:flex;align-items:flex-start;gap:8px;color:var(--ink-5)}
+.st i{width:6px;height:6px;border-radius:50%;margin-top:6px;border:1px solid var(--mark);box-sizing:border-box}
+.st[data-s="open"] i,.st[data-s="merged"] i{background:var(--dot-available);border-color:var(--dot-available)}
+.close{padding-top:64px;padding-bottom:110px}
+.close h2{font-size:19px;line-height:1.3;letter-spacing:-.012em;margin-top:34px}
+.close h2:first-child{margin-top:0}
+.close p{font-size:15px;line-height:1.68;color:var(--ink-4);margin:8px 0 0;max-width:40em}
+.close a,.part .note a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:640px){
+  .mast,.part,.close{padding-left:20px;padding-right:20px}
+  .mast{padding-top:34px}
+  .part,.close{padding-top:48px}
+  .close{padding-bottom:80px}
+  .entry{grid-template-columns:26px minmax(0,1fr);gap:0 12px}
+  .entry .st{grid-column:2;padding-top:9px}
+}
+</style>
+</head>
+<body>
+<!-- Each row is one pull request: data-repo and data-pr say which. The labels
+     here are the state on 24 December 2026; the script at the foot asks GitHub
+     for the state now. When a change moves from the fork to 6529's own repo,
+     change its data-repo, data-pr and link. If 6529 takes a change in through a
+     branch of its own and closes this one, add data-landed to the row. -->
+
+<header class="nav" id="nav"></header>
+
+<main id="main">
+<section class="mast">
+<h1>Code 6529</h1>
+<p class="lede">6529's code is open, so anyone can help look after it. Two jobs here... find what nobody uses, and make the docs work for someone on their first day.</p>
+<div class="tally mono" id="tally">10 changes &middot; 2 repos</div>
+</section>
+
+<section class="part">
+<h2>thememecards</h2>
+<p class="note">The public record of how every Meme Card was given out. These went straight to 6529.</p>
+<ol class="rows">
+<li class="entry" data-repo="6529-Collections/thememecards" data-pr="1">
+<div class="n mono">01</div>
+<div>
+<h3><a href="https://github.com/6529-Collections/thememecards/pull/1" rel="noopener">A README for thememecards</a></h3>
+<p>The record of who could mint every Meme Card opens on 590 folders and no explanation. This adds the way in... what each file is, what the words mean, how to check a card.</p>
+<div class="ev mono">1 file &middot; 95 lines</div>
+</div>
+<div class="st mono"><i></i><span>Open</span></div>
+</li>
+<li class="entry" data-repo="6529-Collections/thememecards" data-pr="2">
+<div class="n mono">02</div>
+<div>
+<h3><a href="https://github.com/6529-Collections/thememecards/pull/2" rel="noopener">Card 383 goes home</a></h3>
+<p>Its folder was empty. Its eight files were loose at the top of the repo. This puts them where people look.</p>
+<div class="ev mono">8 files moved &middot; nothing changed inside them</div>
+</div>
+<div class="st mono"><i></i><span>Open</span></div>
+</li>
+<li class="entry" data-repo="6529-Collections/thememecards" data-pr="3">
+<div class="n mono">03</div>
+<div>
+<h3><a href="https://github.com/6529-Collections/thememecards/pull/3" rel="noopener">Sweeping up</a></h3>
+<p>A leftover test card, 93 one-byte placeholders and a PDF stored twice.</p>
+<div class="ev mono">99 files &middot; no real card data removed</div>
+</div>
+<div class="st mono"><i></i><span>Open</span></div>
+</li>
+</ol>
+</section>
+
+<section class="part">
+<h2>6529seize-frontend</h2>
+<p class="note">The code behind 6529.io. 6529 takes outside changes here when it asks for them, so these wait on the MintFace fork until it does.</p>
+<ol class="rows">
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="1">
+<div class="n mono">04</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/1" rel="noopener">A first run that runs</a></h3>
+<p>Copy the sample settings, as the README says, and six of them fail. This makes the copy work, and adds a test so it stays that way.</p>
+<div class="ev mono">3 files &middot; test fails before, passes after</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="2">
+<div class="n mono">05</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/2" rel="noopener">A README that matches the code</a></h3>
+<p>Two folders it lists are gone. Four links led to an older copy of a guide.</p>
+<div class="ev mono">3 files</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="3">
+<div class="n mono">06</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/3" rel="noopener">New to 6529</a></h3>
+<p>A first page for someone on day one. Five steps, and plain words for wave, drop, TDH, REP and NIC.</p>
+<div class="ev mono">2 files</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="4">
+<div class="n mono">07</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/4" rel="noopener">Code nobody calls</a></h3>
+<p>Leftover files and fonts, and two scripts that could only ever fail.</p>
+<div class="ev mono">10 files &middot; 190 fewer lines</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="5">
+<div class="n mono">08</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/5" rel="noopener">A check with a blind spot</a></h3>
+<p>6529 already looks for unused code. Anything a test touched was counted as used. This adds a check that isn't fooled.</p>
+<div class="ev mono">Catches a planted case the current check misses</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="6">
+<div class="n mono">09</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/6" rel="noopener">One copy, not two</a></h3>
+<p>OpenSea and Transient previews each carried the same code. Now they would share it.</p>
+<div class="ev mono">268 fewer lines &middot; 26 tests pass</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="7">
+<div class="n mono">10</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/7" rel="noopener">Seventeen forms, one ending</a></h3>
+<p>The NextGen admin forms all finish with the same errors and Submit button. This writes it once. The contract calls are untouched.</p>
+<div class="ev mono">23 files &middot; 565 tests pass</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+</ol>
+</section>
+
+<section class="close">
+<h2>It was already a tidy house</h2>
+<p>Only 0.15% of the lines checked in the 6529.io code are copy-paste, across about 1.3 million. Most of what looked unused turned out to be there on purpose, so it stays.</p>
+<h2>One open question</h2>
+<p>Each card's distribution PDF says the snapshot and sampling code get posted on GitHub. From card 357 on, they aren't in the repo. They may live somewhere else now... <a href="https://github.com/6529-Collections/thememecards/pull/1" rel="noopener">6529 has been asked</a>.</p>
+<h2>How it was done</h2>
+<p>Found, written and tested with an AI coding tool, one small change at a time. The full 6529.io build hasn't been run against these yet.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="smallcaps" href="/exhibitions">Exhibitions</a>
+  <a class="smallcaps" href="/provenance">Provenance</a>
+  <a class="smallcaps" href="/claim">Receive your artwork</a>
+  <a class="smallcaps" href="/studio">Studio</a>
+  <a class="smallcaps" href="/prose">Prose</a>
+  <a class="smallcaps" href="/southernnode">The Southern Node</a>
+  <div class="sig">MintFace &middot; 39.64&deg;S 176.85&deg;E</div>
+</footer>
+
+<script src="/mintface.js"></script>
+<script>
+/* The state of each change, asked of GitHub once per visit. Two requests, no
+   key. If GitHub is slow, full or away, the labels in the page stand. */
+(() => {
+  const rows = [...document.querySelectorAll('.entry')];
+  const paint = (row, s, label) => {
+    const el = row.querySelector('.st');
+    el.dataset.s = s;
+    el.querySelector('span').textContent = label;
+  };
+  const tally = () => {
+    const n = (s) => rows.filter((r) => r.querySelector('.st').dataset.s === s).length;
+    const parts = [[n('merged'), 'merged'], [n('open'), 'with 6529'], [n('fork'), 'on the fork'], [n('closed'), 'closed']]
+      .filter(([k]) => k).map(([k, w]) => `${k} ${w}`);
+    document.getElementById('tally').textContent = `${rows.length} changes · ${parts.join(' · ')}`;
+  };
+  const upstream = (r) => r.dataset.repo.startsWith('6529-Collections/');
+  for (const r of rows) paint(r, upstream(r) ? 'open' : 'fork', upstream(r) ? 'Open' : 'On the fork');
+  tally();
+
+  for (const repo of new Set(rows.map((r) => r.dataset.repo))) {
+    fetch(`https://api.github.com/repos/${repo}/pulls?state=all&per_page=100`, { headers: { accept: 'application/vnd.github+json' } })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list) => {
+        const by = new Map(list.map((p) => [String(p.number), p]));
+        for (const r of rows.filter((x) => x.dataset.repo === repo)) {
+          const p = by.get(r.dataset.pr);
+          if (!p) continue;
+          if (r.dataset.landed !== undefined || (p.merged_at && upstream(r))) paint(r, 'merged', 'Merged');
+          else if (p.state === 'closed') paint(r, 'closed', 'Closed');
+        }
+        tally();
+      })
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

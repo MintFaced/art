@@ -6,7 +6,7 @@ import { siteIndex, useRequestOrigin } from './_lib/data.js';
  * cards, from /api/southernnode, where a new identity adds pages with no
  * change here. The essays are read off /prose, which lists every one.
  * Individual works are not listed yet. */
-const PAGES = ['/', '/collections', '/exhibitions', '/provenance', '/studio', '/prose', '/southernnode', '/southernnode/review'];
+const PAGES = ['/', '/collections', '/exhibitions', '/provenance', '/studio', '/prose', '/southernnode', '/southernnode/review', '/code6529'];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const day = (unix) => new Date(unix * 1000).toISOString().slice(0, 10);
 
