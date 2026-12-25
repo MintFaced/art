@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Code 6529 ... MintFace</title>
-<meta name="description" content="Fifteen changes to 6529's open code. Less that nobody uses, fewer words, more that a newcomer can follow.">
+<meta name="description" content="Sixteen changes to 6529's open code. Less that nobody uses, fewer words, and a homepage for organizations.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MintFace">
 <meta property="og:image" content="https://mintface.art/api/og?page=code6529">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mintface.art/api/og?page=code6529">
 <meta property="og:title" content="Code 6529 ... MintFace">
-<meta property="og:description" content="Fifteen changes to 6529's open code. Less that nobody uses, fewer words, more that a newcomer can follow.">
+<meta property="og:description" content="Sixteen changes to 6529's open code. Less that nobody uses, fewer words, and a homepage for organizations.">
 <!-- The mark, at every size a browser asks for. The white cut serves on a
      dark scheme, which is also the tab icon once night is on. -->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -84,7 +84,14 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 0;align-items:start}
 .pair figure{margin:0}
 .pair img{display:block;width:100%;height:auto;margin-top:10px}
-@media(max-width:640px){.said{grid-template-columns:1fr}.pair{gap:10px}}
+.wide{max-width:1100px;margin:34px auto 0;padding:0 28px}
+.wide figure{margin:0}
+.wide img{display:block;width:100%;height:auto;margin-top:10px}
+.wide+.wide{margin-top:44px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.wide p{font-size:15px;line-height:1.6;color:var(--ink-4);margin:12px 0 0}
+@media(max-width:640px){.said{grid-template-columns:1fr}.pair{gap:10px}.wide{padding:0 20px}.trio,.duo{grid-template-columns:1fr;gap:30px}}
 </style>
 </head>
 <body>
@@ -99,8 +106,8 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 <main id="main">
 <section class="mast">
 <h1>Code 6529</h1>
-<p class="lede">6529's code is open, so anyone can help look after it. Three jobs here... find what nobody uses, make the docs work for someone on their first day, and <a href="#fewer-words">say it in fewer words</a>.</p>
-<div class="tally mono" id="tally">15 changes &middot; 3 repos</div>
+<p class="lede">6529's code is open, so anyone can help look after it. Four jobs here... find what nobody uses, make the docs work for someone on their first day, <a href="#fewer-words">say it in fewer words</a>, and <a href="#front-door">open the front door to organizations</a>.</p>
+<div class="tally mono" id="tally">16 changes &middot; 3 repos</div>
 </section>
 
 <section class="part">
@@ -273,15 +280,51 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 </div>
 </section>
 
+<section class="part" id="front-door">
+<h2>A front door for organizations</h2>
+<p class="note">A proposal, not a fix. 6529 is moving from art toward business and government, and its homepage still opens on art. This one leads with what the network is for, then sends each visitor down one of three paths. Art stays as the origin story.</p>
+<div class="said">
+<div><div class="mono">The headline before</div>
+<p>A peer-to-peer protocol for network organizations</p></div>
+<div><div class="mono">After</div>
+<p>A human-protected network for information-intensive organizations</p></div>
+</div>
+<ol class="rows">
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="12">
+<div class="n mono">16</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/12" rel="noopener">Three ways in</a></h3>
+<p>Crypto natives start with 1, 10 or 100 Memes. CIOs answer six questions and get a map of what to pilot. Executives get a 101.</p>
+<div class="ev mono">About two screens &middot; 383 tests pass &middot; draft</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+</ol>
+</section>
+<div class="wide">
+<figure><figcaption class="mono">The proposed homepage</figcaption><img src="/assets/code6529/home.webp" width="1520" height="2098" loading="lazy" alt="The proposed 6529 homepage: a headline and three promises beside a world map, three illustrated cards for a crypto native, a CIO and an executive, and one payment shown with and without known identities"></figure>
+</div>
+<div class="wide duo">
+<figure><figcaption class="mono">One cloud, a region down</figcaption><img src="/assets/code6529/map-cloud.webp" width="900" height="500" loading="lazy" alt="A map where every office hangs off one cloud region. The region is down and every point is red"></figure>
+<figure><figcaption class="mono">6529, the same region down</figcaption><img src="/assets/code6529/map-6529.webp" width="900" height="500" loading="lazy" alt="The same map as a network. Four points are red and twelve are still running"></figure>
+</div>
+<div class="wide trio">
+<figure><figcaption class="mono">Crypto native</figcaption><img src="/assets/code6529/path-crypto.webp" width="900" height="900" loading="lazy" alt="Pick 1, 10 or 100 Memes. Ten cost 0.6529 ETH and arrive over about 3 weeks"><p>Pick a stack. See the cost, the wait and when you can claim your name.</p></figure>
+<figure><figcaption class="mono">Enterprise CIO</figcaption><img src="/assets/code6529/path-cio.webp" width="900" height="986" loading="lazy" alt="A map in three columns: pilot first, plan for later and keep where it is"><p>What to pilot, what to plan for and what to leave where it is.</p></figure>
+<figure><figcaption class="mono">Enterprise executive</figcaption><img src="/assets/code6529/path-executive.webp" width="900" height="984" loading="lazy" alt="A lesson called AI with limits, with a buying agent that has spent 1,200 of its 5,000 a day"><p>Five short lessons. One picture each.</p></figure>
+</div>
+
 <section class="close">
 <h2>It was already a tidy house</h2>
 <p>Only 0.15% of the lines checked in the 6529.io code are copy-paste, across about 1.3 million. Most of what looked unused turned out to be there on purpose, so it stays.</p>
 <h2>Open questions for 6529</h2>
+<p>Is it time to lead with organizations? The network is still in testing, with test money. The proposal says so on the page, right under the promises.</p>
+<p>Who should guide a business that asks for help? The proposal hands them to CheckID. MintFace runs CheckID, so that one is 6529's call.</p>
 <p>Could newcomers post before they have a name? With one new Meme, a name takes about 79 days.</p>
 <p>When does a subscription close? The page gives two answers. The code says 00:00 UTC on mint day. <a href="https://github.com/6529-Collections/6529seize-frontend/issues/5704" rel="noopener">Asked here</a>.</p>
 <p>Each card's distribution PDF says the snapshot and sampling code get posted on GitHub. From card 357 on, they aren't in the repo. They may live somewhere else now... <a href="https://github.com/6529-Collections/thememecards/pull/1" rel="noopener">6529 has been asked</a>.</p>
 <h2>How it was done</h2>
-<p>Found, written and tested with an AI coding tool, one small change at a time. The full 6529.io build hasn't been run against these yet. The new English lines also need 6529's sync into its other languages.</p>
+<p>Found, written, drawn and tested with an AI coding tool, one small change at a time. The full 6529.io build hasn't been run against these yet. The new English lines also need 6529's sync into its other languages.</p>
 </section>
 </main>
 
