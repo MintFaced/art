@@ -62,7 +62,7 @@ const dropUrl = (id) => `https://6529.io/waves/b6128077-ea78-4dd9-b381-52c4eadb2
 
 ok('twelve challenges in the directive order, each with a blurb and three tasks', () => {
   const list = challenges();
-  assert.deepEqual(list.map((c) => c.id), ['hub', 'receipts', '1713172', '1726333', '1711037', '1708322', '1726071', '1739633', '1707967', '1741209', '1705030', '1698694']);
+  assert.deepEqual(list.map((c) => c.id), ['hub', 'receipts', '1713172', '1726333', '1711037', '1708322', '1726071', '1787173', '1707967', '1741209', '1705030', '1698694']);
   for (const c of list) {
     assert.ok(c.name && c.blurb, c.id);
     assert.equal(c.tasks.length, 3, `${c.id} has three tasks`);
@@ -75,7 +75,7 @@ ok('twelve challenges in the directive order, each with a blurb and three tasks'
 
 ok('the challenge cards are the Foundry cards, under their own names and handles', () => {
   const want = { 1713172: ['Voting Block', 'block'], 1726333: ['Fine Print', 'block'], 1711037: ['Fake Money', 'money'], 1708322: ['Social Level', 'level'],
-    1726071: ['Short LIST', 'level'], 1739633: ['Fantasy Charts', 'level'], 1707967: ['Heartland', 'land'], 1741209: ['Dash Board', 'land'], 1705030: ['Network State', 'state'], 1698694: ['Exchange Rate', 'rate'] };
+    1726071: ['Short LIST', 'level'], 1787173: ['State Intel', 'state'], 1707967: ['Heartland', 'land'], 1741209: ['Dash Board', 'land'], 1705030: ['Network State', 'state'], 1698694: ['Exchange Rate', 'rate'] };
   for (const c of challenges().filter((x) => x.card)) assert.deepEqual([c.name, c.handle], want[c.id], c.id);
 });
 
@@ -88,9 +88,9 @@ ok('the P0 replacements are the tasks that went in', () => {
   assert.match(t['1726333'][0], /press TEXT/);
   assert.match(t['1726071'][0], /KEEP or swipe right/);
   assert.match(t['1726071'][1], /colour changes/);
-  assert.match(t['1739633'][0], /three players/);
-  assert.match(t['1739633'][1], /last 60 picks/);
-  assert.match(t['1739633'][2], /MATCHES/);
+  assert.match(t['1787173'][0], /pull your file/);
+  assert.match(t['1787173'][1], /follow the thread/);
+  assert.match(t['1787173'][2], /WINNERS/);
   assert.match(t['1707967'][2], /cable tail running into the box/);
   assert.match(t['1741209'][0], /punk6529/);
   assert.match(t['1705030'][0], /catch up/);
