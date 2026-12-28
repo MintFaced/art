@@ -2,6 +2,20 @@
  "_note": "One line per sweep. A run that changes nothing while the chain is busy is the signal that something has stopped seeing.",
  "runs": [
   {
+   "at": "2026-12-28T21:00:50.882Z",
+   "since": 26724257,
+   "head": 26731413,
+   "applied": 0,
+   "flagged": 2,
+   "born": 0,
+   "editions": 0,
+   "editions_skipped": 0,
+   "chain_events": 1611,
+   "ms": 47697,
+   "ok": true,
+   "gap_hours": 24
+  },
+  {
    "at": "2026-12-27T21:00:37.071Z",
    "since": 26717114,
    "head": 26724257,
@@ -404,20 +418,6 @@
    "editions_skipped": 0,
    "chain_events": 183,
    "ms": 35465,
-   "ok": true,
-   "gap_hours": 24
-  },
-  {
-   "at": "2026-11-23T21:02:10.318Z",
-   "since": 26473259,
-   "head": 26480433,
-   "applied": 1,
-   "flagged": 1,
-   "born": 0,
-   "editions": 1,
-   "editions_skipped": 0,
-   "chain_events": 412,
-   "ms": 126958,
    "ok": true,
    "gap_hours": 24
   }
