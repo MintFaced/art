@@ -433,7 +433,8 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 <script src="/mintface.js"></script>
 <script>
 /* The state of each change, asked of GitHub once per visit. One request a
-   repo, no key. If GitHub is slow, full or away, the labels in the page stand. */
+   repo, no key. If GitHub is slow, full or away, the labels in the page stand. A change merged on the
+   fork alone still reads On the fork: Merged means 6529 took it. */
 (() => {
   const rows = [...document.querySelectorAll('.entry')];
   const paint = (row, s, label) => {
@@ -460,7 +461,7 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
           const p = by.get(r.dataset.pr);
           if (!p) continue;
           if (r.dataset.landed !== undefined || (p.merged_at && upstream(r))) paint(r, 'merged', 'Merged');
-          else if (p.state === 'closed') paint(r, 'closed', 'Closed');
+          else if (p.state === 'closed' && !p.merged_at) paint(r, 'closed', 'Closed');
         }
         tally();
       })
