@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Code 6529 ... MintFace</title>
-<meta name="description" content="Sixteen changes to 6529's open code. Less that nobody uses, fewer words, and a homepage for organizations.">
+<meta name="description" content="Twenty-five changes to 6529's open code. Less that nobody uses, fewer words, less waiting, and a homepage for organizations.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MintFace">
 <meta property="og:image" content="https://mintface.art/api/og?page=code6529">
@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mintface.art/api/og?page=code6529">
 <meta property="og:title" content="Code 6529 ... MintFace">
-<meta property="og:description" content="Sixteen changes to 6529's open code. Less that nobody uses, fewer words, and a homepage for organizations.">
+<meta property="og:description" content="Twenty-five changes to 6529's open code. Less that nobody uses, fewer words, less waiting, and a homepage for organizations.">
 <!-- The mark, at every size a browser asks for. The white cut serves on a
      dark scheme, which is also the tab icon once night is on. -->
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -106,8 +106,8 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 <main id="main">
 <section class="mast">
 <h1>Code 6529</h1>
-<p class="lede">6529's code is open, so anyone can help look after it. Four jobs here... find what nobody uses, make the docs work for someone on their first day, <a href="#fewer-words">say it in fewer words</a>, and <a href="#front-door">open the front door to organizations</a>.</p>
-<div class="tally mono" id="tally">16 changes &middot; 3 repos</div>
+<p class="lede">6529's code is open, so anyone can help look after it. Five jobs here... find what nobody uses, make the docs work for someone on their first day, <a href="#fewer-words">say it in fewer words</a>, <a href="#front-door">open the front door to organizations</a>, and <a href="#less-waiting">cut the waiting</a>.</p>
+<div class="tally mono" id="tally">25 changes &middot; 3 repos</div>
 </section>
 
 <section class="part">
@@ -314,6 +314,98 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 <figure><figcaption class="mono">Enterprise executive</figcaption><img src="/assets/code6529/path-executive.webp" width="900" height="984" loading="lazy" alt="A lesson called AI with limits, with a buying agent that has spent 1,200 of its 5,000 a day"><p>Five short lessons. One picture each.</p></figure>
 </div>
 
+<section class="part" id="less-waiting">
+<h2>Less to wait for</h2>
+<p class="note">For someone on a slow phone, or opening 6529.io for the first time. Each one was built and timed before and after, signed out, on a pretend phone and a desktop.</p>
+<ol class="rows">
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="15">
+<div class="n mono">17</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/15" rel="noopener">Load the chat when someone wants it</a></h3>
+<p>Desktop pages fetched the whole chat app just because a link to it was on screen. Now it waits for someone to point at it. The cost... a signed-out visitor's first click into Waves takes about half a second longer.</p>
+<div class="ev mono">Home on desktop &middot; 3,986 KB of code to 1,739</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="18">
+<div class="n mono">18</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/18" rel="noopener">The buttons, from the start</a></h3>
+<p>On a slow phone, Connect wallet and Start here turned up after about 3.7 seconds and pushed the page down. Now they are there when the page opens.</p>
+<div class="ev mono">Page jump 0.044 to 0.004</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="13">
+<div class="n mono">19</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/13" rel="noopener">One press to leave</a></h3>
+<p>Leaving The Memes took two presses of Back. Now one.</p>
+<div class="ev mono">And one 108 KB download fewer</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="14">
+<div class="n mono">20</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/14" rel="noopener">Counts, not profiles</a></h3>
+<p>The main stage page carried 73 profiles so it could show how many people reacted. Now it carries the counts.</p>
+<div class="ev mono">403 KB to 336</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="16">
+<div class="n mono">21</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/16" rel="noopener">Measure the window once</a></h3>
+<p>A chat page checked the width of the window every time it drew. Now it listens for a change.</p>
+<div class="ev mono">A wave opens 0.1 to 0.2 seconds sooner on a slow phone</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="17">
+<div class="n mono">22</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/17" rel="noopener">Ask once</a></h3>
+<p>For each signed-out visit to a wave, the server asked for the same messages twice.</p>
+<div class="ev mono">72 reads to 36, over 36 visits</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="19">
+<div class="n mono">23</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/19" rel="noopener">Words where they are used</a></h3>
+<p>Every page downloaded the text of features it never shows. Eleven groups now load with their own pages.</p>
+<div class="ev mono">24 KB off every page</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="20">
+<div class="n mono">24</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/20" rel="noopener">The same for collecting and encrypted chat</a></h3>
+<p>Part two. The few lines every page does use stay put.</p>
+<div class="ev mono">26 KB more</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+<li class="entry" data-repo="MintFaced/6529seize-frontend" data-pr="21">
+<div class="n mono">25</div>
+<div>
+<h3><a href="https://github.com/MintFaced/6529seize-frontend/pull/21" rel="noopener">The same for six big groups</a></h3>
+<p>Part three. Chat threads, wave creation, Meme submissions and more. All 25,285 pieces of text match, before and after.</p>
+<div class="ev mono">24 KB more</div>
+</div>
+<div class="st mono"><i></i><span>On the fork</span></div>
+</li>
+</ol>
+<div class="pair">
+<figure><figcaption class="mono">Home at one second, before</figcaption><img src="/assets/code6529/phone-home-before.webp" width="412" height="823" loading="lazy" alt="The 6529 home page on a phone after one second. The headline is there and the buttons are missing"></figure>
+<figure><figcaption class="mono">After</figcaption><img src="/assets/code6529/phone-home-after.webp" width="412" height="823" loading="lazy" alt="The same page after one second, with the Connect wallet and Start here buttons in place"></figure>
+</div>
+</section>
+
 <section class="close">
 <h2>It was already a tidy house</h2>
 <p>Only 0.15% of the lines checked in the 6529.io code are copy-paste, across about 1.3 million. Most of what looked unused turned out to be there on purpose, so it stays.</p>
@@ -324,7 +416,7 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 <p>When does a subscription close? The page gives two answers. The code says 00:00 UTC on mint day. <a href="https://github.com/6529-Collections/6529seize-frontend/issues/5704" rel="noopener">Asked here</a>.</p>
 <p>Each card's distribution PDF says the snapshot and sampling code get posted on GitHub. From card 357 on, they aren't in the repo. They may live somewhere else now... <a href="https://github.com/6529-Collections/thememecards/pull/1" rel="noopener">6529 has been asked</a>.</p>
 <h2>How it was done</h2>
-<p>Found, written, drawn and tested with an AI coding tool, one small change at a time. The full 6529.io build hasn't been run against these yet. The new English lines also need 6529's sync into its other languages.</p>
+<p>Found, written, drawn and tested with an AI coding tool, one small change at a time. The full 6529.io build was run for the last nine. It hasn't been run for the first sixteen yet. The new English lines also need 6529's sync into its other languages.</p>
 </section>
 </main>
 
@@ -341,7 +433,8 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
 <script src="/mintface.js"></script>
 <script>
 /* The state of each change, asked of GitHub once per visit. One request a
-   repo, no key. If GitHub is slow, full or away, the labels in the page stand. */
+   repo, no key. If GitHub is slow, full or away, the labels in the page stand. A change merged on the
+   fork alone still reads On the fork: Merged means 6529 took it. */
 (() => {
   const rows = [...document.querySelectorAll('.entry')];
   const paint = (row, s, label) => {
@@ -368,7 +461,7 @@ h1{font-size:clamp(40px,8vw,92px);line-height:.96;letter-spacing:-.035em}
           const p = by.get(r.dataset.pr);
           if (!p) continue;
           if (r.dataset.landed !== undefined || (p.merged_at && upstream(r))) paint(r, 'merged', 'Merged');
-          else if (p.state === 'closed') paint(r, 'closed', 'Closed');
+          else if (p.state === 'closed' && !p.merged_at) paint(r, 'closed', 'Closed');
         }
         tally();
       })
