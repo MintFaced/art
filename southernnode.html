@@ -528,16 +528,26 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     return { card: mine[0] };
   }
 
-  /* ---- the countdown */
+  /* ---- the countdown: to the close of voting if 6529 gives one. The main
+     stage now rolls on with no closing date, so then it counts to the next winner
+     instead. With neither, no box. */
   function clock() {
-    var w = DATA.wave, box = $('clock');
-    if (!w.closes_unix) { box.hidden = true; return; }
+    var w = DATA.wave, box = $('clock'), target = w.closes_unix || w.next_decision_unix;
+    if (!target) { box.hidden = true; return; }
     box.hidden = false;
-    var left = w.closes_unix - Math.floor(Date.now() / 1000);
-    var at = when(w.closes_unix);
+    var left = target - Math.floor(Date.now() / 1000);
+    var at = when(target);
+    box.classList.toggle('closed', left <= 0);
+    if (left <= 0 && !w.closes_unix) {
+      /* the next reading brings the next date, and this counts again */
+      $('clockLabel').textContent = 'Picking the winner';
+      $('clockWhen').textContent = 'Due ' + at + '. The next countdown starts soon.';
+      $('clockLcd').innerHTML = '00<small>H</small>00<small>M</small>';
+      $('clockText').textContent = 'The next winner on The Memes Main Stage was due ' + at + '.';
+      return;
+    }
     if (left <= 0) {
       var wasTicking = Boolean(tick);
-      box.classList.add('closed');
       $('clockLabel').textContent = 'Voting is closed';
       $('clockWhen').textContent = 'It closed ' + at + '. Ranks and votes below are as they stood.';
       $('clockLcd').innerHTML = '00<small>H</small>00<small>M</small>';
@@ -549,16 +559,17 @@ document.querySelector('meta[name="theme-color"]').setAttribute('content',n?'#1a
     }
     var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
     var two = function (n) { return (n < 10 ? '0' : '') + n; };
-    $('clockLabel').textContent = 'Voting closes in';
+    $('clockLabel').textContent = w.closes_unix ? 'Voting closes in' : 'Next winner in';
     $('clockWhen').textContent = at + ', your time';
     $('clockLcd').innerHTML = (d ? d + '<small>D</small>' : '') + two(h) + '<small>H</small>' + two(m) + '<small>M</small>' + (reduce.matches ? '' : two(s) + '<small>S</small>');
-    $('clockText').textContent = 'Voting on The Memes Main Stage closes ' + at + '.';
+    $('clockText').textContent = w.closes_unix ? 'Voting on The Memes Main Stage closes ' + at + '.' : 'The next winner on The Memes Main Stage is picked ' + at + '.';
   }
   function startClock() {
     if (tick) clearInterval(tick);
     clock();
     /* one change a second at most, well under three; a minute with reduced motion */
-    if (DATA.wave.closes_unix && DATA.wave.closes_unix > Date.now() / 1000) tick = setInterval(clock, reduce.matches ? 30000 : 1000);
+    var target = DATA.wave.closes_unix || DATA.wave.next_decision_unix;
+    if (target && target > Date.now() / 1000) tick = setInterval(clock, reduce.matches ? 30000 : 1000);
   }
 
   /* ---- days left: how long a live software card has before it expires. The

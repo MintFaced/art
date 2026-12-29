@@ -291,8 +291,8 @@ ok('a card that is not software gets a backer too; one that is no longer live do
   assert.equal(votedBy(400000, BIG, { total: 500000, status: 'WINNER' }).backer, null);
 });
 
-ok('Wired In, COLD STORAGE and Energy get days left too', () => {
-  for (const [serial, name] of [['1681097', 'Wired In'], ['1768486', 'COLD STORAGE'], ['1757395', 'Energy']]) {
+ok('Wired In, COLD STORAGE, Energy and VOTE Level get days left too', () => {
+  for (const [serial, name] of [['1681097', 'Wired In'], ['1768486', 'COLD STORAGE'], ['1757395', 'Energy'], ['1789750', 'VOTE Level']]) {
     assert.equal(source.cards[serial].name, name);
     assert.equal(source.cards[serial].software, true);
   }
@@ -339,6 +339,33 @@ ok('the page file names the biggest backer in a column of its own', () => {
   assert.ok(!bk.replaceAll('encodeURIComponent(c.backer)', '').replaceAll('e(c.backer)', '').replace('!c.backer', '').includes('c.backer'));
   /* the number comes from the reading */
   assert.ok(html.includes('DATA.backer_from') && !html.includes('500,000') && !html.includes('500000'));
+});
+
+ok('the countdown runs to the next winner when voting has no closing date', () => {
+  const html = readFileSync(new URL('../../southernnode.html', import.meta.url), 'utf8');
+  const src = html.slice(html.indexOf('  function clock() {'), html.indexOf('  function startClock() {'));
+  const NOW = 1798504196;
+  const shown = (wave) => {
+    const els = {};
+    const $ = (id) => (els[id] ||= { hidden: true, textContent: '', innerHTML: '', classList: { toggle(c, on) { els[id][c] = on; } } });
+    const FakeDate = { now: () => NOW * 1000 };
+    new Function('DATA', '$', 'when', 'reduce', 'Date', 'render', 'playing', 'var tick = null;\n' + src + '\nclock();')({ wave }, $, (t) => 'at ' + t, { matches: false }, FakeDate, () => {}, () => false);
+    return els;
+  };
+  const DAY_H = 86400 + 3600;
+  let e = shown({ closes_unix: null, next_decision_unix: NOW + DAY_H });
+  assert.equal(e.clock.hidden, false);
+  assert.equal(e.clock.closed, false);
+  assert.equal(e.clockLabel.textContent, 'Next winner in');
+  assert.ok(e.clockLcd.innerHTML.startsWith('1<small>D</small>01<small>H</small>'));
+  e = shown({ closes_unix: NOW + DAY_H, next_decision_unix: NOW + 60 });
+  assert.equal(e.clockLabel.textContent, 'Voting closes in', 'a real closing date still comes first');
+  e = shown({ closes_unix: NOW - 1, next_decision_unix: NOW + 60 });
+  assert.equal(e.clockLabel.textContent, 'Voting is closed');
+  e = shown({ closes_unix: null, next_decision_unix: NOW - 1 });
+  assert.equal(e.clockLabel.textContent, 'Picking the winner');
+  e = shown({ closes_unix: null, next_decision_unix: null });
+  assert.equal(e.clock.hidden, true);
 });
 
 console.log(`southernnode: ${n} passed`);
